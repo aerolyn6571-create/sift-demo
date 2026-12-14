@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIFT 拾序 · 在线交互演示版</title>
+  <link rel="stylesheet" href="./styles/styles.css">
+  <link rel="stylesheet" href="./styles/ui-simple.css">
+  <link rel="stylesheet" href="./styles/touxian-ui.css">
+  <link rel="stylesheet" href="./styles/career-view.css">
+  <link rel="stylesheet" href="./styles/opportunity-layout.css">
+  <link rel="stylesheet" href="./styles/editorial-polish.css">
+  <style>
+    .sift-demo-bar {
+      position: fixed;
+      right: 16px;
+      bottom: 14px;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(251, 250, 247, 0.94);
+      border: 1px solid rgba(47, 94, 78, 0.24);
+      box-shadow: 0 6px 20px rgba(24, 34, 30, 0.08);
+      backdrop-filter: blur(8px);
+      font-size: 12px;
+      color: #3f4b46;
+      max-width: calc(100vw - 32px);
+    }
+    .sift-demo-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #2f5e4e;
+      flex-shrink: 0;
+    }
+    .sift-demo-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .sift-demo-reset {
+      appearance: none;
+      border: 1px solid rgba(47, 94, 78, 0.28);
+      background: #ffffff;
+      color: #2f5e4e;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .sift-demo-reset:hover {
+      background: #2f5e4e;
+      color: #ffffff;
+    }
+    .toast {
+      bottom: 64px !important;
+      z-index: 980 !important;
+    }
+    @media (max-width: 720px) {
+      .sift-demo-bar {
+        left: 12px;
+        right: 12px;
+        bottom: 10px;
+        border-radius: 12px;
+      }
+      .sift-demo-text {
+        white-space: normal;
+        line-height: 1.35;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5 7.25H19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.48"/>
+          <path d="M5 12H15.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" opacity="0.82"/>
+          <path d="M5 16.75H11.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="17.25" cy="16.75" r="2.15" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text" aria-label="SIFT 拾序 | 竞赛与实习定制助手">
+        <div class="brand-title-row">
+          <strong>SIFT<span class="brand-sep" aria-hidden="true">·</span><span class="cn">拾序</span></strong>
+          <span class="edition-badge">演示版</span>
+        </div>
+        <span class="tagline">竞赛与实习定制助手</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav" aria-label="主要导航" tabindex="0">
+      <a href="#/workbench" data-route="workbench"><span class="ico">◧</span>今天要做<em id="nav-open"></em></a>
+      <a href="#/opportunities" data-route="opportunities"><span class="ico">◇</span>机会中心<em id="nav-opp"></em></a>
+      <a href="#/notices" data-route="notices"><span class="ico">◈</span>通知托管<em id="nav-notices"></em></a>
+      <a href="#/profile" data-route="profile"><span class="ico">◉</span>个人资料</a>
+
+      <div class="nav-more open" id="nav-more">
+        <button class="nav-more-btn" type="button" id="nav-more-btn" aria-expanded="true" aria-controls="nav-more-list">
+          <span class="ico">⋯</span>更多<span class="caret">▾</span>
+        </button>
+        <div class="nav-more-list" id="nav-more-list">
+          <a href="#/local" data-route="local"><span class="ico">▣</span>本地资料</a>
+          <a href="#/sources" data-route="sources"><span class="ico">◎</span>官网监控</a>
+          <a href="#/welcome" data-route="welcome" data-act="guide-start"><span class="ico">?</span>上手引导</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="rail-foot">
+      <details class="nav-system" id="system-monitor-menu">
+        <summary>运行与回执</summary>
+        <div class="system-menu-content">
+          <div class="mini-status" id="mini-status">连接中…</div>
+          <div class="mini-meta" id="mini-meta" hidden></div>
+          <a href="#/system" data-route="system">异常与重试</a>
+          <a href="#/receipts" data-route="receipts">执行回执</a>
+          <a href="#/governance" data-route="governance">权限边界</a>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div id="live-status" class="live-status" role="status">
+      <span class="live-dot"></span>
+      <span data-live-label>正在连接…</span>
+      <button class="btn sm" data-act="tick" data-live-check disabled>立即核对</button>
+    </div>
+    <div id="inapp-reminders" class="inapp-reminders" hidden></div>
+    <div id="view" class="view"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="sift-demo-bar" role="note" aria-label="演示版说明">
+  <span class="sift-demo-dot" aria-hidden="true"></span>
+  <span class="sift-demo-text">在线交互演示版（模拟数据）｜完整后台盯盘依托 Floatboat 运行</span>
+  <button type="button" class="sift-demo-reset" id="sift-demo-reset" title="清空本次演示改动，恢复初始示例数据">重置演示</button>
+</div>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

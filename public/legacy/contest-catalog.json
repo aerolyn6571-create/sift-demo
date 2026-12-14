@@ -1,0 +1,3763 @@
+{
+  "source": "广东金融学院大学生竞赛项目目录.pdf",
+  "sourceSha256": "7646b93ea6fe526184266f9d65cde6d1b7dda724afa4c9276b1d06fd6020ff38",
+  "entries": [
+    {
+      "id": 1,
+      "pdfNumber": "1",
+      "page": 1,
+      "category": "AA类竞赛",
+      "level": "国际级",
+      "name": "中国国际大学生创新大赛高教主赛道、产业赛道",
+      "organizer": "教育部、中央统战部、中央网信办、国家发改委等",
+      "campusUnit": "教务处、各相关学院",
+      "url": "https://cy.ncss.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2400,
+        "title": "全国大学生创业服务网",
+        "reason": null
+      },
+      "connectedSourceId": "src_7d8196fb"
+    },
+    {
+      "id": 2,
+      "pdfNumber": "2",
+      "page": 1,
+      "category": "AA类竞赛",
+      "level": "国际级",
+      "name": "中国国际大学生创新大赛（青年红色筑梦之旅赛道）",
+      "organizer": "教育部、中央统战部、中央网信办、国家发改委等",
+      "campusUnit": "校团委",
+      "url": "https://cy.ncss.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.moe.gov.cn/srcsite/A08/s5672/202607/t20260731_1445670.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2400,
+        "title": "全国大学生创业服务网",
+        "reason": null
+      },
+      "connectedSourceId": "src_7d8196fb"
+    },
+    {
+      "id": 3,
+      "pdfNumber": "3",
+      "page": 1,
+      "category": "AA类竞赛",
+      "level": "国家级",
+      "name": "“挑战杯”全国大学生课外学术科技作品竞赛",
+      "organizer": "共青团中央、中国科协、教育部和全国学联",
+      "campusUnit": "校团委",
+      "url": "https://www.tiaozhanbei.net/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://old.tiaozhanbei.net/focus"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2291,
+        "title": "挑战杯 全国大学生课外学术科技作品竞赛和创业计划大赛 官方网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_2f4265e3"
+    },
+    {
+      "id": 4,
+      "pdfNumber": "4",
+      "page": 1,
+      "category": "AA类竞赛",
+      "level": "国家级",
+      "name": "“挑战杯”中国大学生创业计划竞赛",
+      "organizer": "教育部、全国学联、中国科协、共青团中央",
+      "campusUnit": "校团委",
+      "url": "https://www.tiaozhanbei.net/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://old.tiaozhanbei.net/focus"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2291,
+        "title": "挑战杯 全国大学生课外学术科技作品竞赛和创业计划大赛 官方网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_2f4265e3"
+    },
+    {
+      "id": 5,
+      "pdfNumber": "5",
+      "page": 1,
+      "category": "AA类竞赛",
+      "level": "国家级",
+      "name": "全国大学生职业规划大赛",
+      "organizer": "教育部",
+      "campusUnit": "学生工作处、就业办",
+      "url": "https://www.moe.gov.cn/srcsite/A15/s7063/202610/t20261010_1453481.html",
+      "kind": "notice",
+      "note": "赛事官网需浏览器动态加载；先监控教育部本届正式通知，不能覆盖官网后续更新。",
+      "evidence": [
+        "https://www.moe.gov.cn/srcsite/A15/s7063/202610/t20261010_1453481.html"
+      ],
+      "homepage": "https://zgs.chsi.com.cn/",
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 3626,
+        "title": "教育部关于举办第四届全国大学生职业规划大赛的通知 - 中华人民共和国教育部政府门户网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_d0626e09"
+    },
+    {
+      "id": 6,
+      "pdfNumber": "6",
+      "page": 1,
+      "category": "AA类竞赛",
+      "level": "国际级国家级",
+      "name": "国际级赛事、洲际单项比赛、全国综合性运动会",
+      "organizer": "国际体育联合会、教育部、国家体育总局",
+      "campusUnit": "体育教研部",
+      "url": null,
+      "kind": "unresolved",
+      "note": "国际/洲际赛事统称，需具体运动项目和届次，无法对应唯一官网。",
+      "evidence": []
+    },
+    {
+      "id": 7,
+      "pdfNumber": "7",
+      "page": 1,
+      "category": "AA类竞赛",
+      "level": "国家级",
+      "name": "全国单项锦标赛、全国大学生运动会",
+      "organizer": "教育部、国家体育总局、中国大学生体育协会",
+      "campusUnit": "体育教研部",
+      "url": "https://www.sports.edu.cn/",
+      "kind": "organizer",
+      "note": "赛事统称：接入学生体育联合会公开通知，需按具体项目核实。",
+      "evidence": [
+        "https://www.sports.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 401,
+        "title": "中国学生体育联合会",
+        "reason": null
+      },
+      "connectedSourceId": "src_354c6c9b"
+    },
+    {
+      "id": 8,
+      "pdfNumber": "8",
+      "page": 1,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生数学建模竞赛",
+      "organizer": "教育部高教司、中国工业与应用数学学会",
+      "campusUnit": "金融数学与统计学院",
+      "url": "https://www.mcm.edu.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.mcm.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1003,
+        "title": "全国大学生数学建模竞赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_77e8f1d3"
+    },
+    {
+      "id": 9,
+      "pdfNumber": "9",
+      "page": 1,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生数学竞赛",
+      "organizer": "中国数学会",
+      "campusUnit": "金融数学与统计学院",
+      "url": "https://www.cms.org.cn/competition/NationalCollegeStudentMathematicsCompetition.html",
+      "kind": "organizer",
+      "note": "接入中国数学会赛事栏目，不使用同名培训网站。",
+      "evidence": [
+        "https://www.cms.org.cn/competition/NationalCollegeStudentMathematicsCompetition.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 475,
+        "title": "全国大学生数学竞赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_d318831e"
+    },
+    {
+      "id": 10,
+      "pdfNumber": "10",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生市场调查与分析大赛",
+      "organizer": "中国商业统计学会、中华应用统计学会",
+      "campusUnit": "金融数学与统计学院",
+      "url": "http://www.china-cssc.org/",
+      "kind": "organizer",
+      "note": "接入主办方中国商业统计学会。",
+      "evidence": [
+        "https://info.zzuli.edu.cn/_t2315/2026/0930/c13520a360736/page.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 3212,
+        "title": "中国商业统计学会",
+        "reason": null
+      },
+      "connectedSourceId": "src_e7785fb2"
+    },
+    {
+      "id": 11,
+      "pdfNumber": "11",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生统计建模大赛",
+      "organizer": "中国统计教育学会",
+      "campusUnit": "金融数学与统计学院",
+      "url": "https://www.ai-learning.net/",
+      "kind": "contest",
+      "note": "使用官网公开通知页；报名子域暂时无法连接。",
+      "evidence": [
+        "https://www.ai-learning.net/dstz/37119.jhtml"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "network",
+        "reason": "网络连接失败，请检查网络后重试（ERR_TLS_CERT_ALTNAME_INVALID）",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "pdfNumber": "12",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“一带一路”暨金砖国家技能发展与技术创新大赛",
+      "organizer": "“一带一路”暨金砖国家技能发展国际联盟与工商理事会技能发展工作组",
+      "campusUnit": "金融与投资学院",
+      "url": "http://www.bricsfuture.org.cn/t/24-1.html",
+      "kind": "organizer",
+      "note": "金砖未来研究院赛事通知；具体赛项和报名要求以对应通知为准。",
+      "evidence": [
+        "https://www.bricsfuture.org.cn/a/20-333.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1195,
+        "title": "通知公告金砖未来研究院官网",
+        "reason": null
+      },
+      "connectedSourceId": "src_77cc92e1"
+    },
+    {
+      "id": 13,
+      "pdfNumber": "13",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生电子商务“创新、创意及创业”挑战赛",
+      "organizer": "教育部高校电子商务类专业教学指导委员会",
+      "campusUnit": "法学院/计算机学院",
+      "url": "https://www.3chuang.net/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.3chuang.net/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "三创赛",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "pdfNumber": "14",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“外教社·词达人杯”全国大学生英语词汇能力大赛",
+      "organizer": "中国外语战略研究中心、中国外语教材与教法研究中心等",
+      "campusUnit": "外国语言与文化学院",
+      "url": "https://www.sflep.com/",
+      "kind": "organizer",
+      "note": "词达人以官方公众号/平台组织，网站为出版方入口，未将其当作独立报名官网。",
+      "evidence": [
+        "https://www.sflep.com/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1332,
+        "title": "上海外语教育出版社",
+        "reason": null
+      },
+      "connectedSourceId": "src_f9c94016"
+    },
+    {
+      "id": 15,
+      "pdfNumber": "15",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "外研社·国才杯“理解当代中国”全国大学生外语能力大赛",
+      "organizer": "北京外国语大学、外语教学与研究出版社",
+      "campusUnit": "外国语言与文化学院",
+      "url": "https://ucc.fltrp.com/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://ucc.fltrp.com/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1509,
+        "title": "理解当代中国",
+        "reason": null
+      },
+      "connectedSourceId": "src_46101b27"
+    },
+    {
+      "id": 16,
+      "pdfNumber": "16",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“21世纪杯”全国英语演讲比赛",
+      "organizer": "中国日报社",
+      "campusUnit": "外国语言与文化学院",
+      "url": "https://contest.i21st.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://wgyxy.hznu.edu.cn/c/2026-03-27/3183819.shtml"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（19 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 19,
+          "title": "“21世纪杯”全国英语演讲官方网站",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "pdfNumber": "17",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“外教社杯”全国高校学生跨文化能力大赛",
+      "organizer": "上海外国语大学",
+      "campusUnit": "外国语言与文化学院",
+      "url": "https://ict.sflep.com/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://ict.sflep.com/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1729,
+        "title": "跨文化能力测试中心",
+        "reason": null
+      },
+      "connectedSourceId": "src_98fb38c9"
+    },
+    {
+      "id": 18,
+      "pdfNumber": "18",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "中国高校计算机大赛-①大数据挑战赛",
+      "organizer": "全国高等学校计算机教育研究会",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://nercbds.tsinghua.edu.cn/bdc.html",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://cxcy.sut.edu.cn/info/1098/8522.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1828,
+        "title": "大数据系统软件国家工程研究中心",
+        "reason": null
+      },
+      "connectedSourceId": "src_da03999d"
+    },
+    {
+      "id": 19,
+      "pdfNumber": "19",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "中国高校计算机大赛-②团体程序设计天梯赛",
+      "organizer": "全国高等学校计算机教育研究会",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://gplt.patest.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://ccst.jlu.edu.cn/info/1056/20842.htm"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "团体程序设计天梯赛",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "pdfNumber": "20",
+      "page": 2,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "中国高校计算机大赛-⑤人工智能创意赛",
+      "organizer": "全国高等学校计算机教育研究会",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://developer.huawei.com/home/C4-AI",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://cxcy.sut.edu.cn/info/1098/8522.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 911,
+        "title": "2026 中国高校计算机大赛-人工智能创意赛（C4-AI）|鸿蒙昇腾双赛道官方报名平台",
+        "reason": null
+      },
+      "connectedSourceId": "src_e2898645"
+    },
+    {
+      "id": 21,
+      "pdfNumber": "21",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "ACM-ICPC国际大学生程序设计竞赛",
+      "organizer": "国际计算机学会",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://icpc.global/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://icpc.global/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "pdfNumber": "22",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生机器人大赛-①RoboMaster",
+      "organizer": "深圳市大疆无人机应用有限公司",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://www.robomaster.com/zh-CN/resource/announcement/competition",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.robomaster.com/zh-CN/resource/announcement/competition"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1172,
+        "title": "RoboMaster 公告",
+        "reason": null
+      },
+      "connectedSourceId": "src_ef0a5102"
+    },
+    {
+      "id": 23,
+      "pdfNumber": "23",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "中国大学生计算机设计大赛",
+      "organizer": "中国大学生计算机设计大赛组织委员会",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://jsjds.blcu.edu.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://jsjds.blcu.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 897,
+        "title": "中国大学生计算机设计大赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_ab5ee53f"
+    },
+    {
+      "id": 24,
+      "pdfNumber": "24",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "华为ICT大赛",
+      "organizer": "华为技术有限公司",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://e.huawei.com/cn/talent/ict-academy/#/ict-contest",
+      "kind": "contest",
+      "note": "动态页面可能需要浏览器阅读，不能仅凭HTTP成功认定已读取赛事通知。",
+      "evidence": [
+        "https://www.jwc.ynu.edu.cn/info/1009/4393.htm"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "pdfNumber": "25",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生信息安全大赛",
+      "organizer": "教育部高等学校网络空间安全专业教学指导委员会",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "http://www.ciscn.cn/home",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.ciscn.cn/home"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1193,
+        "title": "全国大学生信息安全竞赛官方网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_01cb2f08"
+    },
+    {
+      "id": 26,
+      "pdfNumber": "26",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“中国软件杯”大学生软件设计大赛",
+      "organizer": "教育部、工业和信息化部",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "http://www.cnsoftbei.com/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://statics.scnu.edu.cn/pics/computer/2018/0426/1524728886773840.pdf"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2185,
+        "title": "软件杯大赛官网",
+        "reason": null
+      },
+      "connectedSourceId": "src_afda1999"
+    },
+    {
+      "id": 27,
+      "pdfNumber": "27",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生计算机应用能力与信息素养大赛",
+      "organizer": "全国高等院校计算机基础教育研究会等",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://www.51ds.org.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.51ds.org.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1223,
+        "title": "全国大学生计算机应用能力与数字素养大赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_dde613a9"
+    },
+    {
+      "id": 28,
+      "pdfNumber": "28",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生软件创新大赛",
+      "organizer": "示范性软件学院联盟",
+      "campusUnit": "大数据与人工智能学院",
+      "url": "https://www.swcontest.com.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.swcontest.com.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "pdfNumber": "29",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生广告艺术大赛",
+      "organizer": "全国大学生广告艺术大赛组委会、中国传媒大学等",
+      "campusUnit": "财经与新媒体学院",
+      "url": "https://www.sun-ada.net/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.sun-ada.net/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 273,
+        "title": "全国大学生广告艺术大赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_0190d41b"
+    },
+    {
+      "id": 30,
+      "pdfNumber": "30",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "未来设计师·全国高校数字艺术设计大赛",
+      "organizer": "未来设计师全国高校数字艺术设计大赛(NCDA)组委会",
+      "campusUnit": "财经与新媒体学院",
+      "url": "https://www.ncda.org.cn/index.php",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.ncda.org.cn/index.php"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2065,
+        "title": "未来设计师·全国高校数字艺术设计大赛（NCDA）",
+        "reason": null
+      },
+      "connectedSourceId": "src_dd1f38e7"
+    },
+    {
+      "id": 31,
+      "pdfNumber": "31",
+      "page": 3,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "中国好创意暨全国数字艺术设计大赛",
+      "organizer": "中国好创意暨全国数字艺术设计大赛组织委员会",
+      "campusUnit": "财经与新媒体学院",
+      "url": "https://www.cdec.org.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.cdec.org.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（12 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 12,
+          "title": "好创意大赛官网",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "pdfNumber": "32",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生机器人大赛-设计赛",
+      "organizer": "中华国际科学交流基金会和全国大学生机器人大赛组委会",
+      "campusUnit": "财经与新媒体学院",
+      "url": "https://www.airobot-edu.com/",
+      "kind": "contest",
+      "note": "对应ROBOTAC设计赛，不替换为RoboMaster或ROBOCON。",
+      "evidence": [
+        "https://www.airobot-edu.com/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1454,
+        "title": "全国大学生机器人大赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_e93f95ae"
+    },
+    {
+      "id": 33,
+      "pdfNumber": "33",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "中华经典诵写讲大赛-诵读大赛",
+      "organizer": "教育部、国家语委",
+      "campusUnit": "财经与新媒体学院",
+      "url": "https://jdsxj.eduyun.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.moe.gov.cn/srcsite/A18/s3137/202605/t20260528_1437956.html"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（8 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 8,
+          "title": "&zwnj;",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "pdfNumber": "34",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“学创杯”全国大学生创业综合模拟大赛",
+      "organizer": "国家级实验教学示范中心联席会经济与管理学科组等",
+      "campusUnit": "实验教学中心",
+      "url": "http://www.xcbds.com/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://due.xjtu.edu.cn/info/1172/10073.htm"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "pdfNumber": "35",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国企业竞争模拟大赛",
+      "organizer": "全国企业竞争模拟大赛组委会",
+      "campusUnit": "实验教学中心",
+      "url": "https://www.ibizsim.cn/",
+      "kind": "contest",
+      "note": "企业决策赛道入口，其他赛道另有平台，不宣称覆盖全部赛道。",
+      "evidence": [
+        "https://sem.ntu.edu.cn/2026/0224/c11410a297048/page.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 530,
+        "title": "iBizSim|企业竞争模拟|赛创新港",
+        "reason": null
+      },
+      "connectedSourceId": "src_2c24391c"
+    },
+    {
+      "id": 36,
+      "pdfNumber": "36",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生企业数字化管理创新大赛",
+      "organizer": "中国商业会计学会",
+      "campusUnit": "实验教学中心",
+      "url": "https://kone.kingdee.com/bigdataintelligentcompetition/innovate-cup",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://vip.kingdee.com/article/665590395220055040"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 922,
+        "title": "金蝶精一信息科技服务有限公司 社会参与教育，教育服务社会",
+        "reason": null
+      },
+      "connectedSourceId": "src_ff7e4db0"
+    },
+    {
+      "id": 37,
+      "pdfNumber": "37",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生能源经济学术创意大赛“绿色低碳经营实战赛道”",
+      "organizer": "中国优选法统筹法与经济数学研究会",
+      "campusUnit": "实验教学中心",
+      "url": "https://energy.qibebt.ac.cn/eneco/contribution/",
+      "kind": "contest",
+      "note": "赛事平台入口，绿色低碳实战赛道细则需核实。",
+      "evidence": [
+        "https://jw.dhu.edu.cn/2026/1103/c22080a384086/page.htm",
+        "https://jg.qust.edu.cn/info/1009/14055.htm"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "能源专业知识服务系统",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "pdfNumber": "38",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国高校商业精英挑战赛-⑤会计与商业管理案例",
+      "organizer": "中国国际贸易促进委员会商业行业委员会",
+      "campusUnit": "会计学院",
+      "url": "https://cubec.org.cn/",
+      "kind": "contest",
+      "note": "共用商业精英挑战赛官方平台，按赛道查看，不重复创建监控源。",
+      "evidence": [
+        "https://cubec.org.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "全国高校商业精英挑战赛赛事一体化管理平台",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "pdfNumber": "39",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“科云杯”全国大学生财会职业能力大赛",
+      "organizer": "中国商业会计学会",
+      "campusUnit": "会计学院",
+      "url": "http://match.xmkeyun.com.cn/",
+      "kind": "contest",
+      "note": "官方指定竞赛平台，若只返回登录壳则不能视为已读通知。",
+      "evidence": [
+        "https://jwc.cugb.edu.cn/c/2026-09-16/857450.shtml"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "PIGX 微服务快速开发平台",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "pdfNumber": "40",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "“福思特杯”全国大学生审计精英挑战赛",
+      "organizer": "中国审计学会审计教育分会",
+      "campusUnit": "会计学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "不同届次公开了不同IP报名入口，尚未确认稳定公开通知官网，不采用未经核实的最新地址。",
+      "evidence": []
+    },
+    {
+      "id": 41,
+      "pdfNumber": "41",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国高校商业精英挑战赛-品牌策划赛道",
+      "organizer": "中国国际贸易促进委员会商业行业委员会",
+      "campusUnit": "工商管理学院",
+      "url": "https://cubec.org.cn/",
+      "kind": "contest",
+      "note": "共用商业精英挑战赛官方平台，按赛道查看，不重复创建监控源。",
+      "evidence": [
+        "https://cubec.org.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "全国高校商业精英挑战赛赛事一体化管理平台",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "pdfNumber": "42",
+      "page": 4,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国高校商业精英挑战赛-物流与供应链竞赛",
+      "organizer": "中国国际贸易促进委员会商业行业委员会",
+      "campusUnit": "工商管理学院",
+      "url": "https://cubec.org.cn/",
+      "kind": "contest",
+      "note": "共用商业精英挑战赛官方平台，按赛道查看，不重复创建监控源。",
+      "evidence": [
+        "https://cubec.org.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "全国高校商业精英挑战赛赛事一体化管理平台",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "pdfNumber": "43",
+      "page": 5,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国大学生物流设计大赛",
+      "organizer": "教育部高等学校物流类专业教学指导委员会、中国物流与采购联合会",
+      "campusUnit": "工商管理学院",
+      "url": "https://wlsjds.clpp.org.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://wlsjds.clpp.org.cn/about"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "network",
+        "reason": "网络连接失败，请检查网络后重试（CERT_HAS_EXPIRED）",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "pdfNumber": "44",
+      "page": 5,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国高校商业精英挑战赛-国际贸易竞赛",
+      "organizer": "中国国际贸易促进委员会商业行业委员会",
+      "campusUnit": "经济贸易学院",
+      "url": "https://cubec.org.cn/",
+      "kind": "contest",
+      "note": "共用商业精英挑战赛官方平台，按赛道查看，不重复创建监控源。",
+      "evidence": [
+        "https://cubec.org.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "全国高校商业精英挑战赛赛事一体化管理平台",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "pdfNumber": "45",
+      "page": 5,
+      "category": "A类竞赛",
+      "level": "国家级",
+      "name": "全国财经院校创新创业大赛",
+      "organizer": "教育部高等学校创新创业教育指导委、全国财经院校创新创业联盟",
+      "campusUnit": "心理与创业教育学院",
+      "url": "https://sei.sufe.edu.cn/",
+      "kind": "organizer",
+      "note": "全国财经院校创新创业联盟相关官方发布入口；本届承办院校可能变化。",
+      "evidence": [
+        "https://sei.sufe.edu.cn/0b/b8/c9915a265144/page.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1227,
+        "title": "创业学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_83c879bc"
+    },
+    {
+      "id": 46,
+      "pdfNumber": "46",
+      "page": 5,
+      "category": "A类竞赛",
+      "level": "全国性",
+      "name": "全国大学生单项锦标赛",
+      "organizer": "教育部、国家体育总局、中国大学生体育协会",
+      "campusUnit": "体育教研部",
+      "url": "https://www.sports.edu.cn/",
+      "kind": "organizer",
+      "note": "赛事统称：接入学生体育联合会公开通知，需按具体项目核实。",
+      "evidence": [
+        "https://www.sports.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 401,
+        "title": "中国学生体育联合会",
+        "reason": null
+      },
+      "connectedSourceId": "src_354c6c9b"
+    },
+    {
+      "id": 47,
+      "pdfNumber": "47",
+      "page": 5,
+      "category": "A类竞赛",
+      "level": "全国性",
+      "name": "中国研究生创新实践系列大赛",
+      "organizer": "教育部学位管理与研究生教育司指导、中国学位与研究生教育学会、科协青少年科技中心",
+      "campusUnit": "研究生专项",
+      "url": "https://cpipc.acge.org.cn/",
+      "kind": "contest",
+      "note": "系列赛事共用官方平台；具体资格和赛程以子赛通知为准。",
+      "evidence": [
+        "https://cpipc.acge.org.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 3411,
+        "title": "中国研究生创新实践系列大赛管理平台",
+        "reason": null
+      },
+      "connectedSourceId": "src_f91df2db"
+    },
+    {
+      "id": 48,
+      "pdfNumber": "48",
+      "page": 5,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "大学生新文科实践创新大赛（广东省教育厅指定赛）",
+      "organizer": "全国新文科教育研究中心主办",
+      "campusUnit": "教务处、各相关学院",
+      "url": "https://xwkds.sdu.edu.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://xwkds.sdu.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 339,
+        "title": "大学生新文科实践创新大赛官网",
+        "reason": null
+      },
+      "connectedSourceId": "src_d6f62e2c"
+    },
+    {
+      "id": 49,
+      "pdfNumber": "49",
+      "page": 5,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“智盛杯”全国大学生金融科技创新能力大赛",
+      "organizer": "高等学校国家级实验教学示范中心联席会经济与管理学科组",
+      "campusUnit": "金融与投资学院",
+      "url": "https://www.zsyun.net.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.zsyun.net.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "network",
+        "reason": "网络连接失败，请检查网络后重试（DEPTH_ZERO_SELF_SIGNED_CERT）",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "pdfNumber": "50",
+      "page": 5,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“普惠金融·青春践行”大学生社会实践竞赛",
+      "organizer": "中国金融教育发展基金会",
+      "campusUnit": "金融与投资学院",
+      "url": "https://www.cfdfe.cn/",
+      "kind": "organizer",
+      "note": "主办方中国金融教育发展基金会通知入口。",
+      "evidence": [
+        "https://www.cfdfe.cn/content/1970"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2472,
+        "title": "中国金融教育发展基金会",
+        "reason": null
+      },
+      "connectedSourceId": "src_055a5c0f"
+    },
+    {
+      "id": 51,
+      "pdfNumber": "51",
+      "page": 5,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "郑商所杯全国大学生期货模拟交易大赛（省级实践教学基地比赛项目）",
+      "organizer": "郑州商品交易所、中国期货业协会",
+      "campusUnit": "金融与投资学院",
+      "url": "https://edu.czce.com.cn/",
+      "kind": "organizer",
+      "note": "郑商所官方衍生品学院入口，赛事现名与目录可能不同，应核对本届通知。",
+      "evidence": [
+        "https://edu.czce.com.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "timeout",
+        "reason": "读取超时，请稍后重试",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "id": 52,
+      "pdfNumber": "52",
+      "page": 5,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "CFA协会全球投资分析大赛",
+      "organizer": "美国CFA协会",
+      "campusUnit": "金融与投资学院",
+      "url": "https://www.cfainstitute.org/en/societies/challenge",
+      "kind": "contest",
+      "note": "CFA Institute Research Challenge全球赛事入口。",
+      "evidence": [
+        "https://www.cfainstitute.org/en/societies/challenge"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 7921,
+        "title": "Research Challenge | CFA Institute",
+        "reason": null
+      },
+      "connectedSourceId": "src_9bd9a7ca"
+    },
+    {
+      "id": 53,
+      "pdfNumber": "53",
+      "page": 5,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "POCIB全国外贸从业能力大赛",
+      "organizer": "中国国际贸易学会",
+      "campusUnit": "经济贸易学院",
+      "url": "http://winner.pocib.com/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://jgxy.xatu.edu.cn/__local/6/3E/C3/361905D6E5DB724897E2D79F970_EE11C1E2_2434E.pdf"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 404 Not Found",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 404,
+          "chars": 62,
+          "title": "Not Found",
+          "reason": "HTTP 404"
+        }
+      ]
+    },
+    {
+      "id": 54,
+      "pdfNumber": "54",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "OCALE全国跨境电商创新创业能力大赛",
+      "organizer": "中国国际贸易学会",
+      "campusUnit": "经济贸易学院",
+      "url": "https://ds.ocale.net/",
+      "kind": "contest",
+      "note": "官方文件发布域名，注意区分同平台的POCIB和OCALE。",
+      "evidence": [
+        "https://ds.ocale.net/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 404 Not Found",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 404,
+          "chars": 62,
+          "title": "Not Found",
+          "reason": "HTTP 404"
+        }
+      ]
+    },
+    {
+      "id": 55,
+      "pdfNumber": "55",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国数字贸易技能大赛",
+      "organizer": "中国对外贸易经济合作企业协会",
+      "campusUnit": "经济贸易学院",
+      "url": "https://www.idtrade.cn/User/Contest",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.idtrade.cn/User/Contest"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 919,
+        "title": "数字贸易在线平台中国对外贸易经济合作企业协会",
+        "reason": null
+      },
+      "connectedSourceId": "src_92e428c1"
+    },
+    {
+      "id": 56,
+      "pdfNumber": "56",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生数字商业应用能力大赛",
+      "organizer": "全国大学生数字商业应用能力大赛竞赛组织委员会",
+      "campusUnit": "经济贸易学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "候选网站现名为“数智链应用大赛”，与PDF名称不同；未确认同一赛事，暂不接入。",
+      "evidence": [
+        "https://www.dabc.org.cn/index.html"
+      ]
+    },
+    {
+      "id": 57,
+      "pdfNumber": "57",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国高校大学生ESG分析决策大赛",
+      "organizer": "中国商业经济学会",
+      "campusUnit": "工商管理学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "搜索有同名近似ESG赛事，尚未核实与目录主办方一致的官网。",
+      "evidence": []
+    },
+    {
+      "id": 58,
+      "pdfNumber": "58",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "蓝桥杯全国软件和信息技术专业人才大赛",
+      "organizer": "国信蓝桥教育科技股份有限公司",
+      "campusUnit": "计算机学院/大数据与人工智能学院",
+      "url": "https://dasai.lanqiao.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://dasai.lanqiao.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "蓝桥杯大赛 — 全国大学生TMT行业赛事",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 59,
+      "pdfNumber": "59",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国财经高校法律职业技能大赛",
+      "organizer": "中国法学会法学教育研究会",
+      "campusUnit": "法学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "由不同财经高校轮流举办，尚未核实当前主办通知入口。",
+      "evidence": []
+    },
+    {
+      "id": 60,
+      "pdfNumber": "60",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生模拟法庭竞赛",
+      "organizer": "教育部国家级实验教学示范中心法学组联席会",
+      "campusUnit": "法学院",
+      "url": "https://mootcourt.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://mootcourt.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 270,
+        "title": "全国大学生模拟法庭竞赛官网-NCMC-国模",
+        "reason": null
+      },
+      "connectedSourceId": "src_7b0bc3aa"
+    },
+    {
+      "id": 61,
+      "pdfNumber": "61",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生金融法知识竞赛",
+      "organizer": "中国法学会银行法学研究会",
+      "campusUnit": "法学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "未核实银行法学研究会对应赛事官网，不替换成中金所等其他金融知识赛。",
+      "evidence": []
+    },
+    {
+      "id": 62,
+      "pdfNumber": "62",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省学生“学宪法讲宪法”活动",
+      "organizer": "广东省教育厅",
+      "campusUnit": "法学院",
+      "url": "https://qspfw.moe.gov.cn/",
+      "kind": "organizer",
+      "note": "教育部全国青少年普法网；广东省选拔需另看本省和学校通知。",
+      "evidence": [
+        "https://qspfw.moe.gov.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2302,
+        "title": "教育部全国青少年普法网",
+        "reason": null
+      },
+      "connectedSourceId": "src_4e3c801c"
+    },
+    {
+      "id": 63,
+      "pdfNumber": "63",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省本科高校模拟法庭竞赛",
+      "organizer": "广东省法学会法学教育研究会",
+      "campusUnit": "法学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "未确认广东省赛独立官网，不替换为全国模拟法庭竞赛。",
+      "evidence": []
+    },
+    {
+      "id": 64,
+      "pdfNumber": "64",
+      "page": 6,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生版权知识演讲大赛",
+      "organizer": "广东省版权局",
+      "campusUnit": "法学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "未核实省版权演讲赛事稳定官方发布入口。",
+      "evidence": []
+    },
+    {
+      "id": 65,
+      "pdfNumber": "65",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生心理与行为在线实验精英赛",
+      "organizer": "中央财经大学、广州大学、南开大学、山东师范大学、西南大学、中国人民大学以及Credamo见数",
+      "campusUnit": "心理与创业教育学院",
+      "url": "https://www.credamo.com/",
+      "kind": "organizer",
+      "note": "目录列明的联合组织平台入口；未确认独立赛事官网。",
+      "evidence": [
+        "https://www.credamo.com/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "Credamo见数 官网",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 66,
+      "pdfNumber": "66",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "“创青春”粤港澳大湾区青年创新创业大赛",
+      "organizer": "共青团广东省委员会联合广东省教育厅、广东省科学技术厅等",
+      "campusUnit": "心理与创业教育学院",
+      "url": "https://www.gdcyl.org/xxb/",
+      "kind": "organizer",
+      "note": "共青团广东省委学校部公开通知入口，暂未核实本赛事独立官网。",
+      "evidence": [
+        "https://www.gdcyl.org/xxb/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1837,
+        "title": "百年学联&mdash;共青团广东省委学校部、广东省学生联合会秘书处",
+        "reason": null
+      },
+      "connectedSourceId": "src_97487adf"
+    },
+    {
+      "id": 67,
+      "pdfNumber": "67",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东“众创杯”创业创新大赛大学生启航赛",
+      "organizer": "广东省人力资源和社会保障厅、广东省教育厅、广东省科学技术厅等",
+      "campusUnit": "心理与创业教育学院",
+      "url": "https://hrss.gd.gov.cn/",
+      "kind": "organizer",
+      "note": "广东省人力资源和社会保障厅公开通知；暂未核实大学生启航赛当前独立入口。",
+      "evidence": [
+        "https://hrss.gd.gov.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 3419,
+        "title": "广东省人力资源和社会保障厅",
+        "reason": null
+      },
+      "connectedSourceId": "src_c95c3f6e"
+    },
+    {
+      "id": 68,
+      "pdfNumber": "68",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "“高创杯”广东高校科技成果转化路演大赛",
+      "organizer": "广东省教育厅",
+      "campusUnit": "心理与创业教育学院",
+      "url": "http://www.gurfcc.com/",
+      "kind": "organizer",
+      "note": "广东高校科技成果转化线上服务平台。",
+      "evidence": [
+        "https://kyc.gzmtu.edu.cn/info/1057/2341.htm"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "广东高校科技成果转化中心",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 69,
+      "pdfNumber": "69",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省普通高校军事理论知识竞赛",
+      "organizer": "广东省教育厅",
+      "campusUnit": "心理与创业教育学院",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 70,
+      "pdfNumber": "70",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省本科高校心理学类专业学生心理咨询技能大赛",
+      "organizer": "广东省本科高校心理学类专业教学指导委员会、广东省中小学心理健康教育指导中心",
+      "campusUnit": "心理与创业教育学院",
+      "url": null,
+      "kind": "unresolved",
+      "note": "暂未确认专业教学指导委员会的稳定赛事入口。",
+      "evidence": []
+    },
+    {
+      "id": 71,
+      "pdfNumber": "71",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "数字金融挑战赛（原全国大学生创新发明大赛）",
+      "organizer": "广东高等教育学会新商科实验教学专业委员会",
+      "campusUnit": "实验教学中心",
+      "url": null,
+      "kind": "unresolved",
+      "note": "原名与现名跨度大，暂未确认同一赛事的稳定官方入口。",
+      "evidence": []
+    },
+    {
+      "id": 72,
+      "pdfNumber": "72",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省校园摄影大赛",
+      "organizer": "广东省教育厅",
+      "campusUnit": "党委宣传部",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 73,
+      "pdfNumber": "73",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东高校网络媒体展示节",
+      "organizer": "广东省教育厅",
+      "campusUnit": "学生工作处",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 74,
+      "pdfNumber": "74",
+      "page": 7,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "“立志•修身•博学•报国”主题教育系列活动",
+      "organizer": "广东省教育厅",
+      "campusUnit": "学生工作处",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 75,
+      "pdfNumber": "75",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生心理剧大赛",
+      "organizer": "广东省教育厅",
+      "campusUnit": "学生工作处",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 76,
+      "pdfNumber": "76",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生心理健康主题演讲大赛",
+      "organizer": "广东省教育厅",
+      "campusUnit": "学生工作处",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 77,
+      "pdfNumber": "77",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东大学生年度人物",
+      "organizer": "广东省教育厅",
+      "campusUnit": "学生工作处、团委",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 78,
+      "pdfNumber": "78",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生心理漫画大赛",
+      "organizer": "广东省教育厅",
+      "campusUnit": "学生工作处",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 79,
+      "pdfNumber": "79",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生心理科普短视频大赛",
+      "organizer": "广东省教育厅",
+      "campusUnit": "学生工作处",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 80,
+      "pdfNumber": "80",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“东方财富杯”全国大学生金融挑战赛",
+      "organizer": "中国青年创业就业基金会；东方财富信息股份有限公司",
+      "campusUnit": "校团委",
+      "url": "https://young.eastmoney.com/",
+      "kind": "organizer",
+      "note": "官方东方财富赛事平台目前显示金融素养活动，金融挑战赛本届信息待核实，不能当作已开放报名。",
+      "evidence": [
+        "https://finance.eastmoney.com/a/202604073696398690.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1097,
+        "title": "“东方财富杯”全国大学生金融素养提升活动",
+        "reason": null
+      },
+      "connectedSourceId": "src_7ce8ba63"
+    },
+    {
+      "id": 81,
+      "pdfNumber": "81",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "粤港澳大湾区大学生艺术节",
+      "organizer": "广东省教育厅",
+      "campusUnit": "校团委",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "pdfNumber": "82",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生艺术展演",
+      "organizer": "广东省教育厅",
+      "campusUnit": "校团委",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 83,
+      "pdfNumber": "83",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东大学生校园文体艺术季",
+      "organizer": "广东省教育厅",
+      "campusUnit": "校团委",
+      "url": "https://www.gdcyl.org/xxb/",
+      "kind": "organizer",
+      "note": "共青团广东省委学校部公开通知入口，暂未核实本赛事独立官网。",
+      "evidence": [
+        "https://www.gdcyl.org/xxb/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1837,
+        "title": "百年学联&mdash;共青团广东省委学校部、广东省学生联合会秘书处",
+        "reason": null
+      },
+      "connectedSourceId": "src_97487adf"
+    },
+    {
+      "id": 84,
+      "pdfNumber": "84",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大中小学校“百歌颂中华”歌咏活动",
+      "organizer": "广东省教育厅",
+      "campusUnit": "校团委",
+      "url": "https://edu.gd.gov.cn/zxzx/tzgg/",
+      "kind": "organizer",
+      "note": "按PDF主办单位接入广东省教育厅通知栏目；不是独立赛事官网，不保证栏目包含每项最新通知。",
+      "evidence": [
+        "https://edu.gd.gov.cn/zxzx/tzgg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 403 Forbidden",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 403,
+          "chars": 19,
+          "title": "403 Forbidden",
+          "reason": "HTTP 403"
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "pdfNumber": "85",
+      "page": 8,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国财经高校信息素养大赛",
+      "organizer": "全国财经高校图书情报专业委员会",
+      "campusUnit": "图书馆",
+      "url": "https://zhitu.sozdata.com/",
+      "kind": "contest",
+      "note": "官方指定比赛平台通常需校园IP或登录；不代登录、不宣称已读登录后内容。",
+      "evidence": [
+        "https://tsg.hbue.edu.cn/98/c6/c5981a366790/page.htm"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "知图-图情人自己的平台",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 86,
+      "pdfNumber": "86",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省运动会",
+      "organizer": "广东省人民政府、广东省体育局",
+      "campusUnit": "体育教研部",
+      "url": "https://tyj.gd.gov.cn/",
+      "kind": "organizer",
+      "note": "广东省体育局公开通知，综合运动会不是单一赛事。",
+      "evidence": [
+        "https://tyj.gd.gov.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 4355,
+        "title": "广东省体育局网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_5d89d98f"
+    },
+    {
+      "id": 87,
+      "pdfNumber": "87",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生运动会",
+      "organizer": "广东省教育厅、广东省体育局、广东省体育艺术联合会",
+      "campusUnit": "体育教研部",
+      "url": "https://www.gdssa.com/a/daxueshengtiyu/",
+      "kind": "organizer",
+      "note": "联合会曾发布官网迁移公告，接入前需检查当前页面及跳转。",
+      "evidence": [
+        "https://www.gdssa.com/a/daxueshengtiyu/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 924,
+        "title": "大学生体育_我的网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_c27045be"
+    },
+    {
+      "id": 88,
+      "pdfNumber": "88",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省大学生各项锦标赛（联赛）",
+      "organizer": "广东省教育厅、广东省体育艺术联合会",
+      "campusUnit": "体育教研部",
+      "url": "https://www.gdssa.com/a/daxueshengtiyu/",
+      "kind": "organizer",
+      "note": "联合会曾发布官网迁移公告，接入前需检查当前页面及跳转。",
+      "evidence": [
+        "https://www.gdssa.com/a/daxueshengtiyu/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 924,
+        "title": "大学生体育_我的网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_c27045be"
+    },
+    {
+      "id": 89,
+      "pdfNumber": "89",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "市级",
+      "name": "广州市运动会",
+      "organizer": "广州市体育局、广州市教育局",
+      "campusUnit": "体育教研部",
+      "url": "https://tyj.gz.gov.cn/tzgg/gggs/",
+      "kind": "organizer",
+      "note": "广州市体育局公告栏目，按具体项目核实通知。",
+      "evidence": [
+        "https://tyj.gz.gov.cn/tzgg/gggs/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1436,
+        "title": "广州市体育局网站-",
+        "reason": null
+      },
+      "connectedSourceId": "src_c84b8cdb"
+    },
+    {
+      "id": 90,
+      "pdfNumber": "90",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "市级",
+      "name": "广州市单项锦标赛",
+      "organizer": "广州市体育局、广州市教育局",
+      "campusUnit": "体育教研部",
+      "url": "https://tyj.gz.gov.cn/tzgg/gggs/",
+      "kind": "organizer",
+      "note": "广州市体育局公告栏目，按具体项目核实通知。",
+      "evidence": [
+        "https://tyj.gz.gov.cn/tzgg/gggs/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1436,
+        "title": "广州市体育局网站-",
+        "reason": null
+      },
+      "connectedSourceId": "src_c84b8cdb"
+    },
+    {
+      "id": 91,
+      "pdfNumber": "91",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国管理案例精英赛",
+      "organizer": "全国工商管理专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.cmcc-dlut.cn/",
+      "kind": "organizer",
+      "note": "中国管理案例共享中心赛事通知入口。",
+      "evidence": [
+        "https://www.cmcc-dlut.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（14 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 14,
+          "title": "中国管理案例共享中心",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 92,
+      "pdfNumber": "92",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国MPAcc学生案例大赛",
+      "organizer": "全国会计专业学位研究生教育指导委员会、MPAcc学生案例大赛组委会",
+      "campusUnit": "研究生专项",
+      "url": "http://alds.mpaccesc.ruc.edu.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://mpacc.njupt.edu.cn/2026/0319/c7646a298063/page.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 426,
+        "title": "案例大赛官网",
+        "reason": null
+      },
+      "connectedSourceId": "src_03ef31a7"
+    },
+    {
+      "id": 93,
+      "pdfNumber": "93",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "法律专业学位研究生法律文书写作大赛",
+      "organizer": "全国法律专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "http://www.lawyerstudy.com.cn/gg/",
+      "kind": "organizer",
+      "note": "全国法律专业学位研究生教育指导委员会公告。",
+      "evidence": [
+        "https://www.lawyerstudy.com.cn/gg/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_4xx",
+        "reason": "HTTP 404 Not Found",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 404,
+          "chars": 49,
+          "title": "404 - 找不到文件或目录。",
+          "reason": "HTTP 404"
+        }
+      ]
+    },
+    {
+      "id": 94,
+      "pdfNumber": "94",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“中国WTO模拟法庭”比赛",
+      "organizer": "商务部条法司、中国WTO模拟法庭竞赛组委会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "未确认本届WTO模拟法庭竞赛独立官方入口。",
+      "evidence": []
+    },
+    {
+      "id": 95,
+      "pdfNumber": "95",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "CATTI杯全国翻译大赛",
+      "organizer": "全国翻译专业学位研究生教育指导委员会、中国外文局翻译院",
+      "campusUnit": "研究生专项",
+      "url": "https://www.catticenter.com/qgfyds",
+      "kind": "contest",
+      "note": "CATTI杯官方相关入口，届次和现名需按官网核对。",
+      "evidence": [
+        "https://www.catticenter.com/qgfyds"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "http_5xx",
+        "reason": "HTTP 500 Internal Server Error",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 96,
+      "pdfNumber": "86",
+      "page": 9,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国口译大赛（英语）",
+      "organizer": "中国外文局、中国翻译协会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.lscat.cn/",
+      "kind": "contest",
+      "note": "PDF此项原序号误写86，按文档顺序编号96，保留原始编号。",
+      "evidence": [
+        "https://jwc.shmtu.edu.cn/2025/1222/c12524a287407/page.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "kind": "readable",
+        "reason": "已读取公开正文；具体赛事要求须核对官方通知",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": 200,
+        "sourceId": "src_31c8dffe"
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 200,
+          "title": "训联 | 跨界能力实训",
+          "reason": "返回登录页"
+        }
+      ]
+    },
+    {
+      "id": 97,
+      "pdfNumber": "97",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“儒易杯”中华文化国际翻译大赛",
+      "organizer": "全国翻译专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.aoccb.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.aoccb.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "kind": "readable",
+        "reason": "已读取公开正文；具体赛事要求须核对官方通知",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": 144,
+        "sourceId": "src_3888353c"
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 144,
+          "title": "欢迎光临“儒易杯”中华文化国际翻译大赛",
+          "reason": "返回登录页"
+        }
+      ]
+    },
+    {
+      "id": 98,
+      "pdfNumber": "98",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "韩素音国际翻译大赛",
+      "organizer": "中国翻译协会、当代中国与世界研究院",
+      "campusUnit": "研究生专项",
+      "url": "https://www.tac-online.org.cn/",
+      "kind": "organizer",
+      "note": "中国翻译协会官方发布入口；未把历届静态通知当作本届报名状态。",
+      "evidence": [
+        "https://www.tac-online.org.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 4443,
+        "title": "中国翻译协会",
+        "reason": null
+      },
+      "connectedSourceId": "src_d3e13a33"
+    },
+    {
+      "id": 99,
+      "pdfNumber": "99",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国MIB国际贸易融资竞赛",
+      "organizer": "全国国际商务专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "旧教指委域名出现博彩内容，未接入。需核实新的官方赛事发布渠道。",
+      "evidence": [
+        "https://fgc.sicau.edu.cn/info/1016/2634.htm"
+      ]
+    },
+    {
+      "id": 100,
+      "pdfNumber": "100",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国MIB国际商务谈判赛",
+      "organizer": "全国国际商务专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "旧教指委域名出现博彩内容，未接入。需核实新的官方赛事发布渠道。",
+      "evidence": [
+        "https://fgc.sicau.edu.cn/info/1016/2634.htm"
+      ]
+    },
+    {
+      "id": 101,
+      "pdfNumber": "101",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国研究生出口管制综合能力竞赛",
+      "organizer": "全国国际商务专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "旧教指委域名出现博彩内容，未接入。需核实新的官方赛事发布渠道。",
+      "evidence": [
+        "https://fgc.sicau.edu.cn/info/1016/2634.htm"
+      ]
+    },
+    {
+      "id": 102,
+      "pdfNumber": "102",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国国际商务专业学位创新创业精英挑战赛",
+      "organizer": "全国国际商务专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "旧教指委域名出现博彩内容，未接入。需核实新的官方赛事发布渠道。",
+      "evidence": [
+        "https://fgc.sicau.edu.cn/info/1016/2634.htm"
+      ]
+    },
+    {
+      "id": 103,
+      "pdfNumber": "103",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "MIB全球供应链安全与管理专业能力竞赛",
+      "organizer": "全国国际商务专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "旧教指委域名出现博彩内容，未接入。需核实新的官方赛事发布渠道。",
+      "evidence": [
+        "https://fgc.sicau.edu.cn/info/1016/2634.htm"
+      ]
+    },
+    {
+      "id": 104,
+      "pdfNumber": "104",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "国际商务专业学位研究生案例竞赛",
+      "organizer": "全国国际商务专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "旧教指委域名出现博彩内容，未接入。需核实新的官方赛事发布渠道。",
+      "evidence": [
+        "https://fgc.sicau.edu.cn/info/1016/2634.htm"
+      ]
+    },
+    {
+      "id": 105,
+      "pdfNumber": "105",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国高校数字金融案例大赛",
+      "organizer": "全国金融专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "http://www.mf.edu.cn/",
+      "kind": "organizer",
+      "note": "全国金融专业学位研究生教育指导委员会官方通知入口。",
+      "evidence": [
+        "https://www.mf.edu.cn/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "network",
+        "reason": "网络连接失败，请检查网络后重试（ENOTFOUND）",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "pdfNumber": "106",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国高校数字经济实践成果大赛",
+      "organizer": "全国数字经济专业学位研究生教育指导委员会、全国高校数字经济实践成果大赛组委会",
+      "campusUnit": "研究生专项",
+      "url": "https://nedcpc.jcjyet.com/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://nedcpc.jcjyet.com/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 619,
+        "title": "全国高校数字经济实践成果大赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_aa51318e"
+    },
+    {
+      "id": 107,
+      "pdfNumber": "107",
+      "page": 10,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国应用统计专业学位研究生案例大赛",
+      "organizer": "全国应用统计专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "http://mas.ruc.edu.cn/",
+      "kind": "organizer",
+      "note": "全国应用统计专业学位研究生教育指导委员会。108项名称有同名近似赛事，未接入北京大数据协会的不同比赛。",
+      "evidence": [
+        "https://mas.ruc.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 533,
+        "title": "全国应用统计指导委员",
+        "reason": null
+      },
+      "connectedSourceId": "src_caa272b5"
+    },
+    {
+      "id": 108,
+      "pdfNumber": "108",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生数据分析技术技能大赛",
+      "organizer": "教育部高等学校统计学类专业教学指导委员会、全国应用统计专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "http://mas.ruc.edu.cn/",
+      "kind": "organizer",
+      "note": "全国应用统计专业学位研究生教育指导委员会。108项名称有同名近似赛事，未接入北京大数据协会的不同比赛。",
+      "evidence": [
+        "https://mas.ruc.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 533,
+        "title": "全国应用统计指导委员",
+        "reason": null
+      },
+      "connectedSourceId": "src_caa272b5"
+    },
+    {
+      "id": 109,
+      "pdfNumber": "109",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“中和杯”资产评估专业学位研究生案例大赛",
+      "organizer": "全国资产评估专业学位研究生教育指导委员会、中国学位与研究生教育学会",
+      "campusUnit": "研究生专项",
+      "url": "http://mvesc.cufe.edu.cn/",
+      "kind": "organizer",
+      "note": "全国资产评估专业学位研究生教育指导委员会共用通知入口。",
+      "evidence": [
+        "https://mvesc.cufe.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1199,
+        "title": "全国资产评估专业学位研究生教育指导委员会",
+        "reason": null
+      },
+      "connectedSourceId": "src_5e280a93"
+    },
+    {
+      "id": 110,
+      "pdfNumber": "110",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“中企华杯”高校资产评估专业研究生知识竞赛",
+      "organizer": "全国资产评估专业学位研究生教育指导委员会、中国学位与研究生教育学会",
+      "campusUnit": "研究生专项",
+      "url": "http://mvesc.cufe.edu.cn/",
+      "kind": "organizer",
+      "note": "全国资产评估专业学位研究生教育指导委员会共用通知入口。",
+      "evidence": [
+        "https://mvesc.cufe.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1199,
+        "title": "全国资产评估专业学位研究生教育指导委员会",
+        "reason": null
+      },
+      "connectedSourceId": "src_5e280a93"
+    },
+    {
+      "id": 111,
+      "pdfNumber": "111",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "中国资产评估学术论坛论文竞赛",
+      "organizer": "全国资产评估专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "http://mvesc.cufe.edu.cn/",
+      "kind": "organizer",
+      "note": "全国资产评估专业学位研究生教育指导委员会共用通知入口。",
+      "evidence": [
+        "https://mvesc.cufe.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1199,
+        "title": "全国资产评估专业学位研究生教育指导委员会",
+        "reason": null
+      },
+      "connectedSourceId": "src_5e280a93"
+    },
+    {
+      "id": 112,
+      "pdfNumber": "112",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "中国评估论坛论文竞赛",
+      "organizer": "全国资产评估专业学位研究生教育指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "http://mvesc.cufe.edu.cn/",
+      "kind": "organizer",
+      "note": "全国资产评估专业学位研究生教育指导委员会共用通知入口。",
+      "evidence": [
+        "https://mvesc.cufe.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1199,
+        "title": "全国资产评估专业学位研究生教育指导委员会",
+        "reason": null
+      },
+      "connectedSourceId": "src_5e280a93"
+    },
+    {
+      "id": 113,
+      "pdfNumber": "113",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "中国MBA创业大赛",
+      "organizer": "上海交通大学",
+      "campusUnit": "研究生专项",
+      "url": "https://www.mba.sjtu.edu.cn/cyds/",
+      "kind": "organizer",
+      "note": "旧创业大赛深链返回MBA主页，改用主办方入口，独立赛事当前通知待核实。",
+      "evidence": [
+        "https://mba.ucass.edu.cn/info/1031/7032.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2326,
+        "title": "交大安泰MBA_上海交通大学安泰经管学院MBA项目",
+        "reason": null
+      },
+      "connectedSourceId": "src_db8c9a3e"
+    },
+    {
+      "id": 114,
+      "pdfNumber": "114",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "尖烽时刻全国商业模拟大赛",
+      "organizer": "北欧模拟教学交流联盟中心",
+      "campusUnit": "研究生专项",
+      "url": "https://www.cesim.com/china/pt",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.cesim.com/china/pt"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 3101,
+        "title": "“尖烽时刻”全国模拟大赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_36e73a50"
+    },
+    {
+      "id": 115,
+      "pdfNumber": "115",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“人保杯”大学生保险新产品创意大赛",
+      "organizer": "中国保险学会",
+      "campusUnit": "研究生专项",
+      "url": "https://insurance.uibe.edu.cn/",
+      "kind": "campus",
+      "note": "赛事承办学院公开通知，未确认独立官网；本届名称、资格和安排仍需核实。",
+      "evidence": [
+        "https://www.picc.com.cn/xwzx/mtjj/202412/t20241202_7964.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 972,
+        "title": "对外经济贸易大学保险学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_22c219f9"
+    },
+    {
+      "id": 116,
+      "pdfNumber": "116",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "大学生精算建模技能竞赛",
+      "organizer": "中国精算师协会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.e-caa.org.cn/",
+      "kind": "organizer",
+      "note": "中国精算师协会公开通知入口。",
+      "evidence": [
+        "https://www.e-caa.org.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 474,
+        "title": "中国精算师协会",
+        "reason": null
+      },
+      "connectedSourceId": "src_e1826e04"
+    },
+    {
+      "id": 117,
+      "pdfNumber": "117",
+      "page": 11,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "中国风险管理与精算论坛比赛",
+      "organizer": "北美精算师协会、中国精算师协会",
+      "campusUnit": "研究生专项",
+      "url": "https://bxx.gduf.edu.cn/xwgg.htm",
+      "kind": "campus",
+      "note": "已有学院官网可跟进相关公告，赛事独立官网及主办单位变化仍需核实。",
+      "evidence": [
+        "https://bxx.gduf.edu.cn/info/1003/3503.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 959,
+        "title": "新闻公告-广东金融学院保险学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_real_example"
+    },
+    {
+      "id": 118,
+      "pdfNumber": "118",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“贸仲杯”国际商事仲裁模拟仲裁庭辩论赛",
+      "organizer": "中国国际经济贸易仲裁委员会",
+      "campusUnit": "研究生专项",
+      "url": "http://www.cietac.org/",
+      "kind": "organizer",
+      "note": "主办方贸仲委官方通知入口。",
+      "evidence": [
+        "https://www.cietac.org/articles/2660"
+      ],
+      "probe": {
+        "ok": true,
+        "kind": "readable",
+        "reason": "已读取公开正文；具体赛事要求须核对官方通知",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": 2357,
+        "sourceId": "src_95ead098"
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "The operation was aborted due to timeout"
+        }
+      ]
+    },
+    {
+      "id": 119,
+      "pdfNumber": "119",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生知识产权调研大赛",
+      "organizer": "中国科学与科技政策研究会知识产权政策与管理专委会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "未核实知识产权调研大赛稳定官方入口。",
+      "evidence": []
+    },
+    {
+      "id": 120,
+      "pdfNumber": "120",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国法律英语大赛",
+      "organizer": "全国法律英语大赛组委会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "法律英语考试网站不等于法律英语大赛，暂不错误接入。",
+      "evidence": []
+    },
+    {
+      "id": 121,
+      "pdfNumber": "121",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "国际刑事法院中文模拟法庭竞赛",
+      "organizer": "中国国际刑法青年学者联盟等",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "未核实中文模拟法庭的稳定官方发布入口。",
+      "evidence": []
+    },
+    {
+      "id": 122,
+      "pdfNumber": "122",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国翻译技术大赛",
+      "organizer": "中国翻译协会、中国外文局翻译院",
+      "campusUnit": "研究生专项",
+      "url": "https://www.tmxmall.com/contest/introduction",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.tmxmall.com/contest/introduction"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 4310,
+        "title": "大赛介绍 - 第四届全国翻译技术大赛",
+        "reason": null
+      },
+      "connectedSourceId": "src_1a932b3a"
+    },
+    {
+      "id": 123,
+      "pdfNumber": "123",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“外文奖”全国大学生英语翻译大赛",
+      "organizer": "中国外文局亚太传播中心",
+      "campusUnit": "研究生专项",
+      "url": "https://www.wwj.org.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.wwj.org.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 16974,
+        "title": "外文奖系列赛官网",
+        "reason": null
+      },
+      "connectedSourceId": "src_2b167652"
+    },
+    {
+      "id": 124,
+      "pdfNumber": "124",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国商务翻译大赛（NCBT）",
+      "organizer": "中外语言文化比较学会、上海市外文学会、上海市科技翻译学会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "目前只核到旧届次报名地址，未确认当前届次入口。",
+      "evidence": []
+    },
+    {
+      "id": 125,
+      "pdfNumber": "125",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生英语翻译大赛（NETCCS）",
+      "organizer": "高等学校大学外语教学研究会、全国高等师范院校外语教学与研究协作组",
+      "campusUnit": "研究生专项",
+      "url": "https://www.saikr.com/vse/netc/2026",
+      "kind": "platform",
+      "note": "高校官方通知明确指定的比赛平台；不是通用竞赛聚合页。",
+      "evidence": [
+        "https://dy.nfu.edu.cn/info/1441/7192.htm"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "可解析正文过短（0 字），可能是动态渲染页面",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 0,
+          "title": "赛氪 - 全国大学生竞赛活动平台，汇聚高含金量比赛信息，提供专业报名系统和赛事服务-赛氪",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 126,
+      "pdfNumber": "126",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "数字营销大赛",
+      "organizer": "中国服务贸易协会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.catis.org.cn/index.php?c=category&id=22",
+      "kind": "organizer",
+      "note": "中国服务贸易协会活动通知，不替换为其他主办方的同名数字营销赛。",
+      "evidence": [
+        "https://www.catis.org.cn/index.php?c=show&id=1017"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1313,
+        "title": "活动通知_中国服务贸易协会",
+        "reason": null
+      },
+      "connectedSourceId": "src_af12d372"
+    },
+    {
+      "id": 127,
+      "pdfNumber": "127",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "ACCA全国就业力×未来商业创想大赛",
+      "organizer": "特许公认会计师公会（ACCA）",
+      "campusUnit": "研究生专项",
+      "url": "https://www.accaglobal.com.cn/campaign/game-intro.html",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.accaglobal.com.cn/campaign/game-intro.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 526,
+        "title": "ACCA Job Hunting Competition 全国就业力大比拼",
+        "reason": null
+      },
+      "connectedSourceId": "src_399d7128"
+    },
+    {
+      "id": 128,
+      "pdfNumber": "128",
+      "page": 12,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“福思特杯”全国大学生资产评估知识竞赛",
+      "organizer": "中国资产评估协会、全国资产评估高等教育实验教学研究会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "与审计精英赛同属福思特品牌，但不是同一比赛；未核实独立入口。",
+      "evidence": []
+    },
+    {
+      "id": 129,
+      "pdfNumber": "129",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“工行杯”全国大学生金融科技创新大赛",
+      "organizer": "中国工商银行",
+      "campusUnit": "研究生专项",
+      "url": "https://www.gonghangbei.com/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.gonghangbei.com/"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "parse_incomplete",
+        "reason": "动态页面，未获得可核对正文",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": 80,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": 200,
+          "chars": 80,
+          "title": "&ldquo;工行杯&rdquo;全国大学生金融科技创新大赛",
+          "reason": "正文过少，可能需要动态渲染"
+        }
+      ]
+    },
+    {
+      "id": 130,
+      "pdfNumber": "130",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生数据分析科普竞赛",
+      "organizer": "中国现场统计研究会",
+      "campusUnit": "研究生专项",
+      "url": "https://bbs.spsspro.com/news/384",
+      "kind": "notice",
+      "note": "官方合作平台本届赛事通知；仅监控此通知，不宣称覆盖后续所有更新。",
+      "evidence": [
+        "https://bbs.spsspro.com/news/386"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 952,
+        "title": "2026第五届大学生数据分析科普竞赛通知-文章-SPSSPRO社区",
+        "reason": null
+      },
+      "connectedSourceId": "src_2ec3b876"
+    },
+    {
+      "id": 131,
+      "pdfNumber": "131",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "全国大学生数据分析实践赛",
+      "organizer": "中国现场统计研究会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.cdaglobal.com/article/551.html",
+      "kind": "notice",
+      "note": "合作组织方本届赛事通知，可读原文；静态通知不保证自动发现下一届。",
+      "evidence": [
+        "https://www.cdaglobal.com/article/551.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1838,
+        "title": "2026年全国大学生数据分析实践赛开启-CDA数据分析师认证官网",
+        "reason": null
+      },
+      "connectedSourceId": "src_c8c508aa"
+    },
+    {
+      "id": 132,
+      "pdfNumber": "132",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "全国性",
+      "name": "“泰迪杯”全国数据挖掘挑战赛",
+      "organizer": "“泰迪杯”数据挖掘挑战赛组织委员会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.tipdmcup.cn/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://www.tipdmcup.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 589,
+        "title": "“泰迪杯”数据挖掘挑战赛-以赛促学，以赛促教，以赛促研",
+        "reason": null
+      },
+      "connectedSourceId": "src_e9b7eb95"
+    },
+    {
+      "id": 133,
+      "pdfNumber": "133",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "全国大学生绿色金融大赛",
+      "organizer": "复旦大学国际金融、安永华明会计师事务所",
+      "campusUnit": "研究生专项",
+      "url": "https://fisf.fudan.edu.cn/",
+      "kind": "organizer",
+      "note": "目录列明的复旦大学国际金融学院入口，独立赛事及当前届次待核实。",
+      "evidence": [
+        "https://fisf.fudan.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1814,
+        "title": "复旦大学国际金融学院(FISF)｜最懂中国金融的国际化商学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_2194e6b8"
+    },
+    {
+      "id": 134,
+      "pdfNumber": "134",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "广东省审计案例大赛",
+      "organizer": "广东省审计学会",
+      "campusUnit": "研究生专项",
+      "url": null,
+      "kind": "unresolved",
+      "note": "未核实省审计学会此项赛事稳定入口。",
+      "evidence": []
+    },
+    {
+      "id": 135,
+      "pdfNumber": "135",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "大湾区杯粤港澳金融数学建模竞赛",
+      "organizer": "广东省工业与应用数学学会",
+      "campusUnit": "研究生专项",
+      "url": "https://www.tipdm.org/",
+      "kind": "platform",
+      "note": "官方竞赛文件指定的平台运营方公开通知；未接入仅含登录壳的报名深链。",
+      "evidence": [
+        "https://www.tipdm.org/u/cms/www/202510/23105416uhw1.pdf"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 6589,
+        "title": "BdRace数睿思_数据挖掘竞赛平台",
+        "reason": null
+      },
+      "connectedSourceId": "src_5e2fb699"
+    },
+    {
+      "id": 136,
+      "pdfNumber": "136",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "粤港澳高校会计案例大赛",
+      "organizer": "全国会计专业学位研究生教育指导委员会、广东省工商管理类专业教学指导委员会",
+      "campusUnit": "研究生专项",
+      "url": "https://bus.sysu.edu.cn/",
+      "kind": "campus",
+      "note": "组织方中山大学管理学院官方通知入口。",
+      "evidence": [
+        "https://bus.sysu.edu.cn/article/12212"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 2790,
+        "title": "中山大学管理学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_64966a3b"
+    },
+    {
+      "id": 137,
+      "pdfNumber": "137",
+      "page": 13,
+      "category": "B类竞赛",
+      "level": "省级",
+      "name": "大湾区杯AIForScience科技竞赛",
+      "organizer": "广东省计算数学学会",
+      "campusUnit": "研究生专项",
+      "url": "https://cse.sysu.edu.cn/gdcms/",
+      "kind": "organizer",
+      "note": "广东省计算数学学会官方发布入口。",
+      "evidence": [
+        "https://cse.sysu.edu.cn/gdcms/docs/20250903163435710213.pdf"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 544,
+        "title": "广东省计算数学学会",
+        "reason": null
+      },
+      "connectedSourceId": "src_f67834df"
+    },
+    {
+      "id": 138,
+      "pdfNumber": "138",
+      "page": 13,
+      "category": "C类竞赛",
+      "level": "市校级",
+      "name": "“版辩羊城，权论新篇”广州大学生辩论邀请赛",
+      "organizer": "广州市委宣传部",
+      "campusUnit": "法学院",
+      "url": "http://www.gzbanquan.com/m/inf_dynamic.php",
+      "kind": "organizer",
+      "note": "广州市版权保护中心公开赛事通知入口。",
+      "evidence": [
+        "https://www.gzbanquan.com/news.php?id=1361&lm=7"
+      ],
+      "probe": {
+        "ok": false,
+        "kind": "timeout",
+        "reason": "读取超时，请稍后重试",
+        "checkedAt": "2026-11-20T13:00:40.766758+08:00",
+        "chars": null,
+        "sourceId": null
+      },
+      "probeHistory": [
+        {
+          "ok": false,
+          "httpStatus": null,
+          "chars": null,
+          "title": null,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "id": 139,
+      "pdfNumber": "139",
+      "page": 13,
+      "category": "C类竞赛",
+      "level": "市校级",
+      "name": "ERP沙盘模拟大赛",
+      "organizer": "广东金融学院",
+      "campusUnit": "工商管理学院",
+      "url": "https://gsgl.gduf.edu.cn/",
+      "kind": "campus",
+      "note": "校内工商管理学院通知入口，未找到独立赛事官网。",
+      "evidence": [
+        "https://gsgl.gduf.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 989,
+        "title": "广东金融学院工商管理学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_b5a5f9f0"
+    },
+    {
+      "id": 140,
+      "pdfNumber": "140",
+      "page": 14,
+      "category": "C类竞赛",
+      "level": "市校级",
+      "name": "致远杯物流大赛",
+      "organizer": "广东金融学院",
+      "campusUnit": "工商管理学院",
+      "url": "https://gsgl.gduf.edu.cn/",
+      "kind": "campus",
+      "note": "校内工商管理学院通知入口，未找到独立赛事官网。",
+      "evidence": [
+        "https://gsgl.gduf.edu.cn/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 989,
+        "title": "广东金融学院工商管理学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_b5a5f9f0"
+    },
+    {
+      "id": 141,
+      "pdfNumber": "141",
+      "page": 14,
+      "category": "C类竞赛",
+      "level": "市校级",
+      "name": "银行技能大赛",
+      "organizer": "广东金融学院",
+      "campusUnit": "会计学院",
+      "url": "https://kjx.gduf.edu.cn/",
+      "kind": "campus",
+      "note": "校内会计学院通知入口，未替换为其他高校同名技能赛。",
+      "evidence": [
+        "https://kjx.gduf.edu.cn/info/1110/2449.htm"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1366,
+        "title": "广东金融学院会计学院",
+        "reason": null
+      },
+      "connectedSourceId": "src_701f346d"
+    },
+    {
+      "id": 142,
+      "pdfNumber": "142",
+      "page": 14,
+      "category": "C类竞赛",
+      "level": "市校级",
+      "name": "“赢在广州”暨粤港澳大湾区大学生创业大赛",
+      "organizer": "广州市人力资源和社会保障局",
+      "campusUnit": "心理与创业教育学院",
+      "url": "https://rsj.gz.gov.cn/ywzt/jycy/gxbys/cyds/",
+      "kind": "contest",
+      "note": "",
+      "evidence": [
+        "https://rsj.gz.gov.cn/ywzt/jycy/gxbys/cyds/"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1155,
+        "title": "“赢在广州”大学生创业大赛-广州市人力资源和社会保障局网站",
+        "reason": null
+      },
+      "connectedSourceId": "src_2ae47c61"
+    },
+    {
+      "id": 143,
+      "pdfNumber": "143",
+      "page": 14,
+      "category": "C类竞赛",
+      "level": "市校级",
+      "name": "“青创杯”广州青年创新创业大赛",
+      "organizer": "共青团广州市委员会、中共广州市委组织部、中共广州市委统战部等",
+      "campusUnit": "心理与创业教育学院",
+      "url": "https://www.gz12355.net/UInnovation/",
+      "kind": "platform",
+      "note": "广州青年创新创业大赛官方指定平台。",
+      "evidence": [
+        "https://kjj.gz.gov.cn/xwlb/yw/content/post_10949711.html"
+      ],
+      "probe": {
+        "ok": true,
+        "httpStatus": 200,
+        "chars": 1106,
+        "title": "“青创汇”广州青年就业创业综合平台",
+        "reason": null
+      },
+      "connectedSourceId": "src_4b7833ee"
+    },
+    {
+      "id": 144,
+      "pdfNumber": "144",
+      "page": 14,
+      "category": "C类竞赛",
+      "level": "市校级",
+      "name": "“北江杯”创新创业大赛",
+      "organizer": "广东清远高新技术产业开发区管理委员会、广东省职教城事务中心",
+      "campusUnit": "（清远校区）指导学生参赛",
+      "url": null,
+      "kind": "unresolved",
+      "note": "清远高新杯/北江杯存在历届通知，暂未核实当前稳定官方入口。",
+      "evidence": []
+    }
+  ],
+  "version": 1,
+  "verifiedAt": "2026-11-17",
+  "sourceNote": "学校竞赛认可目录，不是当前报名通知；不据此推断用户资格、报名开放或截止时间。",
+  "numberingNote": "第9页全国口译大赛原序号重复写为86，按文档顺序保留为第96项。",
+  "research": {
+    "reviewedAt": "2026-11-19",
+    "method": "公开资料整理，非AI个人推荐；是否加分以本校规定为准，报名以本届官网为准。",
+    "socialReview": {
+      "douyin": "已检索公开参赛经验与赛事介绍，营销说法不作为资格或加分依据。",
+      "xiaohongshu": "检索及公开页面访问未取得可读正文，未据此作出判断。"
+    },
+    "items": [
+      {
+        "id": "mcm-icm-2027",
+        "name": "2027 MCM/ICM 美国大学生数学建模竞赛",
+        "url": "https://www.contest.comap.com/undergraduate/contests/mcm/instructions.php",
+        "value": "值得了解：数学建模、数据分析与英文报告可以形成同一份完整项目成果。",
+        "effort": "需组队并安排集中比赛时间；每队100美元。能否获得校内认可须另行核实。",
+        "status": "官方已公布2027规则；报名截止为2027年1月28日15:00（美东EST），不要直接当作北京时间。",
+        "next": "先读官方规则，再确认队友、英语写作分工、预算及寒假时间。",
+        "evidence": [
+          {
+            "url": "https://www.contest.comap.com/undergraduate/contests/mcm/instructions.php",
+            "label": "2027官方资格、费用与时区规则"
+          },
+          {
+            "url": "https://www.contest.comap.com/undergraduate/contests/",
+            "label": "主办方赛事介绍"
+          }
+        ]
+      },
+      {
+        "id": "cumcm",
+        "catalogId": 8,
+        "name": "全国大学生数学建模竞赛",
+        "url": "https://www.mcm.edu.cn/",
+        "value": "值得了解：适合把数学、编程和论文表达结合起来。",
+        "effort": "需要建模、计算和写作准备；个人是否适合仍需结合能力与时间核对。",
+        "status": "官网当前主要是2026结果与2027征题消息，不等于2027学生报名已开始。",
+        "next": "先找学校组织教师，用往届真题练习，等待下一届正式参赛通知。",
+        "evidence": [
+          {
+            "url": "https://www.mcm.edu.cn/",
+            "label": "竞赛主办方官网"
+          }
+        ]
+      },
+      {
+        "id": "market-survey",
+        "catalogId": 10,
+        "name": "全国大学生市场调查与分析大赛",
+        "url": "http://www.china-cssc.org/",
+        "value": "值得了解：可以积累调研设计、数据分析、报告和展示经验。",
+        "effort": "不同组别、校内组织与阶段期限分别核实；不要把短视频中的“无门槛”当作规则。",
+        "status": "已查到第十七届参赛通知；校内报名与全国赛程不能混用，当前能否报名待核实。",
+        "next": "向本校负责教师确认参赛代码、报名是否结束及所在组别。",
+        "evidence": [
+          {
+            "url": "http://www.china-cssc.org/",
+            "label": "主办方官网"
+          },
+          {
+            "url": "https://www.czu.cn/_t1006/2026/1008/c6a178011/page.htm",
+            "label": "高校发布的第十七届通知（不能替代本校安排）"
+          }
+        ]
+      },
+      {
+        "id": "fltrp",
+        "catalogId": 15,
+        "name": "外研社·国才杯“理解当代中国”全国大学生外语能力大赛",
+        "url": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+        "value": "值得了解：有笔译、国际传播、短视频等不同方向，适合核对自己的外语能力发展目标。",
+        "effort": "须核对具体赛项与晋级要求；已有语言基础不等于符合所有参赛条件。",
+        "status": "2026通知规定校赛4—10月、省赛9—11月、国赛10—12月；国赛通知不等于新生可直接报名。",
+        "next": "先问本校外语学院是否还有正式入口或下一届选拔安排。",
+        "evidence": [
+          {
+            "url": "https://ucc.fltrp.com/c/2026-04-15/517928.shtml",
+            "label": "2026主办方正式通知"
+          }
+        ]
+      },
+      {
+        "id": "challenge-cup",
+        "catalogId": 3,
+        "name": "“挑战杯”课外学术科技作品竞赛 / 创业计划竞赛",
+        "url": "https://www.tiaozhanbei.net/",
+        "value": "值得了解：适合已有研究或创业项目的团队形成作品；两类赛事需要分别看待。",
+        "effort": "项目准备与团队协作要求较高，不能仅为了拿证仓促报名。",
+        "status": "官网说明两个项目交叉轮流开展；本校选拔时间与参赛资格仍须核实。",
+        "next": "先明确学术作品或创业计划方向，再找校团委核对本届校赛要求。",
+        "evidence": [
+          {
+            "url": "https://www.tiaozhanbei.net/",
+            "label": "主办方官方介绍"
+          }
+        ]
+      }
+    ]
+  },
+  "accessCheckedAt": "2026-11-20T13:00:40.766758+08:00"
+}
