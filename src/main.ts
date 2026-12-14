@@ -13,9 +13,15 @@ try {
   // ignore storage errors
 }
 
-// 3. 默认直达「机会中心」展示真实内容
+// 3. 默认直达「机会中心」展示真实内容，并提供公网加载期间的路由兜底避免竞态报错
 if (!window.location.hash || window.location.hash === '#/' || window.location.hash === '#') {
   window.location.hash = '#/opportunities';
+}
+if (typeof (window as any).currentRoute !== 'function') {
+  (window as any).currentRoute = () => {
+    const parts = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
+    return { name: parts[0] || 'opportunities', arg: parts[1] || null };
+  };
 }
 
 // 4. 拦截演示卡片中的外链点击（查看原文 / 打开原文 / 官方入口），优雅说明 SIFT 权限边界
