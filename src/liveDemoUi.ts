@@ -1,7 +1,5 @@
-// 拾序 SIFT · 在线交互演示版「极简单行导览条 + 紧凑右下黑色巡检浮卡 + 暂不考虑回收区」
+// 拾序 SIFT · 在线交互演示版「极简单行导览条 + 紧凑右下黑色巡检浮卡」
 import {
-  getIgnoredOpportunities,
-  restoreIgnoredOpportunity,
   runSimulatedOfficialRound,
   type LiveScanOutcome,
 } from './mockService';
@@ -608,70 +606,11 @@ function spotlightSelector(selector: string): void {
   poll();
 }
 
-function renderIgnoredBin(): void {
-  const main = document.querySelector('main.main');
-  if (!main) return;
-  const hash = window.location.hash || '#/opportunities';
-  const onOpp = hash.startsWith('#/opportunities') || hash === '#/' || hash === '#';
-  const existingWrap = document.getElementById('sift-ignored-wrap');
-  const items = getIgnoredOpportunities();
-
-  if (!onOpp || !items.length) {
-    existingWrap?.remove();
-    return;
-  }
-
-  let wrap = existingWrap;
-  let box = document.getElementById('sift-ignored-bin') as HTMLDetailsElement | null;
-  const wasOpen = box ? box.open : false;
-  if (!wrap) {
-    wrap = document.createElement('div');
-    wrap.id = 'sift-ignored-wrap';
-    wrap.className = 'sift-ignored-wrap';
-    box = document.createElement('details');
-    box.id = 'sift-ignored-bin';
-    box.className = 'sift-ignored-bin';
-    wrap.appendChild(box);
-    main.appendChild(wrap);
-  }
-  if (!box) return;
-  box.open = wasOpen;
-  box.innerHTML = `
-    <summary>
-      <span class="sift-ignored-pill">
-        <span>已暂不考虑 / 降频列表</span>
-        <span class="sift-ignored-count">${items.length}</span>
-      </span>
-      <span class="sift-ignored-hint">点开随时一键捡回 ▾</span>
-    </summary>
-    <div class="sift-ignored-list">
-      ${items
-        .map(
-          (item) => `
-        <div class="sift-ignored-row">
-          <div class="sift-ignored-meta">
-            <div class="sift-ignored-title">
-              <span class="sift-ignored-kind">${item.kind === 'career' ? '实习' : '竞赛'}</span>
-              <span>${esc(item.title)}</span>
-            </div>
-            <div class="sift-ignored-sub">${esc(item.subtitle)} · 已降频暂缓</div>
-          </div>
-          <button type="button" class="sift-restore-btn" data-demo-restore-kind="${item.kind}" data-demo-restore-id="${esc(item.id)}">
-            捡回列表
-          </button>
-        </div>`
-        )
-        .join('')}
-    </div>
-  `;
-}
-
 export function installLiveDemoUi(): void {
   injectStyles();
 
   const boot = () => {
     renderTourStrip();
-    renderIgnoredBin();
     const liveBtn = document.querySelector<HTMLButtonElement>('#live-status [data-act="tick"]');
     if (liveBtn && !liveBtn.dataset.enhanced) {
       liveBtn.dataset.enhanced = '1';
@@ -688,7 +627,6 @@ export function installLiveDemoUi(): void {
     if (window.location.hash === '#/receipts/filtered') {
       window.location.hash = '#/receipts';
     }
-    setTimeout(renderIgnoredBin, 120);
   });
 
   document.addEventListener(
@@ -696,20 +634,6 @@ export function installLiveDemoUi(): void {
     (event) => {
       const target = event.target as HTMLElement | null;
       if (!target) return;
-
-      const restoreBtn = target.closest<HTMLElement>('[data-demo-restore-id]');
-      if (restoreBtn) {
-        const kind = restoreBtn.dataset.demoRestoreKind as 'career' | 'contest';
-        const id = restoreBtn.dataset.demoRestoreId || '';
-        const title = restoreIgnoredOpportunity(kind, id);
-        renderIgnoredBin();
-        void refreshLegacyApp();
-        const toastFn = (window as any).toast;
-        if (typeof toastFn === 'function') {
-          toastFn(`已捡回「${title}」，已恢复正常推荐频率`, { duration: 3000 });
-        }
-        return;
-      }
 
       const tourBtn = target.closest<HTMLElement>('[data-demo-tour]');
       if (tourBtn) {
@@ -750,8 +674,6 @@ export function installLiveDemoUi(): void {
         clickedBtn?.textContent?.trim() === '暂不考虑';
       if (isIgnoreClick) {
         markStepDone('ignore');
-        setTimeout(renderIgnoredBin, 220);
-        setTimeout(renderIgnoredBin, 700);
       }
       if (target.closest('[data-notice-extract], [data-notice-confirm], [data-notice-sample]')) {
         markStepDone('notice');

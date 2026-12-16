@@ -61,7 +61,7 @@ window.TODAY_UI={
     const added=state.preparationId?!state.acknowledged?.includes('manual:'+state.preparationId):state.progressDay===new Date(Date.now()+8*3600000).toISOString().slice(0,10);
     button.textContent=added?'✓ 已加入今日':'今日要做';button.classList.toggle('is-added',added);button.disabled=added;button.setAttribute('aria-pressed',String(added));
    }else if(['watch','unwatch'].includes(button.dataset.todayAction)){
-    button.dataset.todayAction=state.watched?'unwatch':'watch';button.textContent=state.watched?'已盯住 ✓':'帮我盯着';button.classList.toggle('is-added',!!state.watched);button.disabled=false;
+    button.dataset.todayAction=state.watched?'unwatch':'watch';button.textContent=state.watched?'取消盯盘':'帮我盯着';button.classList.toggle('is-added',!!state.watched);button.disabled=false;
    }else if(['follow','unfollow'].includes(button.dataset.todayAction)){
     button.dataset.todayAction=state.followed?'unfollow':'follow';button.textContent=state.followed?'已关注':'关注';button.setAttribute('aria-pressed',String(!!state.followed));button.disabled=false;
    }
@@ -108,7 +108,7 @@ window.TODAY_UI={
  controls(kind,item){
   const saved=this.data?.attention?.actions?.[kind+':'+item.id],a={...item.attention,...saved},watching=a.watched===true,progress=a.preparationId?!a.acknowledged?.includes('manual:'+a.preparationId):a.progressDay===new Date(Date.now()+8*3600000).toISOString().slice(0,10)||item.attention?.progress;
   const attrs=`data-today-kind="${kind}" data-today-id="${this.esc(item.id)}"`,entry=[...(this.data?.items||[]),...(this.data?.watching||[])].find(x=>x.id===kind+':'+item.id);
-  return (watching?`<p class="watch-time-badge">${this.esc(entry?.timeline?.label||saved?.watchState?.timeline?.label||'时间待官网公布 · 持续监控中')}</p>`:'')+`<div class="attention-actions"><button class="btn primary ${watching?'is-added':''}" ${attrs} data-today-action="${watching?'unwatch':'watch'}" title="${watching?'点击停止盯住这个事务':'后台静默盯盘，有变动或临近关键日期再提醒'}">${watching?'已盯住 ✓':'帮我盯着'}</button><button class="btn ${progress?'is-added':''}" ${attrs} data-today-action="advance" ${progress?'disabled':''}>${progress?'✓ 已加入今日':'今日要做'}</button><button class="btn ghost" ${attrs} data-today-action="ignore">${a.ignoredAt?'已暂缓':'暂不考虑'}</button>${this.url(item.url||item.evidence?.url||item.sourceUrl)?`<a class="btn" href="${this.url(item.url||item.evidence?.url||item.sourceUrl)}" target="_blank" rel="noopener">查看原文</a>`:''}</div>${a.reduced||a.ignoredAt||a.feedbackApplied?`<p class="hintline">同类推荐已降频，正在盯的事务仍保留提醒。<button class="linkbtn" ${attrs} data-today-action="restore">恢复查看</button></p>`:''}`;
+  return (watching?`<p class="watch-time-badge">${this.esc(entry?.timeline?.label||saved?.watchState?.timeline?.label||'时间待官网公布 · 持续监控中')}</p>`:'')+`<div class="attention-actions"><button class="btn primary ${watching?'is-added':''}" ${attrs} data-today-action="${watching?'unwatch':'watch'}" title="${watching?'点击停止盯住这个事务':'后台静默盯盘，有变动或临近关键日期再提醒'}">${watching?'取消盯盘':'帮我盯着'}</button><button class="btn ${progress?'is-added':''}" ${attrs} data-today-action="advance" ${progress?'disabled':''}>${progress?'✓ 已加入今日':'今日要做'}</button><button class="btn ghost" ${attrs} data-today-action="ignore">${a.ignoredAt?'已暂缓':'暂不考虑'}</button>${this.url(item.url||item.evidence?.url||item.sourceUrl)?`<a class="btn" href="${this.url(item.url||item.evidence?.url||item.sourceUrl)}" target="_blank" rel="noopener">查看原文</a>`:''}</div>${a.reduced||a.ignoredAt||a.feedbackApplied?`<p class="hintline">同类推荐已降频，正在盯的事务仍保留提醒。<button class="linkbtn" ${attrs} data-today-action="restore">恢复查看</button></p>`:''}`;
  },
  skills(item){
   const e=this.esc,info=item.skillBreakdown;
@@ -144,8 +144,11 @@ window.TODAY_UI={
    if(item.relevance?.matches?.length)matchBits.push('相关词：'+item.relevance.matches.slice(0,3).join('、'));
    const takeaway=ai?.reason||(matchBits.length?`${matchBits.join(' · ')}。${tier.note}`:tier.note);
    const shortMeta=[item.company,item.location,item.salary||''].filter(Boolean).join(' · ');
+   const savedNote=item.stale?'<p class="hintline">官网当前复查未完成，展示上次成功读取与 AI 解读，当前在招状态待核实。</p>':'';
+   const retryNote=item.lastAIError?`<p class="hintline">最近重新解读未完成，保留上次成功结果：${e(item.lastAIError)}</p>`:'';
    const fullSkills=skills.length?`<div class="career-detail-skills"><b>原文提取的技能依据</b><ul>${(item.skillBreakdown?.skills||[]).map(s=>`<li><b>${e(s.label)}</b>（${e(s.priority==='preferred'?'优先项':s.priority==='required'?'明确要求':'提及')}）：${e(s.quote)}</li>`).join('')}</ul></div>`:'';
-   return `<article class="panel opp-card attention-opportunity career-card-compact" data-opportunity-id="${e(item.id)}" data-opportunity-kind="career"><div class="panel-body"><div class="career-card-top"><span class="tier-pill tier-${e(tier.tier)}">${e(tier.label)}</span>${ai?'<span class="tier-pill tier-ai">AI 已解读</span>':''}<span class="career-card-meta">${e(shortMeta||'公开实习岗位')}</span></div><h2>${e(title||'实习岗位')}</h2>${skills.length?`<div class="career-skill-pills">${skills.map(s=>`<span class="pill">${e(s.label)}</span>`).join('')}</div>`:''}<p class="career-takeaway">${e(takeaway)}</p>${this.controls('career',item)}<details class="opportunity-full-proof"><summary>完整要求、原文与技能依据</summary>${fullSkills}${conditions.map(c=>`<p>${e(c.label||c.requirement)}：${e({met:'符合这项条件',not_met:'不符合这项条件',unknown:'待确认'}[c.status]||'待核实')}<br>${e(c.quote)}</p>`).join('')}${item.body?`<pre class="career-evidence">${e(item.body)}</pre>`:''}<div class="opp-actions"><button class="btn sm" data-career-act="analyze" data-id="${e(item.id)}">用 AI 重新解读</button></div>${details}</details></div></article>`;
+   const exploreTag=item.feedMeta?.slot==='explore'?'<span class="tier-pill tier-explore" title="3 精准 + 1 探索：防信息茧房，偶尔帮你拓宽视野">探索推荐</span>':'';
+   return `<article class="panel opp-card attention-opportunity career-card-compact" data-opportunity-id="${e(item.id)}" data-opportunity-kind="career"><div class="panel-body"><div class="career-card-top"><span class="tier-pill tier-${e(tier.tier)}">${e(tier.label)}</span>${ai?'<span class="tier-pill tier-ai">AI 已解读</span>':''}${exploreTag}<span class="career-card-meta">${e(shortMeta||'公开实习岗位')}</span></div><h2>${e(title||'实习岗位')}</h2>${skills.length?`<div class="career-skill-pills">${skills.map(s=>`<span class="pill">${e(s.label)}</span>`).join('')}</div>`:''}<p class="career-takeaway">${e(takeaway)}</p>${savedNote}${retryNote}${this.controls('career',item)}<details class="opportunity-full-proof" data-proof-job="${e(item.id)}"><summary>完整要求、原文与技能依据</summary>${fullSkills}${conditions.map(c=>`<p>${e(c.label||c.requirement)}：${e({met:'符合这项条件',not_met:'不符合这项条件',unknown:'待确认'}[c.status]||'待核实')}<br>${e(c.quote)}</p>`).join('')}${item.body?`<pre class="career-evidence">${e(item.body)}</pre>`:''}<div class="opp-actions"><button class="btn sm" data-career-act="analyze" data-id="${e(item.id)}">用 AI 重新解读</button></div>${details}</details></div></article>`;
   }
   if(kind==='contest'){
    const eligTone=a.eligibility==='match'?'fit':a.eligibility==='mismatch'?'warn':'benchmark';
@@ -174,7 +177,7 @@ window.TODAY_UI={
   const summaryHtml=followed.length
    ? `<span class="following-head-title">${this.esc(label)}</span><span class="following-count-pill">${followed.length} 项</span><span class="following-meta">${this.esc(bits?`${bits} · 已同步至「今天要做」`:'已同步至「今天要做」')}</span>`
    : `${this.esc(label)} · 0`;
-  return `<details class="panel attention-following ${followed.length?'':'is-empty-following'}" data-ui-key="following-${kind}"><summary>${summaryHtml}</summary><div class="panel-body">${followed.length?`<div class="following-bar-foot"><span>你点过「帮我盯着」或「今日要做」的机会都会集中收在这里，同时同步到左侧「今天要做」。</span><a class="btn sm primary" href="#/workbench">去今天要做查看 →</a></div><div class="content-card-grid">${followed.map(n=>this.opportunity(kind,n,profile)).join('')}</div>`:'<p class="hintline">点“帮我盯着”后静默监控；有变动或临近关键日期再提醒。</p>'}</div></details>`;
+  return `<details class="panel attention-following ${followed.length?'':'is-empty-following'}" data-ui-key="following-${kind}"><summary>${summaryHtml}</summary><div class="panel-body">${followed.length?`<div class="following-bar-foot"><span>这里显示你当前选择持续跟进的事项；取消盯盘会移出这里，已有准备清单仍在「今天要做」。</span><a class="btn sm primary" href="#/workbench">去今天要做查看 →</a></div><div class="content-card-grid">${followed.map(n=>this.opportunity(kind,n,profile)).join('')}</div>`:'<p class="hintline">点“帮我盯着”后静默监控；有变动或临近关键日期再提醒。</p>'}</div></details>`;
  },
  grouped(kind,items,profile,render){
   const groups=new Map(),seen=new Set();
@@ -242,9 +245,17 @@ window.TODAY_UI={
 
 // Persist at the existing API before reporting success; update only the affected surface.
 document.addEventListener('click',event=>{
- const jump=event.target.closest?.('[data-today-jump-archive]');if(!jump)return;
- const box=document.getElementById('today-history');
- if(box){box.open=true;TODAY_UI._revealArchive=true;box.scrollIntoView({behavior:'smooth',block:'start'});}
+ const jump=event.target.closest?.('[data-today-jump-archive]');
+ if(jump){
+  const box=document.getElementById('today-history');
+  if(box){box.open=true;TODAY_UI._revealArchive=true;box.scrollIntoView({behavior:'smooth',block:'start'});}
+  return;
+ }
+ const jumpReduced=event.target.closest?.('[data-jump-reduced]');
+ if(jumpReduced){
+  const target=document.getElementById(jumpReduced.dataset.jumpReduced||'');
+  if(target){target.open=true;target.scrollIntoView({behavior:'smooth',block:'center'});}
+ }
 });
 document.addEventListener('click',async event=>{
  const button=event.target.closest?.('[data-today-action],[data-today-retry],[data-today-complete],[data-today-undo],[data-today-watch-check]');if(!button||button.disabled)return;
@@ -285,12 +296,12 @@ document.addEventListener('click',async event=>{
    else if(action==='advance')toast('已加入「今天要做」并同步到上方「正在盯与已关注」。',{label:'立即去看看 →',href:'#/workbench',duration:3200});
    else if(action==='ignore'){
     button.textContent=original;button.disabled=false;await TODAY_UI.collapse(card);
-    toast('已移出推荐，同类机会已降低推荐频次。',{label:'撤销',duration:2500,onAction:async()=>{
-     TODAY_UI.inFlight++;try{const r=await api(`/api/today/${kind}/${encodeURIComponent(id)}/action`,{method:'POST',body:JSON.stringify({action:'restore'})});TODAY_UI.applyResponse(r,kind,id);if(!TODAY_UI.restoreCard(card))await render();TODAY_UI.updateControls(kind,id,r.state);toast('已恢复该机会和同类推荐频率。',{duration:2000});}finally{TODAY_UI.inFlight--;}
+    toast('已移出推荐并自动递补，同类机会已降频（可在下方「已暂不考虑」随时捡回）。',{label:'撤销',duration:4200,onAction:async()=>{
+     TODAY_UI.inFlight++;try{const r=await api(`/api/today/${kind}/${encodeURIComponent(id)}/action`,{method:'POST',body:JSON.stringify({action:'restore'})});TODAY_UI.applyResponse(r,kind,id);await TODAY_UI.refreshOpportunities();if(typeof render==='function')await render();else if(!TODAY_UI.restoreCard(card))location.reload();toast('已捡回该机会，并恢复正常推荐频率。',{duration:2400});}finally{TODAY_UI.inFlight--;}
     }});
-   }else{if(action==='unfollow')await TODAY_UI.collapse(card);toast({unwatch:'已停止盯住这个事务，历史记录保留。',follow:'已关注，可在机会中心“已关注”查看。',unfollow:'已不再关注，同类推荐已减少；原记录保留。',restore:'已恢复该机会和推荐频率。'}[action]||'已保存',{duration:2000});if(currentRoute().name==='workbench')TODAY_UI.renderCurrent();}
+   }else{if(action==='unfollow')await TODAY_UI.collapse(card);toast({unwatch:'已取消盯盘，并从上方列表移出；岗位和已有准备清单保留。',follow:'已关注，可在机会中心“已关注”查看。',unfollow:'已不再关注，同类推荐已减少；原记录保留。',restore:'已捡回列表，并恢复正常推荐频率。'}[action]||'已保存',{duration:2400});if(currentRoute().name==='workbench')TODAY_UI.renderCurrent();}
    if(currentRoute().name==='workbench'&&action==='advance')TODAY_UI.renderCurrent();
-   if(currentRoute().name==='opportunities')void TODAY_UI.refreshOpportunities().then(()=>{TODAY_UI.syncFollowingSummary(kind);if(action==='restore'&&typeof render==='function')void render();}).catch(e=>console.warn('机会数据稍后重核：',e.message));
+   if(currentRoute().name==='opportunities')void TODAY_UI.refreshOpportunities().then(()=>{TODAY_UI.syncFollowingSummary(kind);if(['restore','ignore'].includes(action)&&typeof render==='function')void render();}).catch(e=>console.warn('机会数据稍后重核：',e.message));
   }
  }catch(e){toast('操作未完成：'+e.message);button.textContent=original;button.disabled=false;}
  finally{TODAY_UI.inFlight--;if(['保存中…','加入中…','正在核对…','恢复中…'].includes(button.textContent)){button.textContent=original;button.disabled=false;}else if(!button.classList.contains('is-added')||['watch','unwatch'].includes(button.dataset.todayAction))button.disabled=false;}

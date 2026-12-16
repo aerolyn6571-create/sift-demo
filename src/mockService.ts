@@ -7,7 +7,7 @@ import {
   type DemoState,
 } from './mockData';
 
-const STORAGE_KEY = 'sift.demo.state.v2';
+const STORAGE_KEY = 'sift.demo.state.v3';
 
 let state: DemoState = loadDemoState();
 
@@ -17,7 +17,12 @@ function loadDemoState(): DemoState {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (parsed && Array.isArray(parsed.jobs) && Array.isArray(parsed.sources)) {
-        return parsed as DemoState;
+        return {
+          feedBatchIndex: 1,
+          feedOffset: 0,
+          tasteWeights: {},
+          ...parsed,
+        } as DemoState;
       }
     }
   } catch {
@@ -273,7 +278,7 @@ export function runSimulatedOfficialRound(): LiveScanOutcome {
         company: '星尘智能 · AI Agent 产品团队',
         location: '远程办公 · 不限城市',
         salary: '220-300元/天（支持远程转正）',
-        sourceId: 'shixiseng',
+        sourceId: 'platform-shixiseng',
         sourceName: '实习僧 · 刚刚巡检发现',
         url: 'https://www.shixiseng.com/intern/demo-live-ai-pm',
         publishedAt: today,
@@ -441,7 +446,7 @@ export function runSimulatedOfficialRound(): LiveScanOutcome {
         company: 'NordicPulse AI · 亚太增长团队',
         location: '全远程 · 上海/深圳/香港优先',
         salary: '200-280元/天（英语工作环境）',
-        sourceId: 'shixiseng',
+        sourceId: 'platform-shixiseng',
         sourceName: '实习僧 · 刚刚巡检发现',
         url: 'https://www.shixiseng.com/intern/demo-live-eu-ba',
         publishedAt: today,
@@ -792,22 +797,122 @@ function decorateWithAttention(kind: 'career' | 'contest', item: any) {
   };
 }
 
+function extractDemoJobTags(job: any): Array<{ key: string; label: string }> {
+  const tags: Array<{ key: string; label: string }> = [];
+  const seen = new Set<string>();
+  const add = (key: string, label: string) => {
+    if (!key || !label || seen.has(key)) return;
+    seen.add(key);
+    tags.push({ key, label });
+  };
+  if (job?.relevance?.remoteHit || /远程|居家/.test(String(job?.location || '') + ' ' + String(job?.title || ''))) {
+    add('remote:yes', '支持远程');
+  }
+  for (const s of (job?.skillBreakdown?.skills || []).slice(0, 2)) {
+    if (s?.label) add(`skill:${s.label}`, s.label);
+  }
+  for (const m of (job?.relevance?.matches || []).slice(0, 2)) {
+    if (m) add(`dir:${m}`, m);
+  }
+  return tags.slice(0, 4);
+}
+
+function applyDemoTasteSignal(job: any, action: string): void {
+  if (!job) return;
+  state.tasteWeights = state.tasteWeights || {};
+  const deltaMap: Record<string, number> = {
+    advance: 5,
+    watch: 3,
+    follow: 3,
+    ignore: -4,
+    unfollow: -3,
+  };
+  const tags = extractDemoJobTags(job);
+  if (action === 'restore') {
+    for (const t of tags) {
+      const prev = state.tasteWeights[t.key];
+      if (prev && prev.score < 0) {
+        delete state.tasteWeights[t.key];
+      }
+    }
+    return;
+  }
+  const delta = deltaMap[action];
+  if (!delta) return;
+  for (const t of tags) {
+    const prev = state.tasteWeights[t.key] || { label: t.label, score: 0 };
+    const nextScore = Math.max(-16, Math.min(20, Math.round((prev.score + delta) * 10) / 10));
+    if (Math.abs(nextScore) < 0.2) delete state.tasteWeights[t.key];
+    else state.tasteWeights[t.key] = { label: t.label, score: nextScore };
+  }
+}
+
+function scoreDemoJobTaste(job: any): number {
+  const weights = state.tasteWeights || {};
+  let score = 0;
+  for (const t of extractDemoJobTags(job)) {
+    const w = weights[t.key];
+    if (w) score += w.score;
+  }
+  return score;
+}
+
+function buildDemoFeedSummary(totalPool: number, shownCount: number) {
+  const weights = Object.entries(state.tasteWeights || {}).map(([key, v]) => ({
+    key,
+    label: v.label,
+    score: v.score,
+  }));
+  const likes = weights
+    .filter((x) => x.score >= 2)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 4);
+  const avoids = weights
+    .filter((x) => x.score <= -2)
+    .sort((a, b) => a.score - b.score)
+    .slice(0, 4);
+  const offset = Math.max(0, state.feedOffset || 0);
+  const unseenCount = Math.max(0, totalPool - Math.min(totalPool, offset + shownCount));
+  return {
+    batchIndex: state.feedBatchIndex || 1,
+    unseenCount,
+    totalPool,
+    pendingAI: 0,
+    likes,
+    avoids,
+  };
+}
+
 function buildCareerPayload() {
-  const today = TODAY_STR();
-  const decorated = state.jobs.map((j) => decorateWithAttention('career', j));
-  const candidates = decorated.filter((j) => !j.attention.ignoredAt);
+  const decorated = state.jobs.map((j) => {
+    const base = decorateWithAttention('career', j);
+    return {
+      ...base,
+      ai: base.ai ? { mode: 'model', ...base.ai } : null,
+    };
+  });
+  const candidates = decorated
+    .filter((j) => !j.attention.ignoredAt)
+    .sort((a, b) => {
+      const aLive = String(a.id).startsWith('job-live-') ? 1 : 0;
+      const bLive = String(b.id).startsWith('job-live-') ? 1 : 0;
+      if (aLive !== bLive) return bLive - aLive;
+      return scoreDemoJobTaste(b) - scoreDemoJobTaste(a);
+    });
   const rules = buildThrottleRules('career');
   const reducedCount = decorated.filter((j) => j.attention.ignoredAt).length;
 
-  const shixisengJobs = candidates.filter((j) => j.sourceId === 'shixiseng');
-  const zhilianJobs = candidates.filter((j) => j.sourceId === 'zhilian');
-  const officialJobs = candidates.filter((j) => j.sourceId === 'official');
+  const poolLen = candidates.length;
+  const safeOffset = poolLen > 0 ? (state.feedOffset || 0) % poolLen : 0;
+  const picked: any[] = [];
+  for (let i = 0; i < Math.min(4, poolLen); i += 1) {
+    const item = candidates[(safeOffset + i) % poolLen];
+    picked.push(i === 3 ? { ...item, feedMeta: { slot: 'explore' } } : { ...item, feedMeta: { slot: 'match' } });
+  }
 
-  const dailyGroups = [
-    { id: 'shixiseng', name: '实习僧（首选直连）', day: today, jobs: shixisengJobs },
-    { id: 'zhilian', name: '智联招聘（备选）', day: today, jobs: zhilianJobs },
-    { id: 'official', name: '公开官网渠道', day: today, jobs: officialJobs },
-  ];
+  const shixisengJobs = candidates.filter((j) => j.sourceId === 'platform-shixiseng');
+  const zhilianJobs = candidates.filter((j) => j.sourceId === 'platform-zhilian');
+  const officialJobs = candidates.filter((j) => !String(j.sourceId || '').startsWith('platform-'));
 
   return {
     profile: state.profile,
@@ -819,12 +924,13 @@ function buildCareerPayload() {
     lastRefreshedAt: state.lastTickAt,
     run: { total: 4, completed: 4, failed: 0, endedAt: state.lastTickAt, interrupted: false },
     counts: { read: decorated.length, conflicts: 0 },
-    scope: '在线演示版已预置脱敏示例岗位与技能拆解；完整后台自动巡检依托 Floatboat 客户端本地执行。',
+    scope: '在线演示版已预置 9 个脱敏示例岗位与技能拆解，支持「换一批」「偏好记忆」与「暂不考虑一键捡回」；完整后台自动巡检依托 Floatboat 客户端本地执行。',
     jobs: decorated,
     candidates,
-    focus: candidates[0] || null,
-    topCandidates: candidates.slice(0, 4),
-    dailyGroups,
+    focus: picked[0] || candidates[0] || null,
+    topCandidates: picked,
+    feed: buildDemoFeedSummary(poolLen, picked.length),
+    dailyGroups: [],
     skillOverview: computeSkillOverview(state.jobs),
     feedback: { reduced: reducedCount, rules },
     model: {
@@ -836,7 +942,7 @@ function buildCareerPayload() {
     },
     sources: [
       {
-        id: 'shixiseng',
+        id: 'platform-shixiseng',
         name: '实习僧公开实习频道',
         url: 'https://www.shixiseng.com/',
         status: 'ok',
@@ -844,7 +950,7 @@ function buildCareerPayload() {
         lastSuccessAt: state.lastTickAt,
       },
       {
-        id: 'zhilian',
+        id: 'platform-zhilian',
         name: '智联招聘实习频道',
         url: 'https://www.zhaopin.com/',
         status: 'ok',
@@ -1292,6 +1398,49 @@ async function handleMockApi(url: URL, init?: RequestInit): Promise<Response> {
   if (path === '/api/career') {
     return jsonRes(buildCareerPayload());
   }
+  if (path === '/api/career/feed/next' && method === 'POST') {
+    const activeCount = state.jobs.filter((j) => !state.attentionActions[`career:${j.id}`]?.ignoredAt).length;
+    const nextOffset = (state.feedOffset || 0) + 4;
+    const wrapped = activeCount > 0 && nextOffset >= activeCount;
+    state.feedOffset = wrapped ? 0 : nextOffset;
+    state.feedBatchIndex = wrapped ? 1 : (state.feedBatchIndex || 1) + 1;
+    addReceipt(
+      '实习推流换一批',
+      'career-feed-next',
+      wrapped
+        ? '已轮完当前池内岗位，开启新一轮 4 岗精选（3 精准 + 1 探索）。'
+        : `已切换至今日第 ${state.feedBatchIndex} 批（3 精准 + 1 探索），持续按你的偏好权重排序。`,
+      { status: 'changed', findings: 0 }
+    );
+    saveDemoState();
+    return jsonRes({
+      ok: true,
+      wrapped,
+      batchIndex: state.feedBatchIndex,
+      pendingAI: 0,
+      data: buildCareerPayload(),
+    });
+  }
+  const tasteRemoveMatch = path.match(/^\/api\/career\/taste\/(.+)$/);
+  if (tasteRemoveMatch && method === 'DELETE') {
+    const key = decodeURIComponent(tasteRemoveMatch[1]);
+    if (state.tasteWeights && state.tasteWeights[key]) {
+      delete state.tasteWeights[key];
+      saveDemoState();
+    }
+    return jsonRes(buildCareerPayload());
+  }
+  if (path === '/api/career/taste/reset' && method === 'POST') {
+    state.tasteWeights = {};
+    state.feedOffset = 0;
+    state.feedBatchIndex = 1;
+    addReceipt('偏好记忆重置', 'career-taste-reset', '已清空实习推流偏好记忆，恢复默认画像匹配排序。', {
+      status: 'changed',
+      findings: 0,
+    });
+    saveDemoState();
+    return jsonRes(buildCareerPayload());
+  }
   if (path === '/api/career/profile') {
     state.profile = { ...state.profile, ...(body.profile || {}) };
     state.profileConfirmedAt = new Date().toISOString();
@@ -1524,6 +1673,9 @@ async function handleMockApi(url: URL, init?: RequestInit): Promise<Response> {
     }
 
     state.attentionActions[key] = cur;
+    if (kind === 'career' && item) {
+      applyDemoTasteSignal(item, action);
+    }
     saveDemoState();
     return jsonRes({ ok: true, state: cur, today: buildTodayPayload() });
   }

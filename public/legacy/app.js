@@ -156,6 +156,16 @@ document.addEventListener('click',async event=>{
    if(titleEl)titleEl.value='';if(urlEl)urlEl.value='';if(bodyEl)bodyEl.value='';
    CAREER_DATA=await api('/api/career');
    toast(`已入池「${r.job.title}」（提取 ${r.skills.length} 项技能），已并入能力看板与匹配排序`,{duration:4500});
+  }else if(action==='feed-next'){
+   const res=await api('/api/career/feed/next',{method:'POST',body:'{}'});
+   CAREER_DATA=res.data||await api('/api/career');
+   toast(res.wrapped?'已轮完当前池内岗位，为你开启新一轮 4 岗精选':`已切到今日第 ${res.batchIndex} 批（3 精准 + 1 探索）`,{duration:3200});
+  }else if(action==='taste-remove'){
+   CAREER_DATA=await api('/api/career/taste/'+encodeURIComponent(button.dataset.key||''),{method:'DELETE'});
+   toast('已移除该条推流偏好，下次换批立即生效',{duration:2400});
+  }else if(action==='taste-reset'){
+   CAREER_DATA=await api('/api/career/taste/reset',{method:'POST',body:'{}'});
+   toast('已清空推流偏好记忆，恢复默认画像排序',{duration:2400});
   }else if(action==='review-profile'){SIFT_WAIT.start('正在按新身份重新核对前 3 个重点岗位','预计 10～25 秒','完成后页面会自动刷新结果');try{await api('/api/career/refresh',{method:'POST',body:JSON.stringify({reviewProfile:true})});toast('已开始按新身份核对前 3 条，结果会自动更新');}finally{setTimeout(()=>SIFT_WAIT.stop(),4000);}}
   else if(action==='analyze'){SIFT_WAIT.start('正在用 AI 深度解读这条岗位','预计 8～20 秒','解读完成后卡片会自动更新');try{await api('/api/career/'+encodeURIComponent(button.dataset.id)+'/analyze',{method:'POST',body:'{}'});toast('已开始解读这条岗位，稍候自动刷新');}finally{setTimeout(()=>SIFT_WAIT.stop(),3500);}}
   else if(action==='run'){SIFT_WAIT.start('正在重新拉取公开招聘岗位','预计 15～30 秒','抓到新岗位后本页会自动刷新');try{await api('/api/career/refresh',{method:'POST',body:'{}'});toast('已启动岗位检查，抓到后自动更新');}finally{setTimeout(()=>SIFT_WAIT.stop(),4500);}}

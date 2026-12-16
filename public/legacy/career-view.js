@@ -1,4 +1,4 @@
-let CAREER_SKILL_FILTER='',CAREER_SKILL_EXPAND=false;
+let CAREER_SKILL_FILTER='',CAREER_SKILL_EXPAND=false,CAREER_QUICK_FILTER='all';
 const CAREER_UI=Object.freeze({
  esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));},
  url(value){try{const u=new URL(value);return u.protocol==='https:'?this.esc(u.href):'';}catch{return '';}},
@@ -45,38 +45,68 @@ const CAREER_UI=Object.freeze({
   const skillHero=data.skillOverview?.length
    ? `<section class="panel skill-hero"><div class="skill-hero-head"><div><h2>岗位核心能力要求</h2><p class="skill-hero-sub">${e([p.school,p.major,p.grade,dirText?`方向：${dirText}`:''].filter(Boolean).join(' · ')||'先看懂岗位高频能力')} — ${e(stageHint)}</p></div>${aiHeroBtn}</div><div class="skill-hero-grid">${data.skillOverview.slice(0,6).map(s=>`<button type="button" class="skill-hero-item ${CAREER_SKILL_FILTER===s.label?'is-active':''}" data-skill-filter="${e(s.label)}" title="点击筛选下面要求这项能力的岗位"><div class="skill-hero-top"><strong>${e(s.label)}</strong><span class="skill-hero-count">${s.count}/${s.total} 岗</span></div>${s.description?`<p>${e(s.description)}</p>`:''}</button>`).join('')}</div>${CAREER_SKILL_FILTER?`<div class="skill-filter-bar"><span>已筛选要求「<b>${e(CAREER_SKILL_FILTER)}</b>」的岗位 · 共找到 <b>${skillMatched.length}</b> 个${skillMatched.length>4&&!CAREER_SKILL_EXPAND?'（当前展示前 4 个）':''}</span><div style="display:flex;gap:10px;align-items:center;flex-shrink:0">${skillMatched.length>4?`<button type="button" class="btn sm" data-skill-expand="${CAREER_SKILL_EXPAND?'0':'1'}">${CAREER_SKILL_EXPAND?'收起为 4 个':`展开全部 ${skillMatched.length} 个`}</button>`:''}<button type="button" class="linkbtn" data-skill-clear="1">取消筛选</button></div></div>`:`<p class="skill-hero-tip">点选上面任意一项能力，可立刻从全部岗位里筛选出要求这项能力的岗位。</p>`}</section>`
    : '';
-  return head+USER_PROFILE_UI.reviewNotice(data,'career')+`<div class="opportunity-context">${profile}${platformPanel}</div>`+skillHero+`<div class="following-slot" data-following-slot="career">${hasFollowing?followingHtml:''}</div>`+(data.feedback?.reduced>0?`<p class="feedback-applied hintline">已按你的偏好暂缓 ${data.feedback.reduced} 项同类机会，可在下方随时恢复。</p>`:'')+(data.localContext?.status==='error'?`<p class="hintline" role="status">本地资料关联暂未完成：${e(data.localContext.error)}。</p>`:'')+this.dailyBoard(data,p,platforms)+history+this.reduced(data,p)+discoveredOpportunities('internships')+OPPORTUNITY_ORGANIZER.archive('career',removedJobs,'岗位卡片')+`<div class="career-admin-row">${sources}${model}</div>`+`<p class="career-page-footnote">岗位信息与核心技能提取自公开招聘原文，具体资格与报酬以官网为准。</p>`;
+  return head+USER_PROFILE_UI.reviewNotice(data,'career')+`<div class="opportunity-context">${profile}${platformPanel}</div>`+skillHero+`<div class="following-slot" data-following-slot="career">${hasFollowing?followingHtml:''}</div>`+(data.localContext?.status==='error'?`<p class="hintline" role="status">本地资料关联暂未完成：${e(data.localContext.error)}。</p>`:'')+this.dailyBoard(data,p,platforms)+this.reduced(data,p)+history+discoveredOpportunities('internships')+OPPORTUNITY_ORGANIZER.archive('career',removedJobs,'岗位卡片')+`<div class="career-admin-row">${sources}${model}</div>`+`<p class="career-page-footnote">岗位信息与核心技能提取自公开招聘原文，具体资格与报酬以官网为准。</p>`;
+ },
+ reducedItems(data){
+  return (data?.jobs||[]).filter(j=>(j.attention?.reduced||j.attention?.ignoredAt||j.action==='ignored')&&j.sourceEnabled!==false&&!['followed','submitted'].includes(j.action));
  },
  reduced(data,p){
-  const e=this.esc.bind(this),items=data.jobs.filter(j=>(j.attention?.reduced||j.attention?.ignoredAt)&&j.sourceEnabled!==false&&!['followed','submitted'].includes(j.action));
+  const e=this.esc.bind(this),items=this.reducedItems(data);
   const rules=data.feedback?.rules||[];
   if(!items.length&&!rules.length)return '';
   const dots=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');
-  const ruleBox=rules.length?`<div class="throttle-rules"><div class="throttle-head"><b>自动降频机制实时状态</b><span>点 1 次「暂不考虑」暂缓 1 天，同类满 3 次降频静默 7 天（绝不吞掉已盯盘提醒）；下方点「恢复查看」即刻清零</span></div>${rules.map(r=>`<div class="throttle-rule-row"><b>${e(r.label)}</b><span class="throttle-dots">${dots(Math.min(3,r.count))}</span><span class="throttle-state ${r.count>=3?'is-deep':''}">已忽略 ${r.count}/3 次 · ${r.count>=3?'已降频 7 天':'已暂缓 1 天'}</span></div>`).join('')}</div>`:'';
-  return `<details class="panel" ${rules.length?'open':''}><summary>已降频或暂不考虑 · ${items.length} 项${rules.length?`（${rules.length} 类降频生效中）`:''}</summary><div class="panel-body">${ruleBox}<div class="content-card-grid">${items.slice(0,12).map(j=>TODAY_UI.opportunity('career',j,p)).join('')}</div></div></details>`;
+  const ruleBox=rules.length?`<div class="throttle-rules"><div class="throttle-head"><b>自动降频机制实时状态</b><span>点 1 次「暂不考虑」暂缓 1 天，同类满 3 次降频静默 7 天（绝不吞掉已盯盘提醒）；点「捡回列表」即刻清零</span></div>${rules.map(r=>`<div class="throttle-rule-row"><b>${e(r.label)}</b><span class="throttle-dots">${dots(Math.min(3,r.count))}</span><span class="throttle-state ${r.count>=3?'is-deep':''}">已忽略 ${r.count}/3 次 · ${r.count>=3?'已降频 7 天':'已暂缓 1 天'}</span></div>`).join('')}</div>`:'';
+  const rows=items.slice(0,20).map(j=>{
+   const sub=[j.company,j.location,j.salary].filter(Boolean).join(' · ')||'公开实习岗位';
+   const stateTag=j.attention?.ignoredAt?'已暂不考虑':'同类已降频';
+   const href=this.url(j.url||j.sourceUrl);
+   return `<div class="reduced-bin-row"><div class="reduced-bin-meta"><div class="reduced-bin-title"><span class="reduced-bin-kind">实习</span><span>${e(j.title||'实习岗位')}</span></div><div class="reduced-bin-sub">${e(sub)} · ${stateTag}</div></div><div class="reduced-bin-actions">${href?`<a class="btn sm ghost" href="${href}" target="_blank" rel="noopener noreferrer">原文</a>`:''}<button type="button" class="btn sm reduced-restore-btn" data-today-kind="career" data-today-id="${e(j.id)}" data-today-action="restore">捡回列表</button></div></div>`;
+  }).join('');
+  return `<details class="panel reduced-bin" id="career-reduced-bin" data-ui-key="career-reduced-bin"><summary><span class="reduced-bin-pill"><span>已暂不考虑 / 降频列表</span><span class="reduced-bin-count">${items.length}</span></span><span class="reduced-bin-hint">${rules.length?`${rules.length} 类降频生效中 · `:''}点开随时一键捡回 ▾</span></summary><div class="panel-body">${ruleBox}${items.length?`<div class="reduced-bin-list">${rows}</div>`:'<p class="hintline" style="margin:0">当前暂无被忽略的岗位卡片。</p>'}</div></details>`;
  },
  dailyBoard(data,p,platforms){
   const e=this.esc.bind(this),groups=OPPORTUNITY_ORGANIZER.groupOrder(data.dailyGroups||[]),ready=groups.map(g=>({...g,jobs:g.jobs.filter(j=>OPPORTUNITY_ORGANIZER.visible('career',j)&&!j.attention?.reduced)}));
-  const rawTop=(data.topCandidates||[]).filter(j=>OPPORTUNITY_ORGANIZER.visible('career',j)).slice(0,4);
+  const isRemoteJob=j=>!!(j.relevance?.remoteHit||/远程|居家|线上办公|remote/i.test((j.location||'')+' '+(j.title||'')));
+  const isCityHit=j=>!!(j.relevance?.cityMatch||j.relevance?.matchedCities?.length);
+  const matchesQuick=j=>CAREER_QUICK_FILTER==='remote'?isRemoteJob(j):CAREER_QUICK_FILTER==='city'?isCityHit(j):CAREER_QUICK_FILTER==='shixiseng'?j.sourceId==='platform-shixiseng':CAREER_QUICK_FILTER==='zhilian'?j.sourceId==='platform-zhilian':CAREER_QUICK_FILTER==='official'?!String(j.sourceId||'').startsWith('platform-'):true;
+  const quickPool=(data.candidates||[]).filter(j=>OPPORTUNITY_ORGANIZER.visible('career',j)&&j.ai?.mode==='model'&&!j.ai.error);
+  const remoteCount=quickPool.filter(isRemoteJob).length;
+  const cityCount=quickPool.filter(isCityHit).length;
+  const sxsCount=quickPool.filter(j=>j.sourceId==='platform-shixiseng').length;
+  const zlCount=quickPool.filter(j=>j.sourceId==='platform-zhilian').length;
+  const officialCount=quickPool.filter(j=>!String(j.sourceId||'').startsWith('platform-')).length;
+  const userCities=(Array.isArray(p.cities)?p.cities:[]).filter(Boolean).slice(0,2);
+  const quickTabs=[{id:'all',label:`全部（${quickPool.length}）`}];
+  if(p.remotePreferred||remoteCount>0)quickTabs.push({id:'remote',label:`支持远程（${remoteCount}）`});
+  if(userCities.length&&cityCount>0)quickTabs.push({id:'city',label:`命中城市·${userCities.join('/')}（${cityCount}）`});
+  if(sxsCount>0)quickTabs.push({id:'shixiseng',label:`实习僧（${sxsCount}）`});
+  if(zlCount>0)quickTabs.push({id:'zhilian',label:`智联招聘（${zlCount}）`});
+  if(officialCount>0)quickTabs.push({id:'official',label:`企业官网（${officialCount}）`});
+  if(!quickTabs.some(t=>t.id===CAREER_QUICK_FILTER))CAREER_QUICK_FILTER='all';
+  const quickFilterBar=quickPool.length>0&&quickTabs.length>1?`<div class="career-quick-filter" role="group" aria-label="按当前画像快捷筛选">${quickTabs.map(t=>`<button type="button" class="quick-filter-pill ${CAREER_QUICK_FILTER===t.id?'is-active':''}" data-career-quick="${t.id}">${e(t.label)}</button>`).join('')}</div>`:'';
+  const rawTop=(CAREER_QUICK_FILTER==='all'?(data.topCandidates||[]):quickPool.filter(matchesQuick)).filter(j=>OPPORTUNITY_ORGANIZER.visible('career',j)).slice(0,CAREER_QUICK_FILTER==='all'?4:8);
   const allSkillMatches=CAREER_SKILL_FILTER?(data.candidates||[]).filter(j=>OPPORTUNITY_ORGANIZER.visible('career',j)&&(j.skillBreakdown?.skills||[]).some(s=>s.label===CAREER_SKILL_FILTER)):[];
   const top=CAREER_SKILL_FILTER?allSkillMatches.slice(0,CAREER_SKILL_EXPAND?24:4):rawTop;
-  const displayTop=top.length?top:rawTop;
+  const displayTop=top;
   const flatGrid=list=>`<div class="content-card-grid">${list.map(j=>TODAY_UI.opportunity('career',j,p)).join('')}</div>`;
   const topIds=new Set(displayTop.map(j=>j.id));
   const platformAvailable=ready.filter(g=>g.id!=='official'&&g.jobs.length);
   const empty=ready.filter(g=>g.id!=='official'&&!g.jobs.length);
-  const saved=!displayTop.length&&!platformAvailable.length?(data.candidates||[]).filter(j=>!['ignored','submitted'].includes(j.action)&&OPPORTUNITY_ORGANIZER.visible('career',j)).slice(0,4):[];
+  const saved=[];
   const pMap=new Map((platforms?.platforms||[]).map(x=>[x.id,x]));
   const pLabels=typeof JOB_PLATFORM_UI!=='undefined'?JOB_PLATFORM_UI.labels:{};
   const r=data.run||{},setupDone=typeof S==='undefined'||S?.setupCompleted!==false,profileDone=!!data.profileConfirmedAt;
   const crawling=!!(data.running||(typeof S!=='undefined'&&S?.status?.scheduler?.siteProgress?.running)||(!r.endedAt&&setupDone&&profileDone&&!data.paused));
+  const budgetReached=data.aiPilot?.remaining===0;
   const emptyState=!profileDone
    ? `<div class="panel cold-start-card"><div class="panel-body"><strong>第一步：先填一下你的身份，马上出对口岗位</strong><p class="hintline">填完学校、专业和关注方向后，系统会立刻为你匹配岗位、提炼核心能力要求。</p><a class="btn primary sm" href="#/profile">去填写个人资料 →</a></div></div>`
    : !setupDone
     ? `<div class="panel cold-start-card"><div class="panel-body"><strong>还差最后一步：确认开启监控，约 15 秒拉出首批岗位</strong><p class="hintline">开启后系统会自动巡检公开官网和招聘渠道，抓到结果后本页自动弹出，不用手动刷新。</p><a class="btn primary sm" href="#/setup">去确认开启监控 →</a></div></div>`
+    : budgetReached
+     ? `<div class="panel cold-start-card"><div class="panel-body"><strong>当前画像的自动解读已到今日上限</strong><p class="hintline">已有成功解读会继续保留；未完成的候选尚待 AI 核对，可展开岗位逐条重新解读。此状态不代表没有匹配岗位。</p></div></div>`
     : crawling
      ? `<div class="panel cold-start-card is-crawling" role="status" aria-live="polite"><div class="panel-body"><div class="cold-start-head"><span class="live-dot"></span><strong>正在按你的身份拉取首批岗位（约 15～30 秒，抓到即自动显示）</strong></div><p class="hintline">${r.total?`已检查 ${r.completed||0} / ${r.total} 个招聘渠道${data.activity?.title?' · 正在读取：'+e(data.activity.title):''}`:'正在连接招聘官网，你可以先逛别的页面，抓到后会自动出现在这里。'}</p>${r.total?`<progress max="${r.total}" value="${r.completed||0}" aria-label="首批岗位拉取进度"></progress>`:''}</div></div>`
-     : `<div class="panel cold-start-card"><div class="panel-body"><strong>本轮暂未匹配到可展示的公开岗位</strong><p class="hintline">你可以再触发一次检查，或适当放宽关注方向 / 连接下方招聘平台。</p><div class="opp-actions"><button class="btn primary sm" data-career-act="run">重新检查岗位</button><a class="btn sm" href="#/profile">调整关注方向</a></div></div></div>`;
+     : `<div class="panel cold-start-card"><div class="panel-body"><strong>候选岗位尚待完成 AI 解读</strong><p class="hintline">后台会继续分析候选；这里仅展示已经成功核对的结果，未完成分析不等于不匹配。</p><div class="opp-actions"><button class="btn primary sm" data-career-act="run">重新检查岗位</button><a class="btn sm" href="#/profile">调整关注方向</a></div></div></div>`;
   const domesticIds=typeof JOB_PLATFORM_UI!=='undefined'?JOB_PLATFORM_UI.domesticIds:['shixiseng','zhilian'];
   const globalIds=typeof JOB_PLATFORM_UI!=='undefined'?JOB_PLATFORM_UI.globalIds:[];
   const renderPlatformRow=g=>{
@@ -93,8 +123,17 @@ const CAREER_UI=Object.freeze({
   const emptyDomestic=domesticIds.map(id=>empty.find(g=>g.id===id)).filter(Boolean);
   const emptyGlobal=[...globalIds.map(id=>empty.find(g=>g.id===id)).filter(Boolean),...empty.filter(g=>!domesticIds.includes(g.id)&&!globalIds.includes(g.id))];
   const freshAt=data.lastRefreshedAt&&Number.isFinite(Date.parse(data.lastRefreshedAt))?new Date(data.lastRefreshedAt).toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}):'';
-  const platformSection=platformAvailable.length?`<section class="section platform-priority-section"><div class="section-head"><h2>已连接招聘平台 · 自动精选岗位</h2><span class="section-note">按你的画像自动扫描精选，每平台推荐 4 个匹配岗位</span></div>${platformAvailable.map(g=>`<section class="daily-platform" data-daily-platform="${e(g.id)}"><div class="section-head"><h3>${e(g.name)}</h3><span>${g.jobs.length}/4 · ${e(g.day)}</span></div>${flatGrid(g.jobs)}</section>`).join('')}</section>`:'';
-  const topSection=displayTop.length?`<section class="profile-top-three"><div class="section-head"><h2>${CAREER_SKILL_FILTER&&top.length?`要求「${e(CAREER_SKILL_FILTER)}」的岗位（${top.length}${allSkillMatches.length>top.length?`/${allSkillMatches.length}`:''}）`:`为你匹配的 ${displayTop.length} 个代表岗位`}</h2><span class="section-note">${freshAt?`更新于 ${e(freshAt)} · `:''}点「暂不考虑」可训练降频偏好</span></div>${flatGrid(displayTop)}</section>`:'';
+  const feed=data.feed||{};
+  const tasteLikes=feed.likes||[],tasteAvoids=feed.avoids||[];
+  const tasteBar=(!CAREER_SKILL_FILTER&&(tasteLikes.length||tasteAvoids.length))
+   ? `<div class="career-taste-bar" role="region" aria-label="推流偏好记忆"><span class="taste-bar-title">推流已记住的偏好</span><div class="taste-chips">${tasteLikes.map(x=>`<span class="taste-chip is-like">${e(x.label)} <b>+${x.score}</b><button type="button" class="taste-x" data-career-act="taste-remove" data-key="${e(x.key)}" aria-label="移除偏好 ${e(x.label)}">×</button></span>`).join('')}${tasteAvoids.map(x=>`<span class="taste-chip is-avoid">减少·${e(x.label)} <b>${x.score}</b><button type="button" class="taste-x" data-career-act="taste-remove" data-key="${e(x.key)}" aria-label="移除降权 ${e(x.label)}">×</button></span>`).join('')}</div><button type="button" class="linkbtn taste-reset" data-career-act="taste-reset">重置偏好</button></div>`
+   : '';
+  const canRotate=!CAREER_SKILL_FILTER&&((feed.totalPool||0)>displayTop.length||(feed.pendingAI||0)>0);
+  const batchMeta=[feed.batchIndex?`第 ${feed.batchIndex} 批（3精准+1探索）`:'',feed.unseenCount>0?`池内剩余 ${feed.unseenCount} 岗未看`:'',freshAt?`更新于 ${freshAt}`:''].filter(Boolean).join(' · ');
+  const platformSection=platformAvailable.length?`<section class="section platform-priority-section"><div class="section-head"><h2>已连接招聘平台 · 自动精选岗位</h2><span class="section-note">按你的画像与偏好自动精选，每平台推荐 4 个匹配岗位</span></div>${platformAvailable.map(g=>`<section class="daily-platform" data-daily-platform="${e(g.id)}"><div class="section-head"><h3>${e(g.name)}</h3><span>${g.jobs.length}/4 · ${e(g.day)}</span></div>${flatGrid(g.jobs)}</section>`).join('')}</section>`:'';
+  const reducedCount=this.reducedItems(data).length;
+  const reducedJumpBtn=reducedCount>0?`<button type="button" class="btn sm ghost reduced-jump-pill" data-jump-reduced="career-reduced-bin">已暂不考虑（${reducedCount}）↓</button>`:'';
+  const topSection=(displayTop.length||CAREER_QUICK_FILTER!=='all')?`<section class="profile-top-three"><div class="section-head career-feed-head"><div><h2>${CAREER_SKILL_FILTER&&top.length?`要求「${e(CAREER_SKILL_FILTER)}」的岗位（${top.length}${allSkillMatches.length>top.length?`/${allSkillMatches.length}`:''}）`:CAREER_QUICK_FILTER==='all'?`今日精选 ${displayTop.length} 个 AI 已解析岗位`:`筛选结果 · ${displayTop.length} 个 AI 已解析岗位`}</h2><span class="section-note">${e(batchMeta||'点「帮我盯着 / 今日要做 / 暂不考虑」会实时训练推流偏好')}</span></div><div class="career-feed-actions">${reducedJumpBtn}${canRotate&&CAREER_QUICK_FILTER==='all'?`<button type="button" class="btn sm" data-career-act="feed-next">换一批（4 岗）</button>`:''}</div></div>${quickFilterBar}${tasteBar}${displayTop.length?flatGrid(displayTop):`<div class="panel"><div class="panel-body"><p class="hintline" style="margin:0">当前筛选条件下暂无已解析岗位，可点「全部」查看或点上方重新扫描获取更多岗位。</p></div></div>`}</section>`:'';
   return `<section class="daily-board">${CAREER_SKILL_FILTER?topSection+platformSection:platformSection+topSection}${saved.length?flatGrid(saved):!platformAvailable.length&&!displayTop.length?emptyState:''}</section>`;
  },
  smallCard(job,p){return TODAY_UI.opportunity('career',job,p);},
@@ -103,12 +142,15 @@ const CAREER_UI=Object.freeze({
  card(job,p){return TODAY_UI.opportunity('career',job,p);},
 });
 globalThis.document?.addEventListener('click',event=>{
+ const quickBtn=event.target.closest?.('[data-career-quick]');
  const clearBtn=event.target.closest?.('[data-skill-clear]');
  const expandBtn=event.target.closest?.('[data-skill-expand]');
  const filterBtn=event.target.closest?.('[data-skill-filter]');
- if(!clearBtn&&!expandBtn&&!filterBtn)return;
+ if(!quickBtn&&!clearBtn&&!expandBtn&&!filterBtn)return;
  event.preventDefault();
- if(clearBtn){
+ if(quickBtn){
+  CAREER_QUICK_FILTER=quickBtn.dataset.careerQuick||'all';
+ }else if(clearBtn){
   CAREER_SKILL_FILTER='';CAREER_SKILL_EXPAND=false;
  }else if(expandBtn){
   CAREER_SKILL_EXPAND=expandBtn.dataset.skillExpand==='1';
