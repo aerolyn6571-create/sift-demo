@@ -1003,6 +1003,10 @@ function buildStatePayload() {
         note: '检测到官网截止变更或新机会时自动置顶提示，无变动静默跳过',
       },
       scheduler: {
+        running: true,
+        active: true,
+        alive: true,
+        pid: 10240,
         paused: state.paused,
         backgroundRunning: true,
         lastTickAt: state.lastTickAt,
