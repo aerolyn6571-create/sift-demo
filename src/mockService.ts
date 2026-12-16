@@ -48,6 +48,61 @@ export function resetDemoState(): void {
   saveDemoState();
 }
 
+export interface IgnoredOpportunityItem {
+  kind: 'career' | 'contest';
+  id: string;
+  title: string;
+  subtitle: string;
+  ignoredAt: string;
+}
+
+export function getIgnoredOpportunities(): IgnoredOpportunityItem[] {
+  const out: IgnoredOpportunityItem[] = [];
+  for (const job of state.jobs) {
+    const saved = state.attentionActions[`career:${job.id}`];
+    if (saved?.ignoredAt) {
+      out.push({
+        kind: 'career',
+        id: job.id,
+        title: job.title,
+        subtitle: [job.company, job.location, job.salary].filter(Boolean).join(' · '),
+        ignoredAt: saved.ignoredAt,
+      });
+    }
+  }
+  for (const c of state.contests) {
+    const saved = state.attentionActions[`contest:${c.id}`];
+    if (saved?.ignoredAt) {
+      out.push({
+        kind: 'contest',
+        id: c.id,
+        title: c.analysis?.title || c.title,
+        subtitle: c.sourceName || '竞赛目录',
+        ignoredAt: saved.ignoredAt,
+      });
+    }
+  }
+  return out.sort((a, b) => Date.parse(b.ignoredAt) - Date.parse(a.ignoredAt));
+}
+
+export function restoreIgnoredOpportunity(kind: 'career' | 'contest', id: string): string {
+  const key = `${kind}:${id}`;
+  const cur = state.attentionActions[key];
+  const item = (kind === 'career' ? state.jobs : state.contests).find((x) => x.id === id);
+  const title = item?.analysis?.title || item?.title || id;
+  if (cur) {
+    cur.ignoredAt = null;
+    state.attentionActions[key] = cur;
+    addReceipt('恢复查看', 'restore', `已从「暂不考虑」捡回「${title}」，并清零同类降频计数。`, {
+      status: 'changed',
+      changed: true,
+      findings: 0,
+    });
+    saveDemoState();
+  }
+  return title;
+}
+
 function addReceipt(
   sourceName: string,
   kind: string,

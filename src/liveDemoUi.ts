@@ -1,5 +1,10 @@
 // 拾序 SIFT · 在线交互演示版「30 秒闭环体验导览 + 实时逐源巡检变动面板」
-import { runSimulatedOfficialRound, type LiveScanOutcome } from './mockService';
+import {
+  getIgnoredOpportunities,
+  restoreIgnoredOpportunity,
+  runSimulatedOfficialRound,
+  type LiveScanOutcome,
+} from './mockService';
 
 const DONE_KEY = 'sift.demo.tour.done.v2';
 const DISMISS_KEY = 'sift.demo.tour.dismiss.v2';
@@ -271,6 +276,103 @@ function injectStyles(): void {
       box-shadow: 0 0 0 6px rgba(47, 94, 78, 0.18) !important;
       transition: all 0.25s ease;
     }
+    .sift-ignored-bin {
+      margin: 18px 0 48px;
+      border-radius: 14px;
+      background: #faf9f5;
+      border: 1px dashed rgba(47, 94, 78, 0.3);
+      overflow: hidden;
+    }
+    .sift-ignored-bin > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #2f5246;
+      user-select: none;
+    }
+    .sift-ignored-bin > summary::-webkit-details-marker { display: none; }
+    .sift-ignored-bin > summary:hover { background: rgba(47, 94, 78, 0.05); }
+    .sift-ignored-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sift-ignored-count {
+      background: #24493c;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .sift-ignored-hint {
+      font-size: 12px;
+      font-weight: 400;
+      color: #6a7872;
+    }
+    .sift-ignored-list {
+      border-top: 1px solid rgba(47, 94, 78, 0.14);
+      padding: 8px 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sift-ignored-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid rgba(36, 73, 60, 0.12);
+    }
+    .sift-ignored-meta { min-width: 0; }
+    .sift-ignored-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1f2d28;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sift-ignored-kind {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: #eef3f0;
+      color: #35594c;
+    }
+    .sift-ignored-sub {
+      font-size: 12px;
+      color: #6c7a74;
+      margin-top: 2px;
+    }
+    .sift-restore-btn {
+      appearance: none;
+      border: 1px solid #24493c;
+      background: #ffffff;
+      color: #24493c;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .sift-restore-btn:hover {
+      background: #24493c;
+      color: #ffffff;
+    }
   `;
   document.head.appendChild(style);
 }
@@ -460,12 +562,65 @@ function spotlightSelector(selector: string): void {
   poll();
 }
 
+function renderIgnoredBin(): void {
+  const main = document.querySelector('main.main');
+  if (!main) return;
+  const hash = window.location.hash || '#/opportunities';
+  const onOpp = hash.startsWith('#/opportunities') || hash === '#/' || hash === '#';
+  const existing = document.getElementById('sift-ignored-bin');
+  const items = getIgnoredOpportunities();
+
+  if (!onOpp || !items.length) {
+    existing?.remove();
+    return;
+  }
+
+  let box = existing as HTMLDetailsElement | null;
+  const wasOpen = box ? box.open : false;
+  if (!box) {
+    box = document.createElement('details');
+    box.id = 'sift-ignored-bin';
+    box.className = 'sift-ignored-bin';
+    main.appendChild(box);
+  }
+  box.open = wasOpen;
+  box.innerHTML = `
+    <summary>
+      <span class="sift-ignored-pill">
+        <span>已暂不考虑 / 降频列表</span>
+        <span class="sift-ignored-count">${items.length}</span>
+      </span>
+      <span class="sift-ignored-hint">点开可随时一键捡回，不丢机会 ▾</span>
+    </summary>
+    <div class="sift-ignored-list">
+      ${items
+        .map(
+          (item) => `
+        <div class="sift-ignored-row">
+          <div class="sift-ignored-meta">
+            <div class="sift-ignored-title">
+              <span class="sift-ignored-kind">${item.kind === 'career' ? '实习' : '竞赛'}</span>
+              <span>${esc(item.title)}</span>
+            </div>
+            <div class="sift-ignored-sub">${esc(item.subtitle)} · 已降频暂缓</div>
+          </div>
+          <button type="button" class="sift-restore-btn" data-demo-restore-kind="${item.kind}" data-demo-restore-id="${esc(item.id)}">
+            捡回列表
+          </button>
+        </div>`
+        )
+        .join('')}
+    </div>
+  `;
+}
+
 export function installLiveDemoUi(): void {
   injectStyles();
 
-  // Mount tour strip once DOM is ready
+  // Mount tour strip & ignored restore bin once DOM is ready
   const boot = () => {
     renderTourStrip();
+    renderIgnoredBin();
     // Enhance top live-status button label so it's immediately inviting
     const liveBtn = document.querySelector<HTMLButtonElement>('#live-status [data-act="tick"]');
     if (liveBtn && !liveBtn.dataset.enhanced) {
@@ -479,6 +634,7 @@ export function installLiveDemoUi(): void {
     boot();
   }
   setTimeout(boot, 800);
+  window.addEventListener('hashchange', () => setTimeout(renderIgnoredBin, 120));
 
   // Intercept clicks in capture phase for live scan & interactive walkthrough
   document.addEventListener(
@@ -486,6 +642,21 @@ export function installLiveDemoUi(): void {
     (event) => {
       const target = event.target as HTMLElement | null;
       if (!target) return;
+
+      // 0. Restore ignored opportunity button
+      const restoreBtn = target.closest<HTMLElement>('[data-demo-restore-id]');
+      if (restoreBtn) {
+        const kind = restoreBtn.dataset.demoRestoreKind as 'career' | 'contest';
+        const id = restoreBtn.dataset.demoRestoreId || '';
+        const title = restoreIgnoredOpportunity(kind, id);
+        renderIgnoredBin();
+        void refreshLegacyApp();
+        const toastFn = (window as any).toast;
+        if (typeof toastFn === 'function') {
+          toastFn(`已捡回「${title}」，已恢复正常推荐频率`, { duration: 3000 });
+        }
+        return;
+      }
 
       // 1. Tour strip buttons
       const tourBtn = target.closest<HTMLElement>('[data-demo-tour]');
@@ -523,9 +694,15 @@ export function installLiveDemoUi(): void {
         return;
       }
 
-      // 4. Track step completion when user actually interacts with 「暂不考虑」 or 「通知拆卡」
-      if (target.closest('[data-today-action="ignore"], [data-career-act="ignored"]')) {
+      // 4. Track step completion & refresh ignored restore bin when user clicks 「暂不考虑」
+      const clickedBtn = target.closest<HTMLElement>('button, a');
+      const isIgnoreClick =
+        !!target.closest('[data-today-action="ignore"], [data-career-act="ignored"], [data-act="ignore"]') ||
+        (clickedBtn?.textContent?.trim() === '暂不考虑');
+      if (isIgnoreClick) {
         markStepDone('ignore');
+        setTimeout(renderIgnoredBin, 220);
+        setTimeout(renderIgnoredBin, 700);
       }
       if (target.closest('[data-notice-extract], [data-notice-confirm], [data-notice-sample]')) {
         markStepDone('notice');
