@@ -1,8 +1,10 @@
 // 拾序 SIFT · 纯前端在线演示版启动入口
 import { installMockFetch, resetDemoState } from './mockService';
+import { installLiveDemoUi } from './liveDemoUi';
 
 // 1. 必须在加载 19 个传统前端脚本前安装纯前端 fetch 拦截器
 installMockFetch();
+installLiveDemoUi();
 
 // 2. 演示态默认跳过首次阻塞式欢迎弹窗（HR 仍可随时从侧栏「更多 → 上手引导」主动体验 5 步导览）
 try {

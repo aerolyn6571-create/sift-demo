@@ -7,7 +7,7 @@ import {
   type DemoState,
 } from './mockData';
 
-const STORAGE_KEY = 'sift.demo.state.v1';
+const STORAGE_KEY = 'sift.demo.state.v2';
 
 let state: DemoState = loadDemoState();
 
@@ -38,6 +38,8 @@ export function resetDemoState(): void {
   state = createInitialDemoState();
   try {
     localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('sift.demo.tour.done.v2');
+    sessionStorage.removeItem('sift.demo.tour.dismiss.v2');
     localStorage.removeItem('sift.opportunity.presentation.v1');
     sessionStorage.removeItem('sift.opportunity.folds');
   } catch {
@@ -50,24 +52,466 @@ function addReceipt(
   sourceName: string,
   kind: string,
   summary: string,
-  opts: { sourceId?: string; status?: 'ok' | 'error'; changed?: boolean; error?: string; boundary?: string } = {}
+  opts: {
+    sourceId?: string;
+    status?: 'changed' | 'unchanged' | 'fetch_failed' | 'batch' | 'baseline' | 'ok' | 'error';
+    trigger?: 'manual' | 'scheduled';
+    changed?: boolean;
+    addedCount?: number;
+    removedCount?: number;
+    findings?: number;
+    notifyOk?: boolean;
+    aiUsed?: boolean;
+    aiModel?: string;
+    error?: string;
+    boundary?: string;
+  } = {}
 ): void {
   const now = new Date().toISOString();
+  const normalizedStatus =
+    opts.status === 'ok'
+      ? opts.changed === false
+        ? 'unchanged'
+        : 'changed'
+      : opts.status === 'error'
+        ? 'fetch_failed'
+        : opts.status || (opts.changed === false ? 'unchanged' : 'changed');
   state.receipts.unshift({
     runId: `run-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
     sourceId: opts.sourceId || kind,
     sourceName,
     kind,
-    status: opts.status || 'ok',
-    changed: opts.changed ?? true,
+    trigger: opts.trigger || 'manual',
+    status: normalizedStatus,
+    changed: opts.changed ?? normalizedStatus === 'changed',
+    addedCount: opts.addedCount ?? (normalizedStatus === 'changed' ? 1 : 0),
+    removedCount: opts.removedCount ?? 0,
+    findings: opts.findings ?? (normalizedStatus === 'changed' ? 1 : 0),
+    notify: opts.notifyOk ? { ok: true } : null,
+    aiUsed: opts.aiUsed ?? normalizedStatus === 'changed',
+    aiModel: opts.aiModel ?? (normalizedStatus === 'changed' ? 'Built-in AI' : ''),
     summary,
     error: opts.error || null,
     startedAt: now,
     endedAt: now,
-    durationMs: Math.floor(120 + Math.random() * 480),
+    durationMs: Math.floor(240 + Math.random() * 680),
     boundary: opts.boundary || '仅限本机演示状态更新，未执行任何外部代投或越权写入',
   });
   if (state.receipts.length > 60) state.receipts.length = 60;
+}
+
+function isoOffsetDaysLocal(days: number): string {
+  return new Date(Date.now() + days * 86400_000 + 8 * 3600_000).toISOString().slice(0, 10);
+}
+
+export interface LiveChangeItem {
+  id: string;
+  kind: 'deadline' | 'job' | 'error' | 'silent';
+  sourceName: string;
+  title: string;
+  detail: string;
+  href: string;
+  cta: string;
+}
+
+export interface LiveScanOutcome {
+  round: number;
+  checkedCount: number;
+  changes: LiveChangeItem[];
+  steps: Array<{ sourceName: string; badge: 'ok' | 'change' | 'error'; text: string }>;
+  silentOnly: boolean;
+}
+
+export function runSimulatedOfficialRound(): LiveScanOutcome {
+  const now = new Date().toISOString();
+  const today = TODAY_STR();
+  state.lastTickAt = now;
+  state.tickCount += 1;
+  state.simulationRound = ((state.simulationRound || 0) % 3) + 1;
+  const round = state.simulationRound;
+
+  for (const s of state.sources) {
+    s.lastCheckAt = now;
+    if (s.health === 'ok') s.lastSuccessAt = now;
+  }
+
+  const changes: LiveChangeItem[] = [];
+  const steps: Array<{ sourceName: string; badge: 'ok' | 'change' | 'error'; text: string }> = [];
+  const school = state.profile.school || '本校';
+
+  if (round === 1) {
+    const d2 = isoOffsetDaysLocal(2);
+    // Change 1: 大创截止突发提前 + 新增签字页 PDF 要求
+    const ncss = state.sources.find((s) => s.id === 'src-ncss');
+    if (ncss) {
+      ncss.extraction = {
+        status: 'ready',
+        at: now,
+        note: '⚡ 刚刚检测到 1 处重要变动（截止日期提前 + 新增签名页要求）',
+        items: [
+          {
+            title: `【刚刚变动】2026 大创校级立项院系初审提前至 ${d2} 17:00，新增指导教师手写签字 PDF 要求`,
+            url: 'https://cy.ncss.cn/demo-change-r1',
+            kinds: ['紧急变更', '截止提前'],
+            publishedAt: today,
+            opportunityLabel: '⚡ 截止提前至 2 天后',
+            bodyRead: true,
+          },
+          ...(ncss.extraction?.items || []).filter((x: any) => !String(x.title).includes('刚刚变动')),
+        ],
+      };
+    }
+
+    const dachuang = state.contests.find((c) => c.id === 'contest-dachuang') || state.contests[0];
+    if (dachuang) {
+      dachuang.days = 2;
+      dachuang.deadline = { date: d2, raw: `${d2} 17:00（官网刚提前）` };
+      dachuang.analysis = {
+        ...(dachuang.analysis || {}),
+        reason: `⚡ 刚刚巡检发现官网更新：院系初审截止由 5 天后提前至 ${d2} 17:00，且新增「须附指导教师手写签字扫描页 PDF」要求！`,
+      };
+      state.attentionActions[`contest:${dachuang.id}`] = {
+        ...(state.attentionActions[`contest:${dachuang.id}`] || {}),
+        followed: true,
+        watched: true,
+        ignoredAt: null,
+        progressDay: today,
+        preparationId: `prep-live-r1-${Date.now().toString(36)}`,
+        acknowledged: [],
+        watchState: {
+          lastCheckAt: now,
+          timeline: { label: `⚡ 刚刚检测到官网变动：初审截止提前至 ${d2} 17:00` },
+        },
+        steps: { s1: { checked: false }, s2: { checked: false }, s3: { checked: false } },
+      };
+    }
+
+    // Add urgent notice banner so top reminder bar lights up immediately
+    if (!state.noticeItems.some((n) => n.id === 'notice-live-r1')) {
+      state.noticeItems.unshift({
+        id: 'notice-live-r1',
+        title: '⚡ 官网变动：2026 大创院系初审提前 3 天（新增导师签字 PDF）',
+        source: '全国大学生创业服务网 · 自动巡检捕获',
+        status: 'custody',
+        forceToday: true,
+        deadline: { date: d2, time: '17:00', raw: `${d2} 17:00` },
+        daysUntilDeadline: 2,
+        remindDate: today,
+        channel: '学院双创邮箱 dachuang@edu.cn（PDF 含导师签字页）',
+        links: ['https://cy.ncss.cn/'],
+        keyHighlights: [
+          `⚡ 官网变动对比：原截止 ${isoOffsetDaysLocal(5)} → 新截止 ${d2} 17:00（提前 3 天）`,
+          '⚠️ 新增硬要求：申报书末页必须附指导教师手写签字扫描件，缺页直接退回',
+        ],
+        rawText: `官网变动监测捕获：2026 年大创校级立项院系初审截止提前至 ${d2} 17:00，并新增指导教师手写签字扫描页 PDF 要求。`,
+        createdAt: now,
+        confirmedAt: now,
+        completedAt: null,
+      });
+    }
+
+    // Change 2: High-match remote AI job newly discovered
+    if (!state.jobs.some((j) => j.id === 'job-live-new-1')) {
+      state.jobs.unshift({
+        id: 'job-live-new-1',
+        title: '⚡ [刚巡检发现] AI 产品体验与评测实习生（大模型应用 · 远程）',
+        company: '星尘智能 · AI Agent 产品团队',
+        location: '远程办公 · 不限城市',
+        salary: '220-300元/天（支持远程转正）',
+        sourceId: 'shixiseng',
+        sourceName: '实习僧 · 刚刚巡检发现',
+        url: 'https://www.shixiseng.com/intern/demo-live-ai-pm',
+        publishedAt: today,
+        body: '【工作内容】\n1. 深度体验公司 AI 工作流产品，梳理真实用户卡点并输出交互体验优化方案。\n2. 搭建核心场景评测集，对比多模型输出质量，推动产品迭代。\n3. 协助撰写产品更新日志与小红书/即刻产品体验案例。\n【任职要求】\n本科在校生（大一至大三均可，专业不限），有独立 AI 作品集或在线 Demo 优先，每周可远程投入 3 天以上。',
+        relevance: {
+          tier: { tier: 'fit', label: '⚡ 刚刚巡检发现 · 高度匹配', note: '刚刚由后台巡检新捕获：明确欢迎有独立 AI 作品集的低年级学生，支持远程' },
+          matchedCities: ['远程'],
+          remoteHit: true,
+          matches: ['AI产品', '交互体验', '用户研究', '远程'],
+          directionHits: 4,
+          cityMatch: true,
+        },
+        ai: {
+          reason: '这是刚刚巡检捕获的新上架远程高匹配岗位：不限年级、明确写着「有独立 AI 作品集或在线 Demo 优先」，你的拾序 SIFT 项目直接对口核心考察点。',
+          profileQuotes: ['关注方向：AI产品、内容运营、市场调研', '偏好：远程优先 · 正在打磨独立 AI 工作台作品'],
+          gaps: ['建议随简历附上 70 秒交互体验视频 + 在线 Demo 链接，能直接拉开与普通简历的差距。'],
+          todaySteps: [
+            '把「拾序 SIFT」的 3 个核心交互设计决策（反焦虑降噪、群通知拆卡、权限边界）整理成 1 页产品复盘。',
+            '准备好在线 Demo 链接与体验视频，核对官方渠道在招状态后由本人自主投递。',
+            '预设 2 个面试高频追问：为什么不做自动代投？无后端 Demo 如何验证核心价值？',
+          ],
+          todaySummary: '刚刚巡检捕获的高匹配 AI 产品远程岗，极度看重独立 AI 作品集与体验洞察。',
+        },
+        skillBreakdown: {
+          skills: [
+            { label: 'AI 产品体验拆解', priority: 'required', description: '从真实使用链路发现体验卡点并输出可落地改版方案', quote: '梳理真实用户卡点并输出交互体验优化方案' },
+            { label: 'AI 评测与迭代', priority: 'required', description: '构造核心场景用例对比模型表现，反哺 Prompt 与交互', quote: '搭建核心场景评测集，对比多模型输出质量' },
+            { label: 'AI 工具工作流', priority: 'required', description: '熟悉主流大模型工具并有独立落地作品', quote: '有独立 AI 作品集或在线 Demo 优先' },
+          ],
+          note: '刚刚由巡检引擎自动解析提炼。',
+        },
+        assessment: { eligible: true, state: 'ok', conditions: [], notes: [] },
+      });
+    }
+
+    // Ensure timeout source is in error state for transparent failure demonstration
+    const badSrc = state.sources.find((s) => s.id === 'src-gba-timeout');
+    if (badSrc) {
+      badSrc.health = 'error';
+      badSrc.error = 'Request timeout after 15000ms（演示异常源：可点击「一键重试全部异常」体验自动恢复）';
+      badSrc.lastError = '对方网站响应超时（15000ms），本次未读取完成；可前往「异常与重试」一键恢复。';
+    }
+
+    addReceipt('省级学科竞赛联合信息网（示例异常源）', 'source-check', '读取超时（15000ms），已显式暴露异常并保留重试入口，绝不伪装成“无变化”。', {
+      sourceId: 'src-gba-timeout',
+      status: 'fetch_failed',
+      trigger: 'manual',
+      changed: false,
+      findings: 0,
+      aiUsed: false,
+      error: 'Request timeout after 15000ms',
+    });
+    addReceipt('实习僧公开实习频道（按画像精选）', 'career-scan', '⚡ 发现 1 条高匹配远程新岗《AI 产品体验与评测实习生（220-300/天）》，已置顶到机会中心。', {
+      sourceId: 'src-shixiseng',
+      status: 'changed',
+      trigger: 'manual',
+      addedCount: 5,
+      removedCount: 0,
+      findings: 1,
+      notifyOk: true,
+    });
+    addReceipt('全国大学生创业服务网（国创赛/大创）', 'source-check', `⚡ 发现高风险变动：2026 大创初审截止提前至 ${d2} 17:00 且新增导师签字 PDF 要求，已自动顶入「今天要做」。`, {
+      sourceId: 'src-ncss',
+      status: 'changed',
+      trigger: 'manual',
+      addedCount: 3,
+      removedCount: 1,
+      findings: 1,
+      notifyOk: true,
+    });
+    addReceipt(`（本轮汇总）${state.sources.length} 个监控官网`, 'batch', `本轮手动核对 ${state.sources.length} 个官网：发现 2 处重要变动（大创截止提前 + 新 AI 远程岗）、1 个超时异常，其余无变动静默跳过。`, {
+      sourceId: 'batch',
+      status: 'batch',
+      trigger: 'manual',
+      addedCount: 8,
+      removedCount: 1,
+      findings: 2,
+      notifyOk: true,
+    });
+
+    steps.push(
+      { sourceName: `${school}教务处通知公告`, badge: 'ok', text: '哈希一致 · 无变动（静默跳过）' },
+      { sourceName: '全国大学生创业服务网', badge: 'change', text: `⚡ 发现变动：大创初审截止提前至 ${d2}，新增签字页 PDF` },
+      { sourceName: '实习僧 AI 精选频道', badge: 'change', text: '⚡ 发现新岗：AI 产品体验与评测实习生（远程 220-300/天）' },
+      { sourceName: '省级学科竞赛联合信息网', badge: 'error', text: '⚠️ 读取超时 15s · 已转入「异常与重试」待恢复' }
+    );
+    changes.push(
+      {
+        id: 'chg-r1-1',
+        kind: 'deadline',
+        sourceName: '全国大学生创业服务网',
+        title: `2026 大创初审截止提前至 ${d2} 17:00`,
+        detail: '新增硬要求：申报书末页必须附指导教师手写签字 PDF。已自动顶入「今天要做」与顶部提醒！',
+        href: '#/workbench',
+        cta: '去「今天要做」处理 →',
+      },
+      {
+        id: 'chg-r1-2',
+        kind: 'job',
+        sourceName: '实习僧公开频道',
+        title: '新上架高匹配远程岗：AI 产品体验与评测实习生',
+        detail: '220-300元/天 · 不限年级 · 明确欢迎有独立 AI 作品集的学生，已置顶到「机会中心」！',
+        href: '#/opportunities',
+        cta: '去「机会中心」看 AI 解读 →',
+      },
+      {
+        id: 'chg-r1-3',
+        kind: 'error',
+        sourceName: '省级学科竞赛联合信息网',
+        title: '读取超时（15000ms）· 失败透明不吞错',
+        detail: '未伪装成“无变化”，已完整写入红色失败回执并提供一键重试恢复入口。',
+        href: '#/system',
+        cta: '去「异常与重试」体验恢复 →',
+      }
+    );
+  } else if (round === 2) {
+    const d3 = isoOffsetDaysLocal(3);
+    const cssc = state.sources.find((s) => s.id === 'src-cssc');
+    if (cssc) {
+      cssc.extraction = {
+        status: 'ready',
+        at: now,
+        note: '⚡ 刚刚检测到校赛答辩时间表与 PPT 提交截止更新',
+        items: [
+          {
+            title: `【刚刚变动】第十六届正大杯市调大赛校赛答辩 PPT 提交截止 ${d3} 20:00`,
+            url: 'https://www.china-cssc.org/demo-change-r2',
+            kinds: ['赛程变动', '材料提交'],
+            publishedAt: today,
+            opportunityLabel: '⚡ 3 天后截止',
+            bodyRead: true,
+          },
+          ...(cssc.extraction?.items || []).filter((x: any) => !String(x.title).includes('刚刚变动')),
+        ],
+      };
+    }
+
+    if (!state.noticeItems.some((n) => n.id === 'notice-live-r2')) {
+      state.noticeItems.unshift({
+        id: 'notice-live-r2',
+        title: '⚡ 官网变动：正大杯市调大赛公布校赛答辩时间与 PPT 截止',
+        source: '全国市调大赛官网 · 自动巡检捕获',
+        status: 'custody',
+        forceToday: true,
+        deadline: { date: d3, time: '20:00', raw: `${d3} 20:00` },
+        daysUntilDeadline: 3,
+        remindDate: today,
+        channel: '校赛组委会指定网盘与报名系统同步提交',
+        links: ['https://www.china-cssc.org/'],
+        keyHighlights: [
+          `⚡ 官网新公告：校赛答辩 PPT（16:9 PDF 版）须于 ${d3} 20:00 前上传`,
+          '⚠️ 避坑：超时未传视为自动放弃答辩资格，每组展示限时 6 分钟',
+        ],
+        rawText: `正大杯市调大赛官网刚刚发布校赛答辩时间表：各参赛队须于 ${d3} 20:00 前上传 16:9 PDF 答辩稿。`,
+        createdAt: now,
+        confirmedAt: now,
+        completedAt: null,
+      });
+    }
+
+    if (!state.jobs.some((j) => j.id === 'job-live-new-2')) {
+      state.jobs.unshift({
+        id: 'job-live-new-2',
+        title: '⚡ [刚巡检发现] 海外 AI 商业分析与市场研究实习生（欧洲外企 · 远程）',
+        company: 'NordicPulse AI · 亚太增长团队',
+        location: '全远程 · 上海/深圳/香港优先',
+        salary: '200-280元/天（英语工作环境）',
+        sourceId: 'shixiseng',
+        sourceName: '实习僧 · 刚刚巡检发现',
+        url: 'https://www.shixiseng.com/intern/demo-live-eu-ba',
+        publishedAt: today,
+        body: '【工作内容】\n1. 调研欧美与亚太 AI 效率工具竞品定价、增长漏斗与用户反馈。\n2. 用结构化图表输出双周市场研究简报，支持欧洲总部产品决策。\n【任职要求】\n本科在校生，英语读写流畅，对商业分析、AI 产品与海外运营有热情，支持每周远程 3-4 天。',
+        relevance: {
+          tier: { tier: 'fit', label: '⚡ 刚刚巡检发现 · 国际化远程', note: '欧洲外企背景 + 远程办公 + 商业分析与 AI 竞品研究方向完全契合' },
+          matchedCities: ['远程', '上海', '深圳'],
+          remoteHit: true,
+          matches: ['市场调研', 'AI产品', '商业分析', '海外运营'],
+          directionHits: 4,
+          cityMatch: true,
+        },
+        ai: {
+          reason: '刚刚巡检捕获的欧洲外企远程研究岗：兼顾 AI 产品竞品拆解、商业分析与国际化英语工作流，非常契合你的长期外企发展目标。',
+          profileQuotes: ['关注方向：AI产品、市场调研', '偏好：远程友好、注重真实业务产出'],
+          gaps: ['面试可能涉及 5 分钟英文自我介绍与 1 个海外 AI 产品竞品分析案例。'],
+          todaySteps: [
+            '选 1 款海外 AI 效率产品（如 Linear / Notion AI），做一页英文版《核心卖点 + 定价拆解》。',
+            '准备 90 秒英文项目介绍，重点讲清楚你独立从 0 到 1 设计「拾序 SIFT」的痛点验证过程。',
+            '核对官方投递渠道并由本人自主投递。',
+          ],
+          todaySummary: '刚捕获的欧洲外企远程 AI 商业分析实习，兼顾商业洞察与英语实战。',
+        },
+        skillBreakdown: {
+          skills: [
+            { label: '市场调研与洞察', priority: 'required', description: '海外竞品定价、增长策略与用户反馈拆解', quote: '调研欧美与亚太 AI 效率工具竞品定价与增长漏斗' },
+            { label: '商业分析与图表表达', priority: 'required', description: '将零散信息转化为高层可读的结构化结论', quote: '输出双周市场研究简报，支持总部产品决策' },
+            { label: '英语读写与跨文化沟通', priority: 'required', description: '阅读英文一手资料与日常英文文档协作', quote: '英语读写流畅，欧洲总部协作环境' },
+          ],
+          note: '刚刚由巡检引擎自动解析提炼。',
+        },
+        assessment: { eligible: true, state: 'ok', conditions: [], notes: [] },
+      });
+    }
+
+    addReceipt('全国大学生市场调查与分析大赛官网', 'source-check', `⚡ 发现新变动：公布校赛答辩时间表，PPT 提交截止 ${d3} 20:00，已推送提醒。`, {
+      sourceId: 'src-cssc',
+      status: 'changed',
+      trigger: 'manual',
+      addedCount: 2,
+      removedCount: 0,
+      findings: 1,
+      notifyOk: true,
+    });
+    addReceipt('实习僧公开实习频道（按画像精选）', 'career-scan', '⚡ 发现新岗：《海外 AI 商业分析与市场研究实习生（欧洲外企 · 远程）》，已置顶到机会中心。', {
+      sourceId: 'src-shixiseng',
+      status: 'changed',
+      trigger: 'manual',
+      addedCount: 4,
+      removedCount: 0,
+      findings: 1,
+      notifyOk: true,
+    });
+    addReceipt(`（本轮汇总）${state.sources.length} 个监控官网`, 'batch', `第 2 轮核对完成：新增 2 处重要变动（正大杯答辩截止 + 外企 AI 商业分析远程岗），已全部留痕。`, {
+      sourceId: 'batch',
+      status: 'batch',
+      trigger: 'manual',
+      addedCount: 6,
+      removedCount: 0,
+      findings: 2,
+      notifyOk: true,
+    });
+
+    steps.push(
+      { sourceName: `${school}创新创业学院`, badge: 'ok', text: '哈希一致 · 无变动（静默跳过）' },
+      { sourceName: '全国市调大赛官网（正大杯）', badge: 'change', text: `⚡ 发现变动：公布校赛答辩时间表，PPT 截止 ${d3} 20:00` },
+      { sourceName: '实习僧 AI 精选频道', badge: 'change', text: '⚡ 发现新岗：欧洲外企 AI 商业分析实习生（全远程）' },
+      { sourceName: '计算机设计大赛官网', badge: 'ok', text: '哈希一致 · 无变动（静默跳过）' }
+    );
+    changes.push(
+      {
+        id: 'chg-r2-1',
+        kind: 'deadline',
+        sourceName: '全国市调大赛官网（正大杯）',
+        title: `公布校赛答辩时间表 · PPT 截止 ${d3} 20:00`,
+        detail: '须提交 16:9 PDF 答辩稿，超时视为放弃。已自动推送到「今天要做」与顶部提醒条！',
+        href: '#/workbench',
+        cta: '去「今天要做」看提醒 →',
+      },
+      {
+        id: 'chg-r2-2',
+        kind: 'job',
+        sourceName: '实习僧公开频道',
+        title: '新上架外企远程岗：AI 商业分析与市场研究实习生',
+        detail: '200-280元/天 · 欧洲外企团队 · 全远程，已置顶到「机会中心」！',
+        href: '#/opportunities',
+        cta: '去「机会中心」查看 →',
+      }
+    );
+  } else {
+    // Round 3: Anti-anxiety silent round — proves SIFT does NOT spam when nothing changed!
+    addReceipt(`（本轮汇总）${state.sources.length} 个监控官网`, 'batch', `本轮巡检 ${state.sources.length} 个官网均无实质变化：静默留痕、不弹多余提醒，避免打扰你。`, {
+      sourceId: 'batch',
+      status: 'unchanged',
+      trigger: 'manual',
+      changed: false,
+      addedCount: 0,
+      removedCount: 0,
+      findings: 0,
+      aiUsed: false,
+    });
+    steps.push(
+      { sourceName: `${school}教务处 / 双创学院`, badge: 'ok', text: '正文指纹一致 · 无变化' },
+      { sourceName: '全国大创网 / 市调大赛官网', badge: 'ok', text: '正文指纹一致 · 无变化' },
+      { sourceName: '实习僧 AI 精选频道', badge: 'ok', text: '暂无新增高匹配岗位 · 静默留痕' }
+    );
+    changes.push({
+      id: 'chg-r3-silent',
+      kind: 'silent',
+      sourceName: '反焦虑降噪对照',
+      title: '本轮全部官网无实质变动 · 静默留痕不打扰',
+      detail: '拾序的核心原则：有变动立刻推给你，没变动绝不制造红点焦虑，只把本次巡检写入回执可查。',
+      href: '#/receipts',
+      cta: '去「执行回执」核对记录 →',
+    });
+  }
+
+  saveDemoState();
+  return {
+    round,
+    checkedCount: state.sources.length,
+    changes,
+    steps,
+    silentOnly: round === 3,
+  };
 }
 
 function daysUntil(dateStr?: string | null): number | null {
@@ -472,24 +916,36 @@ function buildLibraryPayload(query = '', category = '') {
 function buildStatePayload() {
   const sources = state.sources.map((s) => ({
     ...s,
-    mode: s.mode || 'real',
+    mode: s.mode || 'production',
+    network: s.network || 'public',
     intervalMinutes: s.intervalMinutes ?? s.intervalMin ?? 60,
   }));
+  const enabledCount = sources.filter((s) => s.enabled !== false).length;
   return {
     setupCompleted: state.setupCompleted,
+    demoMode: false,
+    policy: { discoveryAutoAdd: false },
     settings: {
       intervalMinutes: 30,
       paused: state.paused,
       desktopEnabled: true,
+      notify: { minConfidence: 0.6 },
     },
     platformLabel: '在线交互演示版（浏览器沙箱）',
-    runtime: { node: 'Static Demo v2.1.15', portable: true },
+    runtime: { node: 'Interactive Live Demo v2.2', portable: true },
     status: {
       counts: {
         monitoringSince: new Date(Date.now() - 3 * 3600_000).toISOString(),
-        checks: state.receipts.length + 12,
-        runs: state.receipts.length + 12,
+        checks: state.receipts.length + 18,
+        runs: state.receipts.length + 18,
         batches: state.tickCount,
+        enabledSources: enabledCount,
+      },
+      notifyEnabled: true,
+      notify: {
+        available: true,
+        label: '站内实时变动提醒 + 桌面推送（演示态模拟）',
+        note: '检测到官网截止变更或新机会时自动置顶提示，无变动静默跳过',
       },
       scheduler: {
         paused: state.paused,
@@ -497,6 +953,7 @@ function buildStatePayload() {
         lastTickAt: state.lastTickAt,
         nextCheckInMs: 1800_000,
         ticks: state.tickCount,
+        tickCount: state.tickCount,
         siteProgress: {
           running: false,
           completed: sources.length,
@@ -721,17 +1178,27 @@ async function handleMockApi(url: URL, init?: RequestInit): Promise<Response> {
       if (state.profile.school && state.profile.school !== oldSchool) {
         const sc = state.profile.school;
         for (const s of state.sources) {
-          if (s.id === 'src-school-jwc') s.name = `${sc}教务处通知公告`;
-          if (s.id === 'src-school-cxcy') s.name = `${sc}创新创业学院官网`;
-          if (s.id === 'src-school-career') s.name = `${sc}学生就业指导中心`;
+          if (s.id === 'src-school-jwc') {
+            s.name = `${sc}教务处通知公告`;
+            s.schoolSource = { school: sc, label: '教务处' };
+          }
+          if (s.id === 'src-school-cxcy') {
+            s.name = `${sc}创新创业学院官网`;
+            s.schoolSource = { school: sc, label: '创新创业学院' };
+          }
+          if (s.id === 'src-school-career') {
+            s.name = `${sc}学生就业指导中心`;
+            s.schoolSource = { school: sc, label: '就业指导中心' };
+          }
         }
         addReceipt(
           `学校官网自动发现 · ${sc}`,
           'school-discovery',
-          `检测到你切换学校为「${sc}」，已自动匹配并挂载该校教务、双创与就业 3 个官方通知源。`
+          `检测到你切换学校为「${sc}」，已自动匹配并挂载该校教务、双创与就业 3 个官方通知源。`,
+          { status: 'changed', addedCount: 3, findings: 1 }
         );
       } else {
-        addReceipt('个人资料更新', 'profile-update', `已更新个人画像（${state.profile.school} · ${state.profile.major} · ${state.profile.grade}），并同步重算机会匹配度。`);
+        addReceipt('个人资料更新', 'profile-update', `已更新个人画像（${state.profile.school} · ${state.profile.major} · ${state.profile.grade}），并同步重算机会匹配度。`, { status: 'changed' });
       }
       saveDemoState();
       return jsonRes({
@@ -1116,22 +1583,16 @@ async function handleMockApi(url: URL, init?: RequestInit): Promise<Response> {
     }
   }
 
-  // 8. Sources & Scheduler Tick & Retry Failed
+  // 8. Sources & Scheduler Tick & Retry Failed & Single Check
   if (path === '/api/scheduler/tick') {
-    state.lastTickAt = new Date().toISOString();
-    state.tickCount += 1;
-    for (const s of state.sources) {
-      s.lastCheckAt = state.lastTickAt;
-      if (s.health === 'ok') s.lastSuccessAt = state.lastTickAt;
-    }
-    const okCount = state.sources.filter((s) => s.health === 'ok').length;
-    addReceipt(
-      '全量官网巡检（手动立即核对）',
-      'manual-tick',
-      `本轮共核对 ${state.sources.length} 个关注官网：${okCount} 个读取正常，无遗漏新通知。`
-    );
-    saveDemoState();
-    return jsonRes({ ok: true, checked: state.sources.length, checkedAt: state.lastTickAt, status: buildStatePayload().status });
+    const outcome = runSimulatedOfficialRound();
+    return jsonRes({
+      ok: true,
+      checked: outcome.checkedCount,
+      checkedAt: state.lastTickAt,
+      outcome,
+      status: buildStatePayload().status,
+    });
   }
   if (path === '/api/sources/retry-failed') {
     const failed = state.sources.filter((s) => s.health === 'error');
@@ -1139,15 +1600,32 @@ async function handleMockApi(url: URL, init?: RequestInit): Promise<Response> {
     const batchItems = failed.map((s) => {
       s.health = 'ok';
       s.error = null;
+      s.lastError = null;
       s.lastCheckAt = now;
       s.lastSuccessAt = now;
+      s.extraction = {
+        status: 'ready',
+        at: now,
+        note: '✓ 重连成功 · 已恢复正常监控并建立最新正文指纹',
+        items: [
+          {
+            title: '2026 年省级大学生学科竞赛联合目录与申报指引（重连后已读到正文）',
+            url: s.url,
+            kinds: ['省级竞赛'],
+            publishedAt: TODAY_STR(),
+            opportunityLabel: '已恢复读取',
+            bodyRead: true,
+          },
+        ],
+      };
       return { id: s.id, name: s.name, status: 'succeeded', runId: `retry-${Date.now().toString(36)}` };
     });
     if (failed.length) {
       addReceipt(
         '异常官网一键重试',
         'retry-failed',
-        `已自动重试 ${failed.length} 个超时来源（${failed.map((x) => x.name).join('、')}），全部恢复正常读取。`
+        `已自动重试 ${failed.length} 个超时来源（${failed.map((x) => x.name).join('、')}），全部恢复正常读取。`,
+        { status: 'changed', addedCount: 1, findings: 0, notifyOk: true }
       );
       saveDemoState();
     }
@@ -1156,35 +1634,193 @@ async function handleMockApi(url: URL, init?: RequestInit): Promise<Response> {
   if (path === '/api/sources/retry-failed/status') {
     return jsonRes({ batch: null });
   }
-  if (path === '/api/sources' || path === '/api/real-sources') {
+  const sourceCheckMatch = path.match(/^\/api\/sources\/([^/]+)\/check$/);
+  if (sourceCheckMatch && method === 'POST') {
+    const id = decodeURIComponent(sourceCheckMatch[1]);
+    const target = state.sources.find((s) => s.id === id);
+    const now = new Date().toISOString();
+    if (target) {
+      const wasError = target.health === 'error';
+      target.health = 'ok';
+      target.error = null;
+      target.lastError = null;
+      target.lastCheckAt = now;
+      target.lastSuccessAt = now;
+      if (wasError) {
+        target.extraction = {
+          status: 'ready',
+          at: now,
+          note: '✓ 单源即时核对成功，已恢复正常监控',
+          items: [
+            {
+              title: '2026 年省级大学生学科竞赛联合目录与申报指引',
+              url: target.url,
+              kinds: ['省级竞赛'],
+              publishedAt: TODAY_STR(),
+              opportunityLabel: '已恢复读取',
+              bodyRead: true,
+            },
+          ],
+        };
+      }
+      addReceipt(
+        target.name,
+        'source-check',
+        wasError ? '单源重连核对成功，已恢复正常监控并建立正文快照。' : '即时单源核对完成：正文指纹与上次一致，无新增变动。',
+        { sourceId: target.id, status: wasError ? 'changed' : 'unchanged', trigger: 'manual', changed: wasError, findings: 0 }
+      );
+      saveDemoState();
+      return jsonRes({ ok: true, status: wasError ? 'baseline' : 'unchanged', source: target });
+    }
+    return jsonRes({ ok: true, status: 'unchanged' });
+  }
+  const sourceOneMatch = path.match(/^\/api\/sources\/([^/]+)$/);
+  if (sourceOneMatch) {
+    const id = decodeURIComponent(sourceOneMatch[1]);
+    const idx = state.sources.findIndex((s) => s.id === id);
+    if (idx !== -1) {
+      if (method === 'DELETE') {
+        const removed = state.sources.splice(idx, 1)[0];
+        addReceipt(removed.name, 'source-delete', `已停止并移出官网监控源「${removed.name}」。`, { status: 'unchanged' });
+        saveDemoState();
+        return jsonRes({ ok: true });
+      }
+      if (method === 'PATCH' || method === 'PUT' || method === 'POST') {
+        Object.assign(state.sources[idx], body);
+        saveDemoState();
+        return jsonRes({ ok: true, source: state.sources[idx] });
+      }
+    }
+  }
+  if (path === '/api/real-sources') {
+    const healthy = state.sources.filter((s) => s.enabled !== false && s.health === 'ok');
+    const excluded = state.sources
+      .filter((s) => s.health === 'error')
+      .map((s) => ({ name: s.name, reason: '最近一次读取超时，等待一键重试' }));
+    return jsonRes({
+      summary: { totalChecks: state.tickCount * healthy.length + 24 },
+      excluded,
+      sources: healthy.map((s, idx) => ({
+        id: s.id,
+        name: s.name,
+        url: s.url,
+        network: 'public',
+        enabled: true,
+        unchangedStreak: Math.max(2, 9 - idx),
+        checkCount: state.tickCount + 8 - idx,
+        lastHttpStatus: 200,
+        lastBytes: 18420 + idx * 3120,
+        lastFetchMs: 320 + idx * 75,
+        lastSuccessAt: s.lastSuccessAt,
+        recent: [
+          { at: new Date(Date.now() - 4 * 3600_000).toISOString(), tag: 'baseline', httpStatus: 200, bytes: 18100 },
+          { at: new Date(Date.now() - 3 * 3600_000).toISOString(), tag: 'unchanged', httpStatus: 200, bytes: 18100 },
+          { at: new Date(Date.now() - 2 * 3600_000).toISOString(), tag: idx === 0 || idx === 3 ? 'changed' : 'unchanged', httpStatus: 200, bytes: 18420 },
+          { at: new Date(Date.now() - 1 * 3600_000).toISOString(), tag: 'unchanged', httpStatus: 200, bytes: 18420 },
+          { at: s.lastSuccessAt, tag: 'unchanged', httpStatus: 200, bytes: 18420 },
+        ],
+        snapshot: {
+          at: s.lastSuccessAt,
+          chars: 1420 + idx * 210,
+          file: `data/snapshots/${s.id}.txt`,
+          excerpt: s.extraction?.items?.[0]?.title || s.note || '公开官方通知栏目原文快照',
+        },
+      })),
+    });
+  }
+  if (path === '/api/sources') {
     if (method === 'GET') return jsonRes({ sources: state.sources });
     if (method === 'POST') {
       const newSrc = {
         id: `src-custom-${Date.now().toString(36)}`,
         name: body.name || body.url || '新增关注官网',
         url: body.url || 'https://example.edu.cn/',
-        category: body.category || 'school',
+        category: body.category || '自定义官网',
+        mode: 'production',
+        network: 'public',
         enabled: true,
         health: 'ok',
         lastCheckAt: new Date().toISOString(),
         lastSuccessAt: new Date().toISOString(),
-        intervalMin: 60,
+        intervalMin: Number(body.intervalMinutes) || 30,
+        intervalMinutes: Number(body.intervalMinutes) || 30,
         note: '用户手动添加的官网监控源',
+        extraction: {
+          status: 'ready',
+          at: new Date().toISOString(),
+          note: '已建立原文基线，后续有新公告将自动提醒',
+          items: [
+            {
+              title: `${body.name || '该官网'}最新公告栏（已建立基线）`,
+              url: body.url || 'https://example.edu.cn/',
+              kinds: ['官方通知'],
+              publishedAt: TODAY_STR(),
+              opportunityLabel: '监控中',
+              bodyRead: true,
+            },
+          ],
+        },
       };
       state.sources.unshift(newSrc);
-      addReceipt('新增监控官网', 'source-add', `已将「${newSrc.name}」加入自动巡检列表。`);
+      addReceipt('新增监控官网', 'source-add', `已将「${newSrc.name}」加入自动巡检列表并建立基线。`, { status: 'baseline', addedCount: 1, findings: 0 });
       saveDemoState();
-      return jsonRes({ ok: true, source: newSrc });
+      return jsonRes({ ok: true, id: newSrc.id, source: newSrc });
     }
   }
   if (path === '/api/sources/resolve') {
     const q = String(body.query || '').trim() || '高校教务处';
+    const isUrl = /^https?:\/\//i.test(q);
     return jsonRes({
+      query: q,
+      kind: isUrl ? 'url' : 'alias',
+      usable: 1,
       candidates: [
-        { name: `${q}官方通知公告栏`, url: 'https://jwc.edu.cn/demo-resolved', category: 'school', note: '演示态智能识别候选地址' },
+        {
+          name: isUrl ? q.replace(/^https?:\/\//, '').split('/')[0] : `${q} · 官方通知公告栏`,
+          url: isUrl ? q : `https://www.edu.cn/demo/${encodeURIComponent(q)}`,
+          recommended: true,
+          exists: false,
+          verdict: { level: 'ok', label: '正文可读' },
+          probe: { ok: true, httpStatus: 200, chars: 1680, ms: 420, title: `${q} 通知公告` },
+        },
       ],
-      note: '已为你找到官方通知入口候选，确认后即可加入监控。',
+      note: '已探测到官方通知栏目且正文可读，已为你自动加入监控列表。',
     });
+  }
+  const restoreFilteredMatch = path.match(/^\/api\/receipts\/([^/]+)\/restore$/);
+  if (restoreFilteredMatch && method === 'POST') {
+    const runId = decodeURIComponent(restoreFilteredMatch[1]);
+    const item = state.filtered.find((f) => f.runId === runId);
+    if (item) {
+      item.restoredFindingId = `restored-${Date.now().toString(36)}`;
+      state.noticeItems.unshift({
+        id: `notice-restored-${Date.now().toString(36)}`,
+        title: `【已捞回】${item.title}`,
+        source: `${item.sourceName} · 人工复核捞回`,
+        status: 'custody',
+        forceToday: true,
+        deadline: { date: isoOffsetDaysLocal(4), time: '18:00', raw: `${isoOffsetDaysLocal(4)} 18:00` },
+        daysUntilDeadline: 4,
+        remindDate: TODAY_STR(),
+        channel: '见原公告通知入口',
+        links: [],
+        keyHighlights: ['你手动将这条已过滤变化标记为重要，已移入「今天要做」待确认。'],
+        rawText: item.aiReason || item.title,
+        createdAt: new Date().toISOString(),
+        confirmedAt: new Date().toISOString(),
+        completedAt: null,
+      });
+      addReceipt('人工复核捞回', 'filtered-restore', `你手动捞回了「${item.title}」，已转入「今天要做」并记录纠偏偏好。`, { status: 'changed', findings: 1 });
+      saveDemoState();
+    }
+    return jsonRes({ ok: true });
+  }
+  const receiptDetailMatch = path.match(/^\/api\/receipts\/([^/]+)$/);
+  if (receiptDetailMatch && method === 'GET') {
+    const runId = decodeURIComponent(receiptDetailMatch[1]);
+    const rec = state.receipts.find((r) => r.runId === runId) || state.filtered.find((f) => f.runId === runId);
+    if (rec) return jsonRes({ receipt: rec, ...rec });
+    return jsonRes({ error: '未找到该条回执' }, 404);
   }
 
   // 9. Local Workspace (/api/library, /api/local-content, /api/focus-dirs/demo, etc.)
