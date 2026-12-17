@@ -209,6 +209,64 @@
   display: block;
 }
 
+.nav-label-short {
+  display: none;
+}
+
+.career-skill-list {
+  margin: 6px 0 8px;
+  padding: 0;
+  list-style: none;
+  counter-reset: career-skill;
+  color: var(--ink-2);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.career-skill-list li {
+  counter-increment: career-skill;
+}
+
+.career-skill-list li::before {
+  content: counter(career-skill) ". ";
+  color: var(--ink-2);
+}
+
+.career-card-compact .attention-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  align-items: stretch;
+  margin-top: 10px;
+}
+
+.career-card-compact .attention-actions .btn,
+.career-card-compact .attention-actions .btn.primary,
+.career-card-compact .attention-actions .btn.ghost,
+.career-card-compact .attention-actions .btn.is-added {
+  width: 100%;
+  min-height: 34px;
+  height: 34px;
+  margin: 0;
+  padding: 0 8px;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 8px !important;
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 600;
+  line-height: 1;
+  box-shadow: none !important;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.career-card-compact .attention-actions .btn.is-added {
+  background: var(--brand-soft) !important;
+  border-color: var(--brand-border) !important;
+  color: var(--brand) !important;
+}
+
 .opp-mobile-pills {
   display: none;
 }
@@ -335,9 +393,9 @@
     gap: 3px;
     margin: 0;
     padding: 4px 0 0;
-    overflow-x: auto !important;
+    overflow-x: hidden !important;
     overflow-y: hidden !important;
-    mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+    mask-image: none;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
@@ -362,8 +420,13 @@
     color: var(--ink-2);
   }
 
-  .rail > .nav > a > .ico {
+  .rail > .nav > a > .ico,
+  .rail > .nav > a .nav-label-full {
     display: none !important;
+  }
+
+  .rail > .nav > a .nav-label-short {
+    display: inline;
   }
 
   .rail > .nav > a em.is-zero {
@@ -927,6 +990,10 @@
   .tabs button {
     flex: 0 0 auto !important;
     white-space: nowrap;
+  }
+
+  .career-card-compact .attention-actions {
+    grid-template-columns: 1fr 1fr;
   }
 
   .toast {
