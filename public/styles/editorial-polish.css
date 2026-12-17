@@ -606,9 +606,9 @@ select:focus-visible {
 }
 
 .tier-ai {
-  background: linear-gradient(135deg, #326456, #264f43);
-  color: #ffffff;
-  border: 1px solid transparent;
+  background: #f6efe2;
+  color: #6e5434;
+  border: 1px solid #e3d3b6;
 }
 
 .tier-warn,
@@ -747,8 +747,9 @@ select:focus-visible {
   padding: 2px 9px;
   margin-left: 8px;
   border-radius: 999px;
-  background: var(--brand);
-  color: #ffffff;
+  background: rgba(255, 252, 247, 0.94);
+  color: #3c564b;
+  border: 1px solid rgba(61, 92, 80, 0.22);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.5;
@@ -821,6 +822,10 @@ select:focus-visible {
 
 .opportunity-context .career-more > summary > .ui-disclosure-copy span {
   color: var(--muted);
+}
+
+.opportunity-context .career-more > summary > .ui-disclosure-copy .platform-entry-pill.is-ok {
+  color: #3c564b;
 }
 
 /* Skill Hero Blueprint Card */
