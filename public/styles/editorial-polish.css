@@ -741,21 +741,6 @@ select:focus-visible {
   color: var(--brand);
 }
 
-.following-count-pill {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 9px;
-  margin-left: 8px;
-  border-radius: 999px;
-  background: rgba(255, 252, 247, 0.94);
-  color: #3c564b;
-  border: 1px solid rgba(61, 92, 80, 0.22);
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.5;
-  vertical-align: middle;
-}
-
 .following-meta {
   display: inline-block;
   margin-left: 10px;
@@ -824,8 +809,13 @@ select:focus-visible {
   color: var(--muted);
 }
 
-.opportunity-context .career-more > summary > .ui-disclosure-copy .platform-entry-pill.is-ok {
-  color: #3c564b;
+.opportunity-context .platform-connect-highlight > summary > .ui-disclosure-copy .status-count-label {
+  color: var(--brand);
+  font-weight: 700;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
 }
 
 /* Skill Hero Blueprint Card */
