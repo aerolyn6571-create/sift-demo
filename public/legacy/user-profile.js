@@ -113,8 +113,7 @@ window.USER_PROFILE_UI={
  summary(profile={},confirmed=null){
   const p=this.state?.profile||profile,known=confirmed??this.state?.confirmedAt??p.confirmedAt;
   const basics=[p.school,p.major,p.grade].filter(Boolean).join(' · ');
-  const extra=[...(Array.isArray(p.directions)?p.directions:Array.isArray(p.interests)?p.interests:[])].filter(Boolean).slice(0,2).join(' / ');
-  return `<section class="panel shared-profile-summary ${known?'':'is-unfilled'}"><div><strong>${known?'当前身份':'第一步 · 填写个人资料'}</strong><span>${this.esc(basics?(extra?basics+' · '+extra:basics):'填一次学校、专业和关注方向，实习与竞赛就能精准匹配')}</span></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${known?'':`<button type="button" class="btn sm" data-profile-demo="sysu-cs">一键体验示例身份</button>`}<a class="btn ${known?'sm':'primary'}" href="#/profile">${known?'修改资料':'去填写 →'}</a></div></section>`;
+  return `<section class="panel shared-profile-summary ${known?'':'is-unfilled'}"><div><strong>${known?'身份':'资料'}</strong><span>${this.esc(basics||'学校 · 专业 · 年级')}</span></div><div class="opp-slim-actions">${known?'':`<button type="button" class="btn sm" data-profile-demo="sysu-cs">示例身份</button>`}<a class="btn sm ${known?'':'primary'}" href="#/profile">${known?'修改':'去填写'}</a></div></section>`;
  },
  reviewNotice(data,kind){
   const state=data.profileReview||{};if(!state.needed&&!state.running)return '';

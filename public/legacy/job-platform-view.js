@@ -61,6 +61,6 @@ const JOB_PLATFORM_UI=Object.freeze({
   : activeCount
    ? `<span class="platform-entry-pill is-ok">已连接 ${activeCount} 个</span>`
    : `<span class="platform-entry-pill">点此连接</span>`;
- return `<details class="panel career-more platform-connect-highlight" id="job-platforms-panel" data-ui-key="job-platforms" data-ui-label="${activeCount?'管理连接':'去连接 →'}" ${scanningCount?'open':''}><summary><b>招聘平台连接</b>${statusPill}<span>实习僧（首选）/ 智联招聘 · 也可粘贴任意平台 JD</span></summary><div class="panel-body">${this.browserPicker(data)}<p class="hintline platform-scope-note">支持微信扫码或手机号登录，登录完直接关闭弹窗即可后台自动按画像扫描精选 4 岗；直连无需 VPN。</p><div class="platform-col-list">${allCards.map(p=>this.card(p,data)).join('')}</div>${manualBox}</div></details>`;
+ return `<details class="panel career-more platform-connect-highlight" id="job-platforms-panel" data-ui-key="job-platforms" data-ui-label="${activeCount?'管理':'连接'}" ${scanningCount?'open':''}><summary><b>平台</b>${statusPill}</summary><div class="panel-body">${this.browserPicker(data)}<p class="hintline platform-scope-note">登录后关掉弹窗即可，后台按画像扫描。</p><div class="platform-col-list">${allCards.map(p=>this.card(p,data)).join('')}</div>${manualBox}</div></details>`;
  }
 });

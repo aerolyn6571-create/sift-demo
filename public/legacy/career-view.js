@@ -1,4 +1,10 @@
-let CAREER_SKILL_FILTER='',CAREER_SKILL_EXPAND=false,CAREER_QUICK_FILTER='all';
+let CAREER_SKILL_FILTER='',CAREER_SKILL_EXPAND=false,CAREER_QUICK_FILTER='all',CAREER_SKILL_EXPLAIN=false;
+function shortSkillLabel(label){
+ const known={'市场调研与洞察':'市场调研','经营数据分析':'数据分析','AI 产品体验拆解':'AI产品','英语读写与网感':'英语读写','AI 工具工作流':'AI工具','可用性测试与用户洞察':'可用性','小红书内容增长':'内容增长','AI 行业选题策划':'选题策划','海外社媒运营':'社媒运营','Python / SQL 数据处理':'Python/SQL'};
+ if(known[label])return known[label];
+ const head=String(label||'').split(/[与和／/]/)[0].trim();
+ return head.length>6?head.slice(0,6):head||label;
+}
 const CAREER_UI=Object.freeze({
  esc(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));},
  url(value){try{const u=new URL(value);return u.protocol==='https:'?this.esc(u.href):'';}catch{return '';}},
@@ -31,19 +37,11 @@ const CAREER_UI=Object.freeze({
   const hasFollowing=!followingHtml.includes('is-empty-following');
   if(CAREER_SKILL_FILTER&&!(data.skillOverview||[]).some(s=>s.label===CAREER_SKILL_FILTER)){CAREER_SKILL_FILTER='';CAREER_SKILL_EXPAND=false;}
   const skillMatched=CAREER_SKILL_FILTER?(data.candidates||[]).filter(j=>OPPORTUNITY_ORGANIZER.visible('career',j)&&(j.skillBreakdown?.skills||[]).some(s=>s.label===CAREER_SKILL_FILTER)):[];
-  const dirText=(p.directions||[]).filter(Boolean).slice(0,3).join(' / ');
-  const stageHint=/大一|大二/.test(p.grade||'')
-   ? `${p.grade}阶段先把这些岗位当作能力蓝图：先看懂高频要求，不急着投递。`
-   : p.grade
-    ? `已结合你的专业、方向与城市偏好排序，优先看核心能力要求。`
-    : '填完学校、专业和关注方向后，系统会按你的阶段提炼核心能力要求。';
-  const aiHeroBtn=aiReady
-   ? `<button type="button" class="btn sm ghost" data-open-panel="career-model-settings">${hostReady&&data.model?.source==='floatboat-host'?'Floatboat AI 已开启':'AI 导师已开启'}</button>`
-   : hostReady
-    ? `<button type="button" class="btn sm primary" data-career-act="enable-host-ai">开启 Floatboat 内置 AI</button>`
-    : `<button type="button" class="btn sm primary" data-open-panel="career-model-settings">开启 AI 深度解读</button>`;
+  const skillTags=(data.skillOverview||[]).slice(0,6).map(s=>`<button type="button" class="skill-tag ${CAREER_SKILL_FILTER===s.label?'is-active':''}" data-skill-filter="${e(s.label)}" title="${e(s.label)} · ${s.count}/${s.total} 岗">${e(shortSkillLabel(s.label))}</button>`).join('');
+  const skillFilterBar=CAREER_SKILL_FILTER?`<div class="skill-filter-bar"><span>已筛选「<b>${e(shortSkillLabel(CAREER_SKILL_FILTER))}</b>」· ${skillMatched.length} 岗</span><div style="display:flex;gap:10px;align-items:center;flex-shrink:0">${skillMatched.length>4?`<button type="button" class="btn sm" data-skill-expand="${CAREER_SKILL_EXPAND?'0':'1'}">${CAREER_SKILL_EXPAND?'收起':'全部'}</button>`:''}<button type="button" class="linkbtn" data-skill-clear="1">取消</button></div></div>`:'';
+  const skillExplain=CAREER_SKILL_EXPLAIN?`<div class="skill-hero-grid">${data.skillOverview.slice(0,6).map(s=>`<button type="button" class="skill-hero-item ${CAREER_SKILL_FILTER===s.label?'is-active':''}" data-skill-filter="${e(s.label)}" title="点击筛选要求这项能力的岗位"><div class="skill-hero-top"><strong>${e(s.label)}</strong><span class="skill-hero-count">${s.count}/${s.total}</span></div>${s.description?`<p>${e(s.description)}</p>`:''}</button>`).join('')}</div>`:'';
   const skillHero=data.skillOverview?.length
-   ? `<section class="panel skill-hero"><div class="skill-hero-head"><div><h2>岗位核心能力要求</h2><p class="skill-hero-sub">${e([p.school,p.major,p.grade,dirText?`方向：${dirText}`:''].filter(Boolean).join(' · ')||'先看懂岗位高频能力')} — ${e(stageHint)}</p></div>${aiHeroBtn}</div><div class="skill-hero-grid">${data.skillOverview.slice(0,6).map(s=>`<button type="button" class="skill-hero-item ${CAREER_SKILL_FILTER===s.label?'is-active':''}" data-skill-filter="${e(s.label)}" title="点击筛选下面要求这项能力的岗位"><div class="skill-hero-top"><strong>${e(s.label)}</strong><span class="skill-hero-count">${s.count}/${s.total} 岗</span></div>${s.description?`<p>${e(s.description)}</p>`:''}</button>`).join('')}</div>${CAREER_SKILL_FILTER?`<div class="skill-filter-bar"><span>已筛选要求「<b>${e(CAREER_SKILL_FILTER)}</b>」的岗位 · 共找到 <b>${skillMatched.length}</b> 个${skillMatched.length>4&&!CAREER_SKILL_EXPAND?'（当前展示前 4 个）':''}</span><div style="display:flex;gap:10px;align-items:center;flex-shrink:0">${skillMatched.length>4?`<button type="button" class="btn sm" data-skill-expand="${CAREER_SKILL_EXPAND?'0':'1'}">${CAREER_SKILL_EXPAND?'收起为 4 个':`展开全部 ${skillMatched.length} 个`}</button>`:''}<button type="button" class="linkbtn" data-skill-clear="1">取消筛选</button></div></div>`:`<p class="skill-hero-tip">点选上面任意一项能力，可立刻从全部岗位里筛选出要求这项能力的岗位。</p>`}</section>`
+   ? `<section class="panel skill-hero skill-hero-compact"><div class="skill-hero-head"><h2>核心能力</h2><div class="skill-tag-row">${skillTags}</div><button type="button" class="btn sm ghost" data-skill-explain="${CAREER_SKILL_EXPLAIN?'0':'1'}">${CAREER_SKILL_EXPLAIN?'收起说明':'展开说明'}</button></div>${skillFilterBar}${skillExplain}</section>`
    : '';
   return head+USER_PROFILE_UI.reviewNotice(data,'career')+`<div class="opportunity-context">${profile}${platformPanel}</div>`+skillHero+`<div class="following-slot" data-following-slot="career">${hasFollowing?followingHtml:''}</div>`+(data.localContext?.status==='error'?`<p class="hintline" role="status">本地资料关联暂未完成：${e(data.localContext.error)}。</p>`:'')+this.dailyBoard(data,p,platforms)+this.reduced(data,p)+history+discoveredOpportunities('internships')+OPPORTUNITY_ORGANIZER.archive('career',removedJobs,'岗位卡片')+`<div class="career-admin-row">${sources}${model}</div>`+`<p class="career-page-footnote">岗位信息与核心技能提取自公开招聘原文，具体资格与报酬以官网为准。</p>`;
  },
@@ -130,11 +128,11 @@ const CAREER_UI=Object.freeze({
    : '';
   const canRotate=!CAREER_SKILL_FILTER&&((feed.totalPool||0)>displayTop.length||(feed.pendingAI||0)>0);
   const batchMeta=[feed.batchIndex?`第 ${feed.batchIndex} 批（3精准+1探索）`:'',feed.unseenCount>0?`池内剩余 ${feed.unseenCount} 岗未看`:'',freshAt?`更新于 ${freshAt}`:''].filter(Boolean).join(' · ');
-  const platformSection=platformAvailable.length?`<section class="section platform-priority-section"><div class="section-head"><h2>已连接招聘平台 · 自动精选岗位</h2><span class="section-note">按你的画像与偏好自动精选，每平台推荐 4 个匹配岗位</span></div>${platformAvailable.map(g=>`<section class="daily-platform" data-daily-platform="${e(g.id)}"><div class="section-head"><h3>${e(g.name)}</h3><span>${g.jobs.length}/4 · ${e(g.day)}</span></div>${flatGrid(g.jobs)}</section>`).join('')}</section>`:'';
+  const platformSection=platformAvailable.length?`<section class="section platform-priority-section"><div class="section-head"><h2>已连接平台</h2><span class="section-note">每平台 4 岗</span></div>${platformAvailable.map(g=>`<section class="daily-platform" data-daily-platform="${e(g.id)}"><div class="section-head"><h3>${e(g.name)}</h3><span>${g.jobs.length}/4</span></div>${flatGrid(g.jobs)}</section>`).join('')}</section>`:'';
   const reducedCount=this.reducedItems(data).length;
   const reducedJumpBtn=reducedCount>0?`<button type="button" class="btn sm ghost reduced-jump-pill" data-jump-reduced="career-reduced-bin">已暂不考虑（${reducedCount}）↓</button>`:'';
-  const topSection=(displayTop.length||CAREER_QUICK_FILTER!=='all')?`<section class="profile-top-three"><div class="section-head career-feed-head"><div><h2>${CAREER_SKILL_FILTER&&top.length?`要求「${e(CAREER_SKILL_FILTER)}」的岗位（${top.length}${allSkillMatches.length>top.length?`/${allSkillMatches.length}`:''}）`:CAREER_QUICK_FILTER==='all'?`今日精选 ${displayTop.length} 个 AI 已解析岗位`:`筛选结果 · ${displayTop.length} 个 AI 已解析岗位`}</h2><span class="section-note">${e(batchMeta||'点「帮我盯着 / 今日要做 / 暂不考虑」会实时训练推流偏好')}</span></div><div class="career-feed-actions">${reducedJumpBtn}${canRotate&&CAREER_QUICK_FILTER==='all'?`<button type="button" class="btn sm" data-career-act="feed-next">换一批（4 岗）</button>`:''}</div></div>${quickFilterBar}${tasteBar}${displayTop.length?flatGrid(displayTop):`<div class="panel"><div class="panel-body"><p class="hintline" style="margin:0">当前筛选条件下暂无已解析岗位，可点「全部」查看或点上方重新扫描获取更多岗位。</p></div></div>`}</section>`:'';
-  return `<section class="daily-board">${CAREER_SKILL_FILTER?topSection+platformSection:platformSection+topSection}${saved.length?flatGrid(saved):!platformAvailable.length&&!displayTop.length?emptyState:''}</section>`;
+  const topSection=(displayTop.length||CAREER_QUICK_FILTER!=='all')?`<section class="profile-top-three"><div class="section-head career-feed-head"><div><h2>${CAREER_SKILL_FILTER&&top.length?`「${e(shortSkillLabel(CAREER_SKILL_FILTER))}」· ${top.length} 岗`:CAREER_QUICK_FILTER==='all'?`今日精选 · ${displayTop.length}`:`筛选 · ${displayTop.length}`}</h2>${batchMeta?`<span class="section-note">${e(batchMeta)}</span>`:''}</div><div class="career-feed-actions">${reducedJumpBtn}${canRotate&&CAREER_QUICK_FILTER==='all'?`<button type="button" class="btn sm" data-career-act="feed-next">换一批</button>`:''}</div></div>${quickFilterBar}${tasteBar}${displayTop.length?flatGrid(displayTop):`<div class="panel"><div class="panel-body"><p class="hintline" style="margin:0">这个筛选下暂无岗位。</p></div></div>`}</section>`:'';
+  return `<section class="daily-board">${topSection}${platformSection}${saved.length?flatGrid(saved):!platformAvailable.length&&!displayTop.length?emptyState:''}</section>`;
  },
  smallCard(job,p){return TODAY_UI.opportunity('career',job,p);},
  profile(p,data){return USER_PROFILE_UI.summary(p,data.profileConfirmedAt);},
@@ -146,7 +144,8 @@ globalThis.document?.addEventListener('click',event=>{
  const clearBtn=event.target.closest?.('[data-skill-clear]');
  const expandBtn=event.target.closest?.('[data-skill-expand]');
  const filterBtn=event.target.closest?.('[data-skill-filter]');
- if(!quickBtn&&!clearBtn&&!expandBtn&&!filterBtn)return;
+ const explainBtn=event.target.closest?.('[data-skill-explain]');
+ if(!quickBtn&&!clearBtn&&!expandBtn&&!filterBtn&&!explainBtn)return;
  event.preventDefault();
  if(quickBtn){
   CAREER_QUICK_FILTER=quickBtn.dataset.careerQuick||'all';
@@ -158,6 +157,8 @@ globalThis.document?.addEventListener('click',event=>{
   const next=filterBtn.dataset.skillFilter||'';
   if(CAREER_SKILL_FILTER===next){CAREER_SKILL_FILTER='';CAREER_SKILL_EXPAND=false;}
   else{CAREER_SKILL_FILTER=next;CAREER_SKILL_EXPAND=false;}
+ }else if(explainBtn){
+  CAREER_SKILL_EXPLAIN=explainBtn.dataset.skillExplain==='1';
  }
  const viewEl=document.getElementById('view');
  if(viewEl&&typeof CAREER_DATA!=='undefined'&&CAREER_DATA){

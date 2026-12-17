@@ -1,6 +1,201 @@
-/* SIFT 拾序 · 手机端单行顶栏 + 桌面宽屏微调
+/* SIFT 拾序 · 手机端单行顶栏 + 低密度信息条
    手机（≤760px）：品牌 + 可横滑主视图 + 菜单，内容从顶栏正下方开始。
-   桌面（≥761px）：保持书脊侧栏，只做对齐与留白，不改信息架构。 */
+   桌面（≥761px）：保持书脊侧栏；机会与今天要做默认只露出可扫读的一行。 */
+
+.opportunity-context {
+  display: flex !important;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: stretch;
+  margin: 0 0 10px !important;
+}
+
+.opportunity-context > .shared-profile-summary,
+.opportunity-context > .platform-connect-highlight {
+  flex: 1 1 180px;
+  min-width: 0;
+  margin: 0 !important;
+}
+
+.opportunity-context .shared-profile-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 10px;
+}
+
+.opportunity-context .shared-profile-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+
+.opportunity-context .shared-profile-summary strong {
+  flex-shrink: 0;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.opportunity-context .shared-profile-summary span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.opportunity-context .opp-slim-actions,
+.opportunity-context .ui-disclosure-action {
+  flex-shrink: 0;
+}
+
+.opportunity-context .platform-connect-highlight > summary,
+.opportunity-context .ui-disclosure {
+  min-height: 40px !important;
+  padding: 6px 10px !important;
+  gap: 8px !important;
+}
+
+.opportunity-context .ui-disclosure-action {
+  min-width: 0 !important;
+  min-height: 28px !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+}
+
+.skill-hero.skill-hero-compact {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-left-width: 3px;
+  border-radius: 14px;
+}
+
+.skill-hero-compact .skill-hero-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.skill-hero-compact h2 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.skill-tag-row {
+  display: flex;
+  flex: 1 1 180px;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.skill-tag {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid var(--brand-border, #b9ccc2);
+  background: #fff;
+  color: var(--brand);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.skill-tag.is-active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #f7fbf8;
+}
+
+.skill-hero-compact .skill-filter-bar {
+  margin-top: 8px;
+}
+
+.skill-hero-compact .skill-hero-grid {
+  margin-top: 10px;
+}
+
+.career-card-compact .career-takeaway,
+.career-card-compact .watch-time-badge,
+.today-action .today-reason,
+.today-action .watch-time-badge {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  margin: 4px 0 8px;
+}
+
+.career-card-compact h2,
+.today-action h2 {
+  margin: 2px 0 4px;
+}
+
+.career-card-compact .career-skill-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 4px;
+  overflow: hidden;
+  margin: 4px 0;
+}
+
+.career-card-compact .career-skill-pills .pill,
+.career-card-compact .career-card-meta {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.career-card-compact .career-card-meta {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.career-feed-head h2,
+.today-core-actions > h2 {
+  font-size: 16px;
+}
+
+.page-head {
+  margin-bottom: 8px;
+}
+
+.opp-tabs {
+  margin-bottom: 10px;
+}
+
+.today-more {
+  margin-top: 8px;
+}
+
+.today-more > summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.today-action .attention-actions {
+  margin-top: 8px;
+}
+
+/* SIFT 拾序 · 手机端单行顶栏
+   手机（≤760px）：品牌 + 可横滑主视图 + 菜单，内容从顶栏正下方开始。
+   桌面（≥761px）：保持书脊侧栏。 */
 
 .mobile-menu-trigger,
 .mobile-sheet,
@@ -354,7 +549,7 @@
     align-items: center;
     gap: 8px !important;
     max-width: calc(100% - 32px);
-    margin: 12px 16px 0 !important;
+    margin: 8px 16px 0 !important;
     padding: 5px 6px 5px 12px !important;
     border-radius: 999px !important;
     min-width: 0;
@@ -528,8 +723,48 @@
   .page-head {
     align-items: flex-start;
     flex-direction: column;
-    gap: 10px;
-    margin-bottom: 14px;
+    gap: 4px;
+    margin-bottom: 2px;
+  }
+
+  .skill-hero-compact .skill-hero-head {
+    flex-wrap: nowrap;
+  }
+
+  .skill-tag-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .skill-tag-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .attention-following .following-meta,
+  .career-feed-head .section-note {
+    display: none;
+  }
+
+  .career-quick-filter {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-bottom: 8px;
+  }
+
+  .career-quick-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .quick-filter-pill {
+    flex: 0 0 auto;
+  }
+
+  .attention-following > summary,
+  .quiet-watching > summary {
+    min-height: 40px !important;
+    padding: 8px 12px !important;
   }
 
   .page-title {
@@ -569,7 +804,7 @@
   .attention-opportunity > .panel-body,
   .opp-card .panel-body,
   .icard {
-    padding: 16px !important;
+    padding: 12px !important;
   }
 
   .opp-tabs,
