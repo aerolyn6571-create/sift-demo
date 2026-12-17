@@ -46,9 +46,9 @@ const CAREER_UI=Object.freeze({
   const platList=platforms?.platforms||[];
   const platActive=platList.filter(p=>['readable','partial'].includes(p.status)).length;
   const platScan=platList.filter(p=>p.running||p.status==='reading').length;
-  const platLabel=platScan?`平台 · 扫描 ${platScan}`:platActive?`平台 · 已连 ${platActive} 个`:'平台 · 未连接';
+  const platBadge=platScan?`扫描 ${platScan}`:platActive?`已连 ${platActive} 个`:'未连接';
   const followN=(followingHtml.match(/正在盯 · (\d+) 项/)||[])[1]||'0';
-  const mobilePills=`<div class="opp-mobile-pills"><button type="button" class="opp-mobile-pill" data-opp-pill="job-platforms-panel" aria-expanded="false">${e(platLabel)}</button>${hasFollowing?`<button type="button" class="opp-mobile-pill" data-opp-pill="following-career" aria-expanded="false">正在盯 · ${followN} 项</button>`:''}</div>`;
+  const mobilePills=`<div class="opp-mobile-pills"><button type="button" class="opp-mobile-pill" data-opp-pill="job-platforms-panel" aria-expanded="false"><span>平台</span><span class="opp-mobile-pill-badge">${e(platBadge)}</span></button>${hasFollowing?`<button type="button" class="opp-mobile-pill" data-opp-pill="following-career" aria-expanded="false"><span>正在盯</span><span class="opp-mobile-pill-badge">${followN} 项</span></button>`:''}</div>`;
   return head+USER_PROFILE_UI.reviewNotice(data,'career')+`<div class="opp-lead">${mobilePills}<div class="opportunity-context">${profile}${platformPanel}</div>`+skillHero+`<div class="following-slot" data-following-slot="career">${hasFollowing?followingHtml:''}</div></div>`+(data.localContext?.status==='error'?`<p class="hintline" role="status">本地资料关联暂未完成：${e(data.localContext.error)}。</p>`:'')+this.dailyBoard(data,p,platforms)+this.reduced(data,p)+history+discoveredOpportunities('internships')+OPPORTUNITY_ORGANIZER.archive('career',removedJobs,'岗位卡片')+`<div class="career-admin-row">${sources}${model}</div>`+`<p class="career-page-footnote">岗位信息与核心技能提取自公开招聘原文，具体资格与报酬以官网为准。</p>`;
  },
  reducedItems(data){
