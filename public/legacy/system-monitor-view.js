@@ -17,9 +17,7 @@ window.SYSTEM_UI=Object.freeze({
   return `${good}/${sites.length} 正常${failed?' · '+failed+' 异常':''}${unknown?' · '+unknown+' 待检查':''}`;
  },
  introduction(){
-  const sites=this.sites().filter(s=>s.mode!=='demo'),count=sites.length;
-  const start=S?.setupCompleted===false?`已为你准备 ${count} 个官网来源，确认开启监控后自动巡检`:S?.status?.scheduler?.paused?`已关注 ${count} 个官网，当前自动监控已暂停`:S?.status?.scheduler?.backgroundRunning===false?`已关注 ${count} 个官网，当前自动监控未运行`:`正在为你自动监控 ${count} 个官网，按当前身份筛选实习与竞赛`;
-  return `<p class="opportunity-introduction">${this.esc(start)}。</p>`;
+  return '';
  },
  header(activeTab='system'){
   const subs={

@@ -62,19 +62,13 @@
       bottom: 64px !important;
       z-index: 980 !important;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .sift-demo-bar {
-        left: 12px;
-        right: 12px;
-        bottom: 10px;
-        border-radius: 12px;
-      }
-      .sift-demo-text {
-        white-space: normal;
-        line-height: 1.35;
+        display: none;
       }
     }
   </style>
+  <link rel="stylesheet" href="./styles/mobile-layout.css">
 </head>
 <body>
 <div class="app">
@@ -90,7 +84,7 @@
       </div>
       <div class="brand-text" aria-label="SIFT 拾序 | 竞赛与实习定制助手">
         <div class="brand-title-row">
-          <strong>SIFT<span class="brand-sep" aria-hidden="true">·</span><span class="cn">拾序</span></strong>
+          <strong><span class="brand-en">SIFT</span><span class="brand-sep" aria-hidden="true">·</span><span class="cn">拾序</span></strong>
           <span class="edition-badge">演示版</span>
         </div>
         <span class="tagline">竞赛与实习定制助手</span>
@@ -98,22 +92,43 @@
     </div>
 
     <nav class="nav" id="nav" aria-label="主要导航" tabindex="0">
-      <a href="#/workbench" data-route="workbench"><span class="ico">◧</span>今天要做<em id="nav-open"></em></a>
-      <a href="#/opportunities" data-route="opportunities"><span class="ico">◇</span>机会中心<em id="nav-opp"></em></a>
-      <a href="#/notices" data-route="notices"><span class="ico">◈</span>通知托管<em id="nav-notices"></em></a>
-      <a href="#/profile" data-route="profile"><span class="ico">◉</span>个人资料</a>
+      <a href="#/workbench" data-route="workbench" aria-label="今天要做"><span class="ico">◧</span><span class="nav-label-full">今天要做</span><span class="nav-label-short">要做</span><em id="nav-open"></em></a>
+      <a href="#/opportunities" data-route="opportunities" aria-label="机会中心"><span class="ico">◇</span><span class="nav-label-full">机会中心</span><span class="nav-label-short">机会</span><em id="nav-opp"></em></a>
+      <a href="#/notices" data-route="notices" aria-label="通知托管"><span class="ico">◈</span><span class="nav-label-full">通知托管</span><span class="nav-label-short">通知</span><em id="nav-notices"></em></a>
+      <a href="#/profile" data-route="profile" aria-label="个人资料"><span class="ico">◉</span><span class="nav-label-full">个人资料</span><span class="nav-label-short">个人</span></a>
 
-      <div class="nav-more open" id="nav-more">
-        <button class="nav-more-btn" type="button" id="nav-more-btn" aria-expanded="true" aria-controls="nav-more-list">
-          <span class="ico">⋯</span>更多<span class="caret">▾</span>
+      <div class="nav-more" id="nav-more">
+        <button class="nav-more-btn" type="button" id="nav-more-btn" aria-expanded="false" aria-controls="nav-more-list">
+          <span class="ico">⋯</span><span class="nav-more-label">更多</span><span class="caret">▾</span>
         </button>
         <div class="nav-more-list" id="nav-more-list">
           <a href="#/local" data-route="local"><span class="ico">▣</span>本地资料</a>
           <a href="#/sources" data-route="sources"><span class="ico">◎</span>官网监控</a>
           <a href="#/welcome" data-route="welcome" data-act="guide-start"><span class="ico">?</span>上手引导</a>
+          <div class="mobile-menu-extra">
+            <p class="mobile-menu-label">运行与回执</p>
+            <a href="#/system" data-route="system"><span class="ico">▷</span>异常与重试</a>
+            <a href="#/receipts" data-route="receipts"><span class="ico">▣</span>执行回执</a>
+            <a href="#/governance" data-route="governance"><span class="ico">◇</span>权限边界</a>
+            <div class="mobile-demo-note">
+              <span class="sift-demo-dot" aria-hidden="true"></span>
+              <p>在线交互演示版（模拟数据）。完整后台盯盘依托 Floatboat 运行。</p>
+              <button type="button" class="sift-demo-reset" id="sift-demo-reset-mobile" title="清空本次演示改动，恢复初始示例数据">重置演示</button>
+            </div>
+          </div>
         </div>
       </div>
     </nav>
+
+    <button type="button" class="mobile-menu-trigger" id="mobile-menu-trigger" aria-expanded="false" aria-controls="nav-more-list" aria-haspopup="dialog" aria-label="更多菜单">
+      <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M5 7.5h14M5 12h14M5 16.5h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+    <div id="mobile-sheet" class="mobile-sheet"></div>
 
     <div class="rail-foot">
       <details class="nav-system" id="system-monitor-menu">
