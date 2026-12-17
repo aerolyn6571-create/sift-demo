@@ -199,7 +199,17 @@
 
 .mobile-menu-trigger,
 .mobile-sheet,
-.mobile-menu-extra {
+.mobile-menu-extra,
+.status-pill-label-mobile,
+.following-mobile-label {
+  display: none;
+}
+
+.opp-lead {
+  display: block;
+}
+
+.opp-mobile-pills {
   display: none;
 }
 
@@ -725,6 +735,98 @@
     flex-direction: column;
     gap: 4px;
     margin-bottom: 2px;
+  }
+
+  .view.opportunities-wide .shared-profile-summary {
+    display: none !important;
+  }
+
+  .opp-mobile-pills {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+    order: 1;
+  }
+
+  .opp-mobile-pills:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opp-mobile-pill {
+    appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 36px;
+    margin: 0;
+    padding: 0 8px;
+    border: 1px solid rgba(44, 90, 77, 0.22);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+  }
+
+  .opp-mobile-pill[aria-expanded="true"] {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #f7fbf8;
+  }
+
+  .opp-lead {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .opp-lead > .opportunity-context {
+    order: 2;
+    display: block;
+    margin: 0 !important;
+  }
+
+  .opp-lead > .opportunity-context:not(:has(#job-platforms-panel[open])) {
+    display: none;
+  }
+
+  .opp-lead > .following-slot {
+    order: 3;
+    margin: 0;
+  }
+
+  .opp-lead > .following-slot:not(:has(.attention-following[open])) {
+    display: none;
+  }
+
+  .opp-lead > .skill-hero {
+    order: 4;
+    margin-top: 0;
+  }
+
+  .opp-lead #job-platforms-panel > summary,
+  .opp-lead .attention-following > summary {
+    display: none !important;
+  }
+
+  .opp-lead #job-platforms-panel:not([open]),
+  .opp-lead .attention-following:not([open]) {
+    display: none !important;
+  }
+
+  .opp-lead #job-platforms-panel[open],
+  .opp-lead .attention-following[open] {
+    display: block;
+    margin: 0;
+    border-radius: 14px;
+    background: #fff;
   }
 
   .skill-hero-compact .skill-hero-head {

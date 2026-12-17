@@ -43,7 +43,13 @@ const CAREER_UI=Object.freeze({
   const skillHero=data.skillOverview?.length
    ? `<section class="panel skill-hero skill-hero-compact"><div class="skill-hero-head"><h2>核心能力</h2><div class="skill-tag-row">${skillTags}</div><button type="button" class="btn sm ghost" data-skill-explain="${CAREER_SKILL_EXPLAIN?'0':'1'}">${CAREER_SKILL_EXPLAIN?'收起说明':'展开说明'}</button></div>${skillFilterBar}${skillExplain}</section>`
    : '';
-  return head+USER_PROFILE_UI.reviewNotice(data,'career')+`<div class="opportunity-context">${profile}${platformPanel}</div>`+skillHero+`<div class="following-slot" data-following-slot="career">${hasFollowing?followingHtml:''}</div>`+(data.localContext?.status==='error'?`<p class="hintline" role="status">本地资料关联暂未完成：${e(data.localContext.error)}。</p>`:'')+this.dailyBoard(data,p,platforms)+this.reduced(data,p)+history+discoveredOpportunities('internships')+OPPORTUNITY_ORGANIZER.archive('career',removedJobs,'岗位卡片')+`<div class="career-admin-row">${sources}${model}</div>`+`<p class="career-page-footnote">岗位信息与核心技能提取自公开招聘原文，具体资格与报酬以官网为准。</p>`;
+  const platList=platforms?.platforms||[];
+  const platActive=platList.filter(p=>['readable','partial'].includes(p.status)).length;
+  const platScan=platList.filter(p=>p.running||p.status==='reading').length;
+  const platLabel=platScan?`平台 · 扫描 ${platScan}`:platActive?`平台 · 已连 ${platActive} 个`:'平台 · 未连接';
+  const followN=(followingHtml.match(/正在盯 · (\d+) 项/)||[])[1]||'0';
+  const mobilePills=`<div class="opp-mobile-pills"><button type="button" class="opp-mobile-pill" data-opp-pill="job-platforms-panel" aria-expanded="false">${e(platLabel)}</button>${hasFollowing?`<button type="button" class="opp-mobile-pill" data-opp-pill="following-career" aria-expanded="false">正在盯 · ${followN} 项</button>`:''}</div>`;
+  return head+USER_PROFILE_UI.reviewNotice(data,'career')+`<div class="opp-lead">${mobilePills}<div class="opportunity-context">${profile}${platformPanel}</div>`+skillHero+`<div class="following-slot" data-following-slot="career">${hasFollowing?followingHtml:''}</div></div>`+(data.localContext?.status==='error'?`<p class="hintline" role="status">本地资料关联暂未完成：${e(data.localContext.error)}。</p>`:'')+this.dailyBoard(data,p,platforms)+this.reduced(data,p)+history+discoveredOpportunities('internships')+OPPORTUNITY_ORGANIZER.archive('career',removedJobs,'岗位卡片')+`<div class="career-admin-row">${sources}${model}</div>`+`<p class="career-page-footnote">岗位信息与核心技能提取自公开招聘原文，具体资格与报酬以官网为准。</p>`;
  },
  reducedItems(data){
   return (data?.jobs||[]).filter(j=>(j.attention?.reduced||j.attention?.ignoredAt||j.action==='ignored')&&j.sourceEnabled!==false&&!['followed','submitted'].includes(j.action));
@@ -167,4 +173,14 @@ globalThis.document?.addEventListener('click',event=>{
  }else if(typeof render==='function'){
   void render();
  }
+});
+document.addEventListener('click', event => {
+ const pill = event.target.closest?.('[data-opp-pill]');
+ if (!pill) return;
+ event.preventDefault();
+ const key = pill.dataset.oppPill;
+ const panel = key === 'job-platforms-panel' ? document.getElementById(key) : document.querySelector(`[data-ui-key="${key}"]`);
+ if (!panel) return;
+ panel.open = !panel.open;
+ pill.setAttribute('aria-expanded', String(panel.open));
 });

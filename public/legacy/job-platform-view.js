@@ -61,6 +61,7 @@ const JOB_PLATFORM_UI=Object.freeze({
   : activeCount
    ? `<span class="platform-entry-pill is-ok">已连接 ${activeCount} 个</span>`
    : `<span class="platform-entry-pill">点此连接</span>`;
- return `<details class="panel career-more platform-connect-highlight" id="job-platforms-panel" data-ui-key="job-platforms" data-ui-label="${activeCount?'管理':'连接'}" ${scanningCount?'open':''}><summary><b>平台</b>${statusPill}</summary><div class="panel-body">${this.browserPicker(data)}<p class="hintline platform-scope-note">登录后关掉弹窗即可，后台按画像扫描。</p><div class="platform-col-list">${allCards.map(p=>this.card(p,data)).join('')}</div>${manualBox}</div></details>`;
+ const mobilePlat=scanningCount?`平台 · 扫描 ${scanningCount}`:activeCount?`平台 · 已连 ${activeCount} 个`:'平台 · 未连接';
+ return `<details class="panel career-more platform-connect-highlight" id="job-platforms-panel" data-ui-key="job-platforms" data-ui-label="${activeCount?'管理':'连接'}" ${scanningCount?'open':''}><summary><span class="status-pill-label-mobile">${mobilePlat}</span><span class="status-pill-label-desktop"><b>平台</b>${statusPill}</span></summary><div class="panel-body">${this.browserPicker(data)}<p class="hintline platform-scope-note">登录后关掉弹窗即可，后台按画像扫描。</p><div class="platform-col-list">${allCards.map(p=>this.card(p,data)).join('')}</div>${manualBox}</div></details>`;
  }
 });

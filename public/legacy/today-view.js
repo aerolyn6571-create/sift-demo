@@ -176,8 +176,8 @@ window.TODAY_UI={
   }
   const bits=[watchCount?`后台盯盘 ${watchCount} 项`:'',todayCount?`已入今日要做 ${todayCount} 项`:''].filter(Boolean).join(' · ');
   const summaryHtml=followed.length
-   ? `<span class="following-head-title">${this.esc(label)}</span><span class="following-count-pill">${followed.length} 项</span><span class="following-meta">${this.esc(bits?`${bits} · 已同步至「今天要做」`:'已同步至「今天要做」')}</span>`
-   : `${this.esc(label)} · 0`;
+   ? `<span class="following-mobile-label">正在盯 · ${followed.length} 项</span><span class="following-head-title">${this.esc(label)}</span><span class="following-count-pill">${followed.length} 项</span><span class="following-meta">${this.esc(bits?`${bits} · 已同步至「今天要做」`:'已同步至「今天要做」')}</span>`
+   : `<span class="following-mobile-label">正在盯 · 0</span>${this.esc(label)} · 0`;
   return `<details class="panel attention-following ${followed.length?'':'is-empty-following'}" data-ui-key="following-${kind}"><summary>${summaryHtml}</summary><div class="panel-body">${followed.length?`<div class="following-bar-foot"><span>这里显示你当前选择持续跟进的事项；取消盯盘会移出这里，已有准备清单仍在「今天要做」。</span><a class="btn sm primary" href="#/workbench">去今天要做查看 →</a></div><div class="content-card-grid">${followed.map(n=>this.opportunity(kind,n,profile)).join('')}</div>`:'<p class="hintline">点“帮我盯着”后静默监控；有变动或临近关键日期再提醒。</p>'}</div></details>`;
  },
  grouped(kind,items,profile,render){
