@@ -6295,17 +6295,24 @@ function syncNavMore(routeName) {
   } catch {}
 
   const changedRoute = navMoreLastRoute !== routeName;
+  const narrow = window.matchMedia('(max-width: 760px)').matches;
   const systemMenu = document.getElementById('system-monitor-menu');
-  if (changedRoute && SYSTEM_ROUTES.includes(routeName) && systemMenu) systemMenu.open = true;
-  const shouldOpen = changedRoute ? MORE_ROUTES.includes(routeName) || remembered : box.classList.contains('open');
+  if (changedRoute && SYSTEM_ROUTES.includes(routeName) && systemMenu && !narrow) systemMenu.open = true;
+  // Phone: don't auto-expand the sheet over the workspace. Desktop keeps the remembered sidebar group.
+  const shouldOpen = narrow
+    ? (changedRoute ? false : box.classList.contains('open'))
+    : (changedRoute ? MORE_ROUTES.includes(routeName) || remembered : box.classList.contains('open'));
   navMoreLastRoute = routeName;
 
   box.classList.toggle('open', shouldOpen);
-  document.getElementById('nav-more-btn')?.setAttribute('aria-expanded',String(shouldOpen));
+  const expanded = String(shouldOpen);
+  document.getElementById('nav-more-btn')?.setAttribute('aria-expanded', expanded);
+  document.getElementById('mobile-menu-trigger')?.setAttribute('aria-expanded', expanded);
+  document.body.classList.toggle('mobile-nav-open', narrow && shouldOpen);
 
-  if (MORE_ROUTES.includes(routeName)) box.classList.add('has-active');
-
-  else box.classList.remove('has-active');
+  const secondary = MORE_ROUTES.includes(routeName) || SYSTEM_ROUTES.includes(routeName);
+  box.classList.toggle('has-active', secondary);
+  document.getElementById('mobile-menu-trigger')?.classList.toggle('has-active', secondary);
 
 }
 
@@ -8878,7 +8885,7 @@ document.addEventListener('keydown', (e) => {
 
 document.addEventListener('click', (e) => {
 
-  const btn = e.target.closest && e.target.closest('#nav-more-btn');
+  const btn = e.target.closest && e.target.closest('#nav-more-btn, #mobile-menu-trigger');
 
   if (!btn) return;
 
@@ -8889,13 +8896,14 @@ document.addEventListener('click', (e) => {
   if (!box) return;
 
   const open = box.classList.toggle('open');
-  btn.setAttribute('aria-expanded',String(open));
-
-  try {
-
-    localStorage.setItem('sift.navMore', open ? '1' : '0');
-
-  } catch {}
+  const expanded = String(open);
+  document.getElementById('nav-more-btn')?.setAttribute('aria-expanded', expanded);
+  document.getElementById('mobile-menu-trigger')?.setAttribute('aria-expanded', expanded);
+  const narrow = window.matchMedia('(max-width: 760px)').matches;
+  document.body.classList.toggle('mobile-nav-open', narrow && open);
+  if (!narrow) {
+    try { localStorage.setItem('sift.navMore', open ? '1' : '0'); } catch {}
+  }
 
 });
 

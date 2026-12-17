@@ -48,15 +48,92 @@ document.addEventListener(
   true
 );
 
-// 5. 绑定右下角「重置演示」按钮
-const resetBtn = document.getElementById('sift-demo-reset');
-if (resetBtn) {
-  resetBtn.addEventListener('click', () => {
-    resetDemoState();
-    window.location.hash = '#/opportunities';
-    window.location.reload();
-  });
+// 5. 重置演示：桌面右下角，以及手机菜单里的同一动作
+function resetDemo(): void {
+  resetDemoState();
+  window.location.hash = '#/opportunities';
+  window.location.reload();
 }
+document.querySelectorAll('.sift-demo-reset').forEach((btn) => {
+  btn.addEventListener('click', resetDemo);
+});
+
+// 5b. 手机顶栏：主视图横滑，其余入口收进菜单，避免把「更多」列表留在会裁切 fixed 的滚动容器里
+const NARROW_QUERY = '(max-width: 760px)';
+const PRIMARY_ROUTES = new Set(['workbench', 'opportunities', 'notices', 'profile']);
+
+function isNarrow(): boolean {
+  return window.matchMedia(NARROW_QUERY).matches;
+}
+
+function placeMobileMenu(): void {
+  const list = document.getElementById('nav-more-list');
+  const sheet = document.getElementById('mobile-sheet');
+  const more = document.getElementById('nav-more');
+  if (!list || !sheet || !more) return;
+  if (isNarrow()) {
+    if (list.parentElement !== sheet) sheet.appendChild(list);
+  } else if (list.parentElement !== more) {
+    more.appendChild(list);
+  }
+}
+
+function closeMobileMenu(): void {
+  const box = document.getElementById('nav-more');
+  if (!box?.classList.contains('open')) return;
+  box.classList.remove('open');
+  document.getElementById('nav-more-btn')?.setAttribute('aria-expanded', 'false');
+  document.getElementById('mobile-menu-trigger')?.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('mobile-nav-open');
+}
+
+function currentRouteName(): string {
+  const name = (location.hash || '#/opportunities').replace(/^#\//, '').split(/[/?]/)[0] || 'opportunities';
+  return name === 'contests' ? 'opportunities' : name;
+}
+
+function syncMobileRouteChip(): void {
+  const trigger = document.getElementById('mobile-menu-trigger');
+  trigger?.classList.toggle('has-active', !PRIMARY_ROUTES.has(currentRouteName()));
+}
+
+function scrollActiveTab(): void {
+  if (!isNarrow()) return;
+  const nav = document.querySelector<HTMLElement>('.rail > .nav');
+  const active = nav?.querySelector<HTMLElement>(':scope > a.active');
+  if (!nav || !active) return;
+  const navRect = nav.getBoundingClientRect();
+  const activeRect = active.getBoundingClientRect();
+  const pad = 6;
+  if (activeRect.left < navRect.left + pad) {
+    nav.scrollBy({ left: activeRect.left - navRect.left - pad });
+  } else if (activeRect.right > navRect.right - pad) {
+    nav.scrollBy({ left: activeRect.right - navRect.right + pad });
+  }
+}
+
+placeMobileMenu();
+syncMobileRouteChip();
+window.addEventListener('resize', () => {
+  placeMobileMenu();
+  if (!isNarrow()) document.body.classList.remove('mobile-nav-open');
+  syncMobileRouteChip();
+});
+window.addEventListener('hashchange', () => {
+  syncMobileRouteChip();
+  window.setTimeout(scrollActiveTab, 80);
+});
+window.setTimeout(scrollActiveTab, 600);
+document.addEventListener('click', (event) => {
+  if (!isNarrow() || !document.body.classList.contains('mobile-nav-open')) return;
+  const target = event.target as Element | null;
+  if (!target) return;
+  if (target.closest('#nav-more-list, #mobile-menu-trigger, #nav-more-btn')) return;
+  closeMobileMenu();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeMobileMenu();
+});
 
 // 6. 按 SIFT v2.1.15 原版精确顺序依次加载 19 个界面模块脚本
 const LEGACY_SCRIPTS = [
@@ -94,7 +171,20 @@ async function bootLegacyUi() {
   }
 }
 
-void bootLegacyUi().catch((err) => {
+void bootLegacyUi().then(() => {
+  const w = window as unknown as { render?: (...args: unknown[]) => unknown };
+  const orig = w.render;
+  if (typeof orig === 'function') {
+    w.render = async function (...args: unknown[]) {
+      const result = await orig.apply(this, args);
+      syncMobileRouteChip();
+      scrollActiveTab();
+      return result;
+    };
+  }
+  syncMobileRouteChip();
+  scrollActiveTab();
+}).catch((err) => {
   console.error('[SIFT Demo] 启动失败:', err);
   const view = document.getElementById('view');
   if (view) {

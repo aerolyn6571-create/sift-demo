@@ -43,10 +43,19 @@ function injectStyles(): void {
   style.textContent = `
     /* ===== 1. 与 .view 完全对齐的极简单行体验导览条 ===== */
     #sift-demo-interactive-host {
-      max-width: 1080px;
-      margin: 8px auto 0;
-      padding: 0 34px;
+      max-width: 1180px;
+      margin: 10px auto 0;
+      padding: 0 40px;
       box-sizing: border-box;
+    }
+    @media (max-width: 1000px) {
+      #sift-demo-interactive-host { padding: 0 24px; max-width: none; }
+    }
+    @media (min-width: 1280px) {
+      #sift-demo-interactive-host {
+        max-width: 1240px;
+        padding: 0 clamp(28px, 3vw, 56px);
+      }
     }
     .sift-tour-strip {
       display: flex;
@@ -134,6 +143,7 @@ function injectStyles(): void {
       flex-shrink: 0;
     }
     .sift-tour-close:hover { background: rgba(36, 73, 60, 0.08); color: #214036; }
+    .lbl-narrow { display: none; }
 
     /* ===== 2. 紧凑精致的右下角黑色实时巡检浮卡（绝不把主页面顶飞） ===== */
     .sift-live-scan {
@@ -395,28 +405,50 @@ function injectStyles(): void {
     }
     .sift-restore-btn:hover { background: #24493c; color: #ffffff; }
 
-    /* ===== 4. 手机端深度适配：零溢边、零拥挤 ===== */
-    @media (max-width: 720px) {
+    /* ===== 4. 手机端：导览条固定在底部，横向滑动，不与说明条叠两层 ===== */
+    @media (max-width: 760px) {
       #sift-demo-interactive-host {
-        padding: 0 14px;
-        margin-top: 6px;
+        display: contents;
       }
       .sift-tour-strip {
-        padding: 7px 10px;
-        gap: 8px;
-      }
-      .sift-tour-label { display: none; }
-      .sift-live-scan {
-        left: 10px;
-        right: 10px;
-        bottom: 58px;
+        position: fixed;
+        left: 12px;
+        right: 12px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        z-index: 940;
         width: auto;
-        max-height: 60vh;
-        border-radius: 14px;
+        max-width: none;
+        margin: 0;
+        padding: 6px 6px 6px 10px;
+        gap: 8px;
+        border-radius: 16px;
+        background: rgba(255, 252, 248, 0.96);
+        box-shadow: 0 12px 32px -16px rgba(24, 34, 29, 0.38), 0 0 0 1px rgba(44, 90, 77, 0.1);
+      }
+      .sift-tour-label,
+      .lbl-wide,
+      .sift-tour-sources { display: none; }
+      .lbl-narrow { display: inline; }
+      .sift-tour-actions {
+        gap: 6px;
+        mask-image: none;
+      }
+      .sift-tour-btn {
+        min-height: 34px;
+        padding: 6px 10px;
+        border-radius: 999px;
+      }
+      .sift-live-scan {
+        left: 12px;
+        right: 12px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        width: auto;
+        max-height: min(58dvh, 480px);
+        border-radius: 16px;
       }
       .sift-ignored-wrap {
-        padding: 0 14px;
-        margin: -36px auto 84px;
+        padding: 0 16px;
+        margin: 8px auto 24px;
       }
       .sift-ignored-row {
         flex-direction: column;
@@ -455,8 +487,27 @@ function getOrCreateHost(): HTMLElement | null {
   return host;
 }
 
+function syncTourChrome(): void {
+  document.body.classList.toggle('has-demo-tour', !!document.getElementById('sift-tour-strip'));
+}
+
+function narrowScreen(): boolean {
+  return window.matchMedia('(max-width: 760px)').matches;
+}
+
+function tuneLiveButton(): void {
+  const liveBtn = document.querySelector<HTMLButtonElement>('#live-status [data-act="tick"]');
+  if (!liveBtn) return;
+  const text = liveBtn.textContent || '';
+  if (text.includes('检查中') || text.includes('巡检')) return;
+  liveBtn.textContent = narrowScreen() ? '模拟变动' : '⚡ 模拟官网变动';
+}
+
 function renderTourStrip(): void {
-  if (sessionStorage.getItem(DISMISS_KEY) === '1') return;
+  if (sessionStorage.getItem(DISMISS_KEY) === '1') {
+    syncTourChrome();
+    return;
+  }
   const host = getOrCreateHost();
   if (!host) return;
   let strip = document.getElementById('sift-tour-strip');
@@ -475,20 +526,21 @@ function renderTourStrip(): void {
     </div>
     <div class="sift-tour-actions">
       <button type="button" class="sift-tour-btn ${done.scan ? 'is-done' : 'primary'}" data-demo-tour="scan" ${scanning ? 'disabled' : ''}>
-        ${scanning ? '巡检中…' : done.scan ? '✓ 再模拟变动' : '⚡ 模拟官网变动'}
+        ${scanning ? '<span class="lbl-wide">巡检中…</span><span class="lbl-narrow">巡检中…</span>' : done.scan ? '<span class="lbl-wide">✓ 再模拟变动</span><span class="lbl-narrow">再模拟</span>' : '<span class="lbl-wide">⚡ 模拟官网变动</span><span class="lbl-narrow">模拟变动</span>'}
       </button>
       <button type="button" class="sift-tour-btn ${done.ignore ? 'is-done' : ''}" data-demo-tour="ignore">
-        ${done.ignore ? '✓' : '②'} 暂不考虑
+        <span class="lbl-wide">${done.ignore ? '✓' : '②'} 暂不考虑</span><span class="lbl-narrow">${done.ignore ? '✓' : '②'} 暂不考虑</span>
       </button>
       <button type="button" class="sift-tour-btn ${done.notice ? 'is-done' : ''}" data-demo-tour="notice">
-        ${done.notice ? '✓' : '③'} 群通知拆卡
+        <span class="lbl-wide">${done.notice ? '✓' : '③'} 群通知拆卡</span><span class="lbl-narrow">${done.notice ? '✓' : '③'} 群通知</span>
       </button>
-      <button type="button" class="sift-tour-btn" data-demo-tour="sources">
+      <button type="button" class="sift-tour-btn sift-tour-sources" data-demo-tour="sources">
         ◎ 8 个监控官网
       </button>
     </div>
-    <button type="button" class="sift-tour-close" data-demo-tour="dismiss" title="收起">×</button>
+    <button type="button" class="sift-tour-close" data-demo-tour="dismiss" title="收起导览" aria-label="收起导览">×</button>
   `;
+  syncTourChrome();
 }
 
 function markStepDone(key: StepKey): void {
@@ -614,8 +666,8 @@ export function installLiveDemoUi(): void {
     const liveBtn = document.querySelector<HTMLButtonElement>('#live-status [data-act="tick"]');
     if (liveBtn && !liveBtn.dataset.enhanced) {
       liveBtn.dataset.enhanced = '1';
-      liveBtn.textContent = '⚡ 模拟官网变动';
     }
+    tuneLiveButton();
   };
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot);
@@ -623,6 +675,7 @@ export function installLiveDemoUi(): void {
     boot();
   }
   setTimeout(boot, 800);
+  window.addEventListener('resize', tuneLiveButton);
   window.addEventListener('hashchange', () => {
     if (window.location.hash === '#/receipts/filtered') {
       window.location.hash = '#/receipts';
@@ -641,6 +694,7 @@ export function installLiveDemoUi(): void {
         if (act === 'dismiss') {
           sessionStorage.setItem(DISMISS_KEY, '1');
           document.getElementById('sift-tour-strip')?.remove();
+          syncTourChrome();
         } else if (act === 'scan') {
           void triggerLiveOfficialScan();
         } else if (act === 'ignore') {

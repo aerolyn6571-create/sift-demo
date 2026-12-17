@@ -1,0 +1,606 @@
+/* SIFT 拾序 · 手机端单行顶栏 + 桌面宽屏微调
+   手机（≤760px）：品牌 + 可横滑主视图 + 菜单，内容从顶栏正下方开始。
+   桌面（≥761px）：保持书脊侧栏，只做对齐与留白，不改信息架构。 */
+
+.mobile-menu-trigger,
+.mobile-sheet,
+.mobile-menu-extra {
+  display: none;
+}
+
+/* ----------------------------------------------------------------
+   Desktop: keep the rail expansive and align the page column
+   ---------------------------------------------------------------- */
+@media (min-width: 761px) {
+  .rail > .nav-more {
+    flex-shrink: 0;
+  }
+
+  .view {
+    max-width: 1180px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .view {
+    max-width: 1240px;
+    padding-left: clamp(28px, 3vw, 56px);
+    padding-right: clamp(28px, 3vw, 56px);
+  }
+
+  .view.opportunities-wide {
+    max-width: min(1680px, 100%);
+  }
+}
+
+/* ----------------------------------------------------------------
+   Phone portrait: one sticky row, sheet for the rest
+   ---------------------------------------------------------------- */
+@media (max-width: 760px) {
+  :root {
+    --sift-mobile-bar: 58px;
+  }
+
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body.mobile-nav-open {
+    overflow: hidden;
+  }
+
+  .app {
+    display: block;
+    min-height: 100dvh;
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    width: 100% !important;
+    height: var(--sift-mobile-bar) !important;
+    max-height: var(--sift-mobile-bar) !important;
+    min-height: var(--sift-mobile-bar);
+    flex-basis: auto !important;
+    padding: 0 8px 0 10px;
+    overflow: visible !important;
+    background: rgba(246, 244, 239, 0.98);
+    border-right: 0;
+    border-bottom: 1px solid rgba(24, 34, 29, 0.08);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .rail > .brand {
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  .rail .brand-mark {
+    width: 32px;
+    height: 32px;
+    flex-basis: 32px;
+    border-radius: 9px;
+  }
+
+  .rail .brand-mark svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .brand-text {
+    gap: 0;
+  }
+
+  .brand-title-row {
+    gap: 6px;
+    align-items: center;
+  }
+
+  .brand-en,
+  .brand-sep,
+  .brand .tagline,
+  .brand .edition-badge {
+    display: none !important;
+  }
+
+  .brand-text strong {
+    font-size: 15px;
+    letter-spacing: 0.02em;
+  }
+
+  .rail > .nav {
+    display: flex !important;
+    flex-direction: row;
+    align-items: center;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0 !important;
+    max-height: none !important;
+    gap: 3px;
+    margin: 0;
+    padding: 4px 0 0;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 14px), transparent);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail > .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rail > .nav > a {
+    position: relative;
+    flex: 0 0 auto;
+    justify-content: center;
+    min-height: 32px !important;
+    padding: 4px 8px !important;
+    border-radius: 999px;
+    font-size: 13px !important;
+    font-weight: 550;
+    line-height: 1.2;
+    white-space: nowrap !important;
+    background: transparent;
+    color: var(--ink-2);
+  }
+
+  .rail > .nav > a > .ico {
+    display: none !important;
+  }
+
+  .rail > .nav > a em.is-zero {
+    display: none !important;
+  }
+
+  .rail > .nav > a em {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    margin: 0;
+    min-width: 15px;
+    height: 15px;
+    line-height: 15px;
+    padding: 0 4px;
+    font-size: 10px;
+  }
+
+  .rail > .nav > a.active {
+    background: linear-gradient(135deg, #326456 0%, #264f43 100%);
+    color: #faf8f3;
+    box-shadow: 0 4px 12px -6px rgba(38, 79, 67, 0.7);
+  }
+
+  /* The in-nav "更多" shell stays in the DOM for desktop; the phone uses the trigger. */
+  .rail > .nav > .nav-more {
+    display: none !important;
+  }
+
+  .mobile-menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border-radius: 12px;
+    border: 1px solid rgba(24, 34, 29, 0.1);
+    background: rgba(255, 255, 255, 0.82);
+    color: var(--brand);
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(24, 34, 29, 0.04);
+  }
+
+  .mobile-menu-trigger svg {
+    display: block;
+  }
+
+  .mobile-menu-trigger .icon-close {
+    display: none;
+  }
+
+  body.mobile-nav-open .mobile-menu-trigger {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #faf8f3;
+  }
+
+  body.mobile-nav-open .mobile-menu-trigger .icon-menu {
+    display: none;
+  }
+
+  body.mobile-nav-open .mobile-menu-trigger .icon-close {
+    display: block;
+  }
+
+  .mobile-menu-trigger.has-active {
+    box-shadow: inset 0 0 0 1.5px var(--brand);
+  }
+
+  .mobile-sheet {
+    display: block;
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: visible;
+  }
+
+  .rail > .rail-foot {
+    display: none !important;
+  }
+
+  body.mobile-nav-open .rail::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: var(--sift-mobile-bar);
+    background: rgba(24, 34, 29, 0.34);
+    z-index: 1;
+  }
+
+  body.mobile-nav-open #nav-more-list {
+    display: flex !important;
+    flex-direction: column;
+    gap: 2px;
+    position: fixed;
+    z-index: 2;
+    top: calc(var(--sift-mobile-bar) + 8px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(100dvh - var(--sift-mobile-bar) - 92px);
+    margin: 0 !important;
+    padding: 8px !important;
+    overflow: auto;
+    border: 1px solid rgba(24, 34, 29, 0.08) !important;
+    border-radius: 18px;
+    background: #fffcf8;
+    box-shadow: 0 22px 50px -24px rgba(24, 34, 29, 0.45);
+  }
+
+  body.mobile-nav-open #nav-more-list a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 550;
+    color: var(--ink);
+    white-space: nowrap;
+    border-left: 0;
+  }
+
+  body.mobile-nav-open #nav-more-list a .ico {
+    display: inline-flex !important;
+    width: 1.2em;
+    color: var(--brand);
+    opacity: 0.8;
+  }
+
+  body.mobile-nav-open #nav-more-list a.active,
+  body.mobile-nav-open #nav-more-list a:hover {
+    background: var(--brand-soft);
+    color: var(--brand);
+  }
+
+  .mobile-menu-extra {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px solid rgba(24, 34, 29, 0.08);
+  }
+
+  .mobile-menu-label {
+    margin: 6px 12px 2px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  .mobile-demo-note {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px 10px;
+    align-items: start;
+    margin: 6px 4px 4px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #f3f0e8;
+  }
+
+  .mobile-demo-note .sift-demo-dot {
+    margin-top: 6px;
+  }
+
+  .mobile-demo-note p {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-2);
+  }
+
+  .mobile-demo-note .sift-demo-reset {
+    grid-column: 1 / -1;
+    justify-self: start;
+    min-height: 32px;
+    padding: 4px 12px;
+  }
+
+  /* Status line: one quiet capsule, not a second header */
+  .live-status {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center;
+    gap: 8px !important;
+    max-width: calc(100% - 32px);
+    margin: 12px 16px 0 !important;
+    padding: 5px 6px 5px 12px !important;
+    border-radius: 999px !important;
+    min-width: 0;
+  }
+
+  .live-status [data-live-label] {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .live-status .btn {
+    flex: 0 0 auto;
+    min-height: 30px !important;
+    padding: 3px 10px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+  }
+
+  .inapp-reminders {
+    margin: 12px 16px 0 !important;
+  }
+
+  .inapp-banner {
+    align-items: stretch;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .inapp-banner-eyebrow {
+    align-items: center;
+    gap: 4px 8px;
+    line-height: 1.45;
+  }
+
+  .inapp-banner-eyebrow > span:last-child {
+    flex-basis: 100%;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .inapp-banner-title {
+    font-size: 16.5px;
+    line-height: 1.45;
+    margin-top: 2px;
+    overflow-wrap: anywhere;
+  }
+
+  .inapp-banner-step {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .inapp-banner-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .inapp-banner-actions .btn {
+    min-height: 40px;
+  }
+
+  .today-action h2,
+  .attention-opportunity h2,
+  .opp-card h2,
+  .opp-card h3,
+  .nc-title,
+  .home-task h2 {
+    overflow-wrap: break-word;
+    word-break: keep-all;
+    line-height: 1.45;
+  }
+
+  .custody-composer-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .custody-samples {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .custody-sample-chip {
+    white-space: normal;
+    text-align: left;
+    line-height: 1.45;
+    border-radius: 12px;
+    padding: 8px 12px;
+  }
+
+  .custody-composer-head .btn {
+    align-self: stretch;
+  }
+
+  .opportunity-context .shared-profile-summary,
+  .opportunity-context .career-more > summary,
+  .quiet-platform-entry {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .opportunity-context .shared-profile-summary > div,
+  .opportunity-context .shared-profile-summary span,
+  .quiet-platform-entry > div,
+  .quiet-platform-entry span {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .nc-confirm-row,
+  .nc-edit-inline,
+  .nc-date-wrap,
+  .nc-more-body {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .nc-date,
+  .nc-edit-inline input,
+  .nc-more-body input,
+  .nc-more-body pre {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .nc-date {
+    width: auto;
+    flex: 1 1 140px;
+  }
+
+  .panel-body.tight {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .panel-body.tight > table:not(.source-table) {
+    width: max-content;
+    min-width: 100%;
+  }
+
+  .panel-body.tight > table:not(.source-table) th,
+  .panel-body.tight > table:not(.source-table) td {
+    white-space: nowrap;
+  }
+
+  .main {
+    min-width: 0;
+  }
+
+  body.has-demo-tour .main {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+
+  .view {
+    padding: 8px 16px 32px !important;
+  }
+
+  .view.opportunities-wide {
+    padding: 8px 16px 32px !important;
+  }
+
+  .page-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .page-title {
+    font-size: 23px !important;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .page-sub,
+  .opportunity-introduction,
+  .today-introduction {
+    font-size: 13.5px;
+    line-height: 1.7;
+    max-width: none;
+  }
+
+  .head-actions,
+  .attention-actions,
+  .home-task-foot,
+  .opp-actions {
+    gap: 8px;
+  }
+
+  .panel,
+  .icard,
+  .card,
+  .today-action,
+  .attention-opportunity,
+  .opp-card {
+    border-radius: 16px;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .panel-body,
+  .today-action > .panel-body,
+  .attention-opportunity > .panel-body,
+  .opp-card .panel-body,
+  .icard {
+    padding: 16px !important;
+  }
+
+  .opp-tabs,
+  .tabs {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .opp-tabs::-webkit-scrollbar,
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .opp-tabs a,
+  .tabs button {
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+  }
+
+  .toast {
+    left: 16px !important;
+    right: 16px !important;
+    bottom: calc(78px + env(safe-area-inset-bottom)) !important;
+    max-width: none !important;
+    transform: none !important;
+  }
+
+  .toast.show {
+    transform: none !important;
+  }
+}
